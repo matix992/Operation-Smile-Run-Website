@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AwardGroupSection } from "@/components/awards/AwardGroups";
-import { ExpandAll } from "@/components/awards/ExpandAll";
-import { DistanceSelector, ViewTabs } from "@/components/results/RaceNav";
-import { Icon } from "@/components/ui/Icon";
-import { SectionTitle } from "@/components/ui/SmileArc";
-import { CATEGORIES } from "@/config/event";
-import { CATEGORY_FROM_SLUG, CATEGORY_SLUG } from "@/lib/data/labels";
+import { PodiumRow } from "@/components/awards/Podiums";
+import { Notices } from "@/components/layout/Notices";
+import { Section } from "@/components/layout/primitives";
+import { DuoHeadline } from "@/components/ops/ops";
+import { RaceCards, ViewTabs } from "@/components/results/RaceNav";
+import { CATEGORIES, DIVISIONS, divisionFromSlug, EVENT } from "@/config/event";
 import { defaultRace, getAwardGroups, getRace } from "@/lib/data/results";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
 export const metadata: Metadata = {
   title: "Premiación",
-  description: "Podios generales y por categoría de la Carrera Benéfica Operación Sonrisa CCS 2026.",
+  description: `Podios generales y por categoría de la ${EVENT.campaignName}.`,
   alternates: { canonical: "/premiacion" },
+  openGraph: { title: `La premiación · ${EVENT.campaignName}`, url: "/premiacion" },
 };
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -22,136 +22,97 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 export default async function AwardsPage({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const race = getRace(one(sp.distancia)) ?? defaultRace();
-  const g = one(sp.genero);
-  const division = g === "femenino" || g === "masculino" ? g : null;
-  const catRaw = CATEGORY_FROM_SLUG[one(sp.categoria) ?? ""];
-  const categoryId = catRaw && race.config.categories.includes(catRaw as never) ? catRaw : null;
-  const slug = race.config.slug;
+  const cfg = race.config;
+  const division = divisionFromSlug(one(sp.genero));
+  const groups = getAwardGroups(cfg.raceId).filter((g) => !division || g.division === division);
 
-  const href = (d: string | null, c: string | null) => {
-    const p = new URLSearchParams({ distancia: slug });
-    if (d) p.set("genero", d);
-    if (c) p.set("categoria", CATEGORY_SLUG[c] ?? c);
+  const blocks = [
+    ...(cfg.awards.groups.includes("division") ? [{ id: "general", title: "General", ages: null as string | null, groups: groups.filter((g) => g.kind === "division") }] : []),
+    ...CATEGORIES.filter((c) => cfg.categories.includes(c.id)).map((c) => ({
+      id: c.id,
+      title: c.label,
+      ages: c.ageLabel,
+      groups: groups.filter((g) => g.kind === "category" && g.categoryId === c.id),
+    })),
+  ].filter((b) => b.groups.length);
+
+  const pill = (slug: string | null) => {
+    const p = new URLSearchParams({ distancia: cfg.slug });
+    if (slug) p.set("genero", slug);
     return `/premiacion?${p.toString()}`;
   };
 
-  const groups = getAwardGroups(race.config.raceId).filter(
-    (grp) => (!division || grp.division === division) && (!categoryId || grp.categoryId === categoryId || (grp.kind === "division" && !categoryId)),
-  );
-  const visible = categoryId ? groups.filter((grp) => grp.categoryId === categoryId) : groups;
-  const general = visible.filter((grp) => grp.kind === "division");
-  const byCategory = visible.filter((grp) => grp.kind === "category");
-  const provisional = race.config.awards.status !== "confirmed";
-
   return (
     <>
-      <div className="page-head">
-        <div className="container results-head">
-          <div className="results-head__row">
-            <SectionTitle as="h1" className="page-head__title">
-              Premiación
-            </SectionTitle>
-            <ViewTabs current="premiacion" raceSlug={slug} />
-          </div>
-          <DistanceSelector current={race.config.raceId} base="/premiacion" />
+      <Section tight as="header" className="page-head">
+        <DuoHeadline as="h1" size="lg" serif="La" display="Premiación" />
+        <p className="body-sm muted page-head__meta">
+          {EVENT.campaignName} · {EVENT.dateShort} · {EVENT.city}
+        </p>
+        <div className="page-head__controls">
+          <RaceCards current={cfg.raceId} base="/premiacion" />
+          <ViewTabs current="premiacion" raceSlug={cfg.slug} />
         </div>
-      </div>
+      </Section>
 
-      <div className="container results-panel">
+      <Section className="awards" label={`Podios ${cfg.name}`}>
         {!race.stats.resultsAvailable ? (
           <div className="empty">
-            <h2 className="empty__title">La premiación de {race.config.name} aún no está disponible</h2>
-            <p>Se publicará junto con los resultados de esta distancia.</p>
+            <DuoHeadline as="h2" size="md" serif="Muy" display="pronto" />
+            <p className="lede">La premiación de {cfg.name} {cfg.subtitle} se publicará junto con sus resultados.</p>
           </div>
         ) : (
           <>
-            {provisional ? (
-              <p className="notice">
-                <Icon name="info" size="s" />
-                <span>
-                  Podios calculados a partir de la clasificación oficial: los tres primeros puestos de cada grupo. Coinciden con
-                  la clasificación por categorías de la planilla de cronometraje, pero la entrega de premios está pendiente de
-                  confirmación por la organización. <a href="#criterios">Cómo se determinan</a>.
-                </span>
-              </p>
-            ) : null}
-
-            <div className="awards-toolbar">
-              <nav className="pills" aria-label="Filtrar por género">
-                <Link className="pill" href={href(null, categoryId)} aria-current={!division ? "page" : undefined}>
+            <Notices awards />
+            <div className="awards__bar">
+              <nav className="tabs" aria-label="Damas o Varones">
+                <Link href={pill(null)} aria-current={!division ? "page" : undefined} scroll={false}>
                   Todos
                 </Link>
-                <Link className="pill" href={href("femenino", categoryId)} aria-current={division === "femenino" ? "page" : undefined}>
-                  Femenino
-                </Link>
-                <Link className="pill" href={href("masculino", categoryId)} aria-current={division === "masculino" ? "page" : undefined}>
-                  Masculino
-                </Link>
+                {DIVISIONS.map((d) => (
+                  <Link key={d.id} href={pill(d.slug)} aria-current={division === d.id ? "page" : undefined} scroll={false}>
+                    {d.label}
+                  </Link>
+                ))}
               </nav>
-              <ExpandAll />
+              <a className="ops-link awards__how" href="#como-premiamos">
+                ¿Cómo premiamos?
+              </a>
             </div>
-            <nav className="pills" aria-label="Filtrar por categoría" style={{ marginBottom: "var(--space-5)" }}>
-              <Link className="pill" href={href(division, null)} aria-current={!categoryId ? "page" : undefined}>
-                Todas las categorías
-              </Link>
-              {CATEGORIES.filter((c) => race.config.categories.includes(c.id)).map((c) => (
-                <Link key={c.id} className="pill" href={href(division, c.id)} aria-current={categoryId === c.id ? "page" : undefined}>
-                  {c.label} <span className="visually-hidden">({c.ageLabel})</span>
-                </Link>
-              ))}
-            </nav>
 
-            {general.length ? (
-              <section aria-labelledby="general-title" style={{ marginBottom: "var(--space-7)" }}>
-                <h2 id="general-title" className="subhead">
-                  Clasificación general {race.config.name}
-                </h2>
-                {general.map((grp) => (
-                  <AwardGroupSection key={grp.groupId} group={grp} />
+            {blocks.map((b) => (
+              <section key={b.id} className="award-block" aria-labelledby={`b-${b.id}`}>
+                <div className="award-block__head">
+                  <h2 id={`b-${b.id}`} className="display-sm">
+                    {b.title}
+                  </h2>
+                  {b.ages ? <span className="body-sm muted">{b.ages}</span> : null}
+                </div>
+                {b.groups.map((g) => (
+                  <PodiumRow key={g.groupId} group={g} size={cfg.awards.podiumSize} title={g.label} />
                 ))}
               </section>
-            ) : null}
+            ))}
 
-            {byCategory.length ? (
-              <section aria-labelledby="cat-title">
-                <h2 id="cat-title" className="subhead">
-                  Por categoría
-                </h2>
-                {byCategory.map((grp) => (
-                  <AwardGroupSection key={grp.groupId} group={grp} />
-                ))}
-              </section>
-            ) : null}
-
-            {!general.length && !byCategory.length ? (
-              <div className="empty">
-                <h2 className="empty__title">No hay podios para este filtro</h2>
-                <Link className="btn btn--secondary" href={href(null, null)}>
-                  Ver toda la premiación
-                </Link>
-              </div>
-            ) : null}
-
-            <section id="criterios" className="prose" style={{ marginTop: "var(--space-8)" }} aria-labelledby="criteria-title">
-              <h2 id="criteria-title" style={{ fontSize: "var(--text-xl)" }}>
-                Cómo se determinan los podios
+            <section id="como-premiamos" className="awards__rules" aria-labelledby="rules-title">
+              <h2 id="rules-title" className="display-sm">
+                ¿Cómo premiamos?
               </h2>
-              <ul>
-                <li>Se ordena según la clasificación oficial de la planilla de cronometraje (columna “Puesto”).</li>
-                <li>
-                  Cada categoría se clasifica por separado para mujeres y hombres, como en la planilla oficial: Juvenil (15 a 19
-                  años), Mayores (20 a 35 años) y Master (35 años o más).
-                </li>
-                <li>
-                  Las reglas recibidas no indican que los ganadores de la general queden excluidos de su categoría, por lo que
-                  una misma persona puede figurar en ambos podios.
-                </li>
-                <li>Solo participan atletas identificados que completaron el recorrido.</li>
+              <ul className="prose rules">
+                <li>Premiamos a los {cfg.awards.podiumSize} primeros de cada grupo, Damas y Varones por separado.</li>
+                {cfg.awards.groups.includes("division") ? (
+                  <li>
+                    Sin doble premio: si subes al podio general, no repites en tu categoría. En tu lugar sube quien llegó después.
+                  </li>
+                ) : null}
+                <li>El orden sigue la clasificación oficial de la planilla de cronometraje.</li>
+                <li>Solo cuentan corredores identificados que cruzaron la meta.</li>
+                <li>La premiación es provisional hasta que la organización la confirme.</li>
               </ul>
             </section>
           </>
         )}
-      </div>
+      </Section>
     </>
   );
 }
