@@ -4,7 +4,7 @@ import { getDataset, getProfileEntries } from "@/lib/data/results";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = getDataset().generatedAt;
-  const pages = ["", "/resultados", "/premiacion", "/evento", "/contacto", "/privacidad"].map((p) => ({
+  const pages = ["", "/resultados", "/premiacion", "/la-causa", "/evento", "/auspiciadores", "/contacto", "/privacidad"].map((p) => ({
     url: `${SITE.url}${p}`,
     lastModified,
   }));

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "./Icon";
+import { Chip } from "@/components/ops/ops";
 
 type Fields = Record<string, string>;
 
@@ -49,7 +49,7 @@ export function ContactForm({
   if (state === "ok") {
     return (
       <div className="notice notice--success" role="status" tabIndex={-1} ref={(el) => el?.focus()}>
-        <Icon name="check" size="s" />
+        <Chip tone="outline">Enviado</Chip>
         <span>{message}</span>
       </div>
     );
@@ -72,11 +72,11 @@ export function ContactForm({
         <input id="c-sitio" name="sitio_web" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <fieldset className="field" style={{ border: 0, padding: 0 }}>
+      <fieldset className="field">
         <legend className="field__label">Tipo de mensaje</legend>
-        <div className="pills" style={{ marginTop: "var(--space-1)" }}>
+        <div className="choice">
           {(["correccion", "contacto"] as const).map((t) => (
-            <label key={t} className="check" style={{ alignItems: "center" }}>
+            <label key={t} className="check">
               <input type="radio" name="tipo" value={t} checked={type === t} onChange={() => setType(t)} />
               {t === "correccion" ? "Corrección de resultado" : "Consulta general"}
             </label>
@@ -86,7 +86,7 @@ export function ContactForm({
 
       {type === "correccion" && entry ? (
         <p className="notice">
-          <Icon name="flag" size="s" />
+          <Chip tone="outline">Dorsal {entry.bib}</Chip>
           <span>
             Resultado: <strong>{entry.label}</strong>
           </span>
@@ -166,13 +166,13 @@ export function ContactForm({
 
       {state === "error" ? (
         <p className="notice notice--error" role="alert">
-          <Icon name="alert" size="s" />
+          <Chip tone="danger">Error</Chip>
           <span>{message}</span>
         </p>
       ) : null}
 
       <div>
-        <button type="submit" className="btn btn--primary" disabled={state === "sending"}>
+        <button type="submit" className="ops-btn ops-btn--primary" disabled={state === "sending"}>
           {state === "sending" ? "Enviando…" : type === "correccion" ? "Enviar solicitud de corrección" : "Enviar mensaje"}
         </button>
       </div>

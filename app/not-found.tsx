@@ -1,21 +1,23 @@
-import Link from "next/link";
-import { AthleteSearch } from "@/components/ui/AthleteSearch";
+import type { Metadata } from "next";
+import { Section } from "@/components/layout/primitives";
+import { Button, DuoHeadline } from "@/components/ops/ops";
+import { SearchBox } from "@/components/ops/SearchBox";
+
+export const metadata: Metadata = { title: "Página no encontrada", robots: { index: false } };
 
 export default function NotFound() {
   return (
-    <div className="container" style={{ paddingBlock: "var(--space-8)" }}>
-      <div className="empty" style={{ maxWidth: 640, marginInline: "auto" }}>
-        <h1 className="empty__title" style={{ fontSize: "var(--text-xl)" }}>
-          No encontramos esta página
-        </h1>
-        <p>Es posible que el enlace esté incompleto o que el resultado haya cambiado. Busca al atleta por nombre o dorsal:</p>
-        <div style={{ width: "100%", maxWidth: 420, textAlign: "left" }}>
-          <AthleteSearch />
-        </div>
-        <Link href="/resultados" className="btn btn--secondary">
-          Ver todos los resultados
-        </Link>
+    <Section className="page-head page-head--lg">
+      <DuoHeadline as="h1" size="lg" serif="Ups," display="Esta página no está" />
+      <p className="lede">Puede que el enlace esté incompleto o que el resultado haya cambiado. Busca por nombre o número de dorsal.</p>
+      <div className="notfound__search">
+        <SearchBox size="lg" />
       </div>
-    </div>
+      <div className="notfound__action">
+        <Button variant="ghost" href="/resultados">
+          Ver todos los resultados
+        </Button>
+      </div>
+    </Section>
   );
 }
