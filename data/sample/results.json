@@ -1,0 +1,2298 @@
+{
+  "schemaVersion": 1,
+  "version": "b0c70eb97ebf",
+  "generatedAt": "2026-11-29T12:00:00.000Z",
+  "sourceChecksums": {
+    "sample": "fictitious"
+  },
+  "races": [
+    {
+      "raceId": "1.5k",
+      "resultsAvailable": true,
+      "startTimeLocal": "08:15:00",
+      "finishers": 9,
+      "identifiedFinishers": 9,
+      "divisionCounts": {
+        "masculino": 5,
+        "femenino": 4
+      },
+      "categoryCounts": {
+        "ninos:masculino": 5,
+        "ninos:femenino": 4
+      },
+      "hasChipTimes": true,
+      "hasGunTimes": true,
+      "medianTimeMs": 590000,
+      "splitPoints": [
+        {
+          "id": "km0-75",
+          "label": "750 m",
+          "distanceMeters": 750
+        }
+      ]
+    },
+    {
+      "raceId": "5k",
+      "resultsAvailable": true,
+      "startTimeLocal": "07:00:00",
+      "finishers": 26,
+      "identifiedFinishers": 26,
+      "divisionCounts": {
+        "masculino": 15,
+        "femenino": 11
+      },
+      "categoryCounts": {
+        "mayor:masculino": 8,
+        "master:femenino": 4,
+        "master:masculino": 5,
+        "juvenil:masculino": 2,
+        "juvenil:femenino": 2,
+        "mayor:femenino": 5
+      },
+      "hasChipTimes": true,
+      "hasGunTimes": true,
+      "medianTimeMs": 1749000,
+      "splitPoints": [
+        {
+          "id": "km1",
+          "label": "Km 1",
+          "distanceMeters": 1000
+        },
+        {
+          "id": "km2-5",
+          "label": "Km 2,5",
+          "distanceMeters": 2500
+        },
+        {
+          "id": "km4",
+          "label": "Km 4",
+          "distanceMeters": 4000
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "entryId": "1.5k-smp506",
+      "raceId": "1.5k",
+      "bib": "506",
+      "displayName": "Santiago M. T.",
+      "searchName": "santiago m. t.",
+      "visibility": "restricted",
+      "division": "masculino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 429000,
+      "chipTimeMs": 416000,
+      "officialTimeMs": 429000,
+      "chipTimeNote": null,
+      "overallRank": 1,
+      "overallRankPopulation": 9,
+      "divisionRank": 1,
+      "divisionRankPopulation": 5,
+      "categoryRank": 1,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 286,
+      "averageSpeedKmh": 12.587412587412587,
+      "awards": [
+        {
+          "groupId": "1.5k:ninos:masculino",
+          "label": "Niños Varones",
+          "position": 1
+        }
+      ],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 217327,
+          "clock": "08:18:37",
+          "rank": 1
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "1.5k-smp510",
+      "raceId": "1.5k",
+      "bib": "510",
+      "displayName": "Adrián F. I.",
+      "searchName": "adrian f. i.",
+      "visibility": "restricted",
+      "division": "masculino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 482000,
+      "chipTimeMs": 463000,
+      "officialTimeMs": 482000,
+      "chipTimeNote": null,
+      "overallRank": 2,
+      "overallRankPopulation": 9,
+      "divisionRank": 2,
+      "divisionRankPopulation": 5,
+      "categoryRank": 2,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 321.3333333333333,
+      "averageSpeedKmh": 11.203319502074688,
+      "awards": [
+        {
+          "groupId": "1.5k:ninos:masculino",
+          "label": "Niños Varones",
+          "position": 2
+        }
+      ],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 244949,
+          "clock": "08:19:05",
+          "rank": 2
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "1.5k-smp502",
+      "raceId": "1.5k",
+      "bib": "502",
+      "displayName": "Mía A. C.",
+      "searchName": "mia a. c.",
+      "visibility": "restricted",
+      "division": "femenino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 544000,
+      "chipTimeMs": 530000,
+      "officialTimeMs": 544000,
+      "chipTimeNote": null,
+      "overallRank": 3,
+      "overallRankPopulation": 9,
+      "divisionRank": 1,
+      "divisionRankPopulation": 4,
+      "categoryRank": 1,
+      "categoryRankPopulation": 4,
+      "paceSecondsPerKm": 362.6666666666667,
+      "averageSpeedKmh": 9.926470588235293,
+      "awards": [
+        {
+          "groupId": "1.5k:ninos:femenino",
+          "label": "Niños Damas",
+          "position": 1
+        }
+      ],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 274409,
+          "clock": "08:19:34",
+          "rank": 4
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "1.5k-smp504",
+      "raceId": "1.5k",
+      "bib": "504",
+      "displayName": "Julia P. M.",
+      "searchName": "julia p. m.",
+      "visibility": "restricted",
+      "division": "femenino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 545000,
+      "chipTimeMs": 537000,
+      "officialTimeMs": 545000,
+      "chipTimeNote": null,
+      "overallRank": 4,
+      "overallRankPopulation": 9,
+      "divisionRank": 2,
+      "divisionRankPopulation": 4,
+      "categoryRank": 2,
+      "categoryRankPopulation": 4,
+      "paceSecondsPerKm": 363.3333333333333,
+      "averageSpeedKmh": 9.908256880733946,
+      "awards": [
+        {
+          "groupId": "1.5k:ninos:femenino",
+          "label": "Niños Damas",
+          "position": 2
+        }
+      ],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 267676,
+          "clock": "08:19:28",
+          "rank": 3
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "1.5k-smp505",
+      "raceId": "1.5k",
+      "bib": "505",
+      "displayName": "Thiago C. L.",
+      "searchName": "thiago c. l.",
+      "visibility": "restricted",
+      "division": "masculino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 590000,
+      "chipTimeMs": 563000,
+      "officialTimeMs": 590000,
+      "chipTimeNote": null,
+      "overallRank": 5,
+      "overallRankPopulation": 9,
+      "divisionRank": 3,
+      "divisionRankPopulation": 5,
+      "categoryRank": 3,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 393.3333333333333,
+      "averageSpeedKmh": 9.152542372881356,
+      "awards": [
+        {
+          "groupId": "1.5k:ninos:masculino",
+          "label": "Niños Varones",
+          "position": 3
+        }
+      ],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 298276,
+          "clock": "08:19:58",
+          "rank": 5
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "1.5k-smp501",
+      "raceId": "1.5k",
+      "bib": "501",
+      "displayName": "Emma R. S.",
+      "searchName": "emma r. s.",
+      "visibility": "restricted",
+      "division": "femenino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 617000,
+      "chipTimeMs": 606000,
+      "officialTimeMs": 617000,
+      "chipTimeNote": null,
+      "overallRank": 6,
+      "overallRankPopulation": 9,
+      "divisionRank": 3,
+      "divisionRankPopulation": 4,
+      "categoryRank": 3,
+      "categoryRankPopulation": 4,
+      "paceSecondsPerKm": 411.3333333333333,
+      "averageSpeedKmh": 8.752025931928687,
+      "awards": [
+        {
+          "groupId": "1.5k:ninos:femenino",
+          "label": "Niños Damas",
+          "position": 3
+        }
+      ],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 310727,
+          "clock": "08:20:11",
+          "rank": 7
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "1.5k-smp507",
+      "raceId": "1.5k",
+      "bib": "507",
+      "displayName": "Benjamín Ú. O.",
+      "searchName": "benjamin u. o.",
+      "visibility": "restricted",
+      "division": "masculino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 619000,
+      "chipTimeMs": 591000,
+      "officialTimeMs": 619000,
+      "chipTimeNote": null,
+      "overallRank": 7,
+      "overallRankPopulation": 9,
+      "divisionRank": 4,
+      "divisionRankPopulation": 5,
+      "categoryRank": 4,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 412.6666666666667,
+      "averageSpeedKmh": 8.723747980613894,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 301862,
+          "clock": "08:20:02",
+          "rank": 6
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "1.5k-smp509",
+      "raceId": "1.5k",
+      "bib": "509",
+      "displayName": "Samuel C. V.",
+      "searchName": "samuel c. v.",
+      "visibility": "restricted",
+      "division": "masculino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 716000,
+      "chipTimeMs": 704000,
+      "officialTimeMs": 716000,
+      "chipTimeNote": null,
+      "overallRank": 8,
+      "overallRankPopulation": 9,
+      "divisionRank": 5,
+      "divisionRankPopulation": 5,
+      "categoryRank": 5,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 477.3333333333333,
+      "averageSpeedKmh": 7.541899441340782,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 359615,
+          "clock": "08:21:00",
+          "rank": 9
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "1.5k-smp503",
+      "raceId": "1.5k",
+      "bib": "503",
+      "displayName": "Renata G. V.",
+      "searchName": "renata g. v.",
+      "visibility": "restricted",
+      "division": "femenino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 735000,
+      "chipTimeMs": 701000,
+      "officialTimeMs": 735000,
+      "chipTimeNote": null,
+      "overallRank": 9,
+      "overallRankPopulation": 9,
+      "divisionRank": 4,
+      "divisionRankPopulation": 4,
+      "categoryRank": 4,
+      "categoryRankPopulation": 4,
+      "paceSecondsPerKm": 490,
+      "averageSpeedKmh": 7.346938775510204,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 371858,
+          "clock": "08:21:12",
+          "rank": 10
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "1.5k-smp508",
+      "raceId": "1.5k",
+      "bib": "508",
+      "displayName": "Leonardo R. S.",
+      "searchName": "leonardo r. s.",
+      "visibility": "restricted",
+      "division": "masculino",
+      "categoryId": "ninos",
+      "club": null,
+      "status": "DNF",
+      "gunTimeMs": null,
+      "chipTimeMs": null,
+      "officialTimeMs": null,
+      "chipTimeNote": null,
+      "overallRank": null,
+      "overallRankPopulation": null,
+      "divisionRank": null,
+      "divisionRankPopulation": null,
+      "categoryRank": null,
+      "categoryRankPopulation": null,
+      "paceSecondsPerKm": null,
+      "averageSpeedKmh": null,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km0-75",
+          "elapsedMs": 318045,
+          "clock": "08:20:18",
+          "rank": 8
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp028",
+      "raceId": "5k",
+      "bib": "28",
+      "displayName": "Nicolás Herbas Quispe",
+      "searchName": "nicolas herbas quispe",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1157000,
+      "chipTimeMs": 1128000,
+      "officialTimeMs": 1157000,
+      "chipTimeNote": null,
+      "overallRank": 1,
+      "overallRankPopulation": 26,
+      "divisionRank": 1,
+      "divisionRankPopulation": 15,
+      "categoryRank": 1,
+      "categoryRankPopulation": 8,
+      "paceSecondsPerKm": 231.4,
+      "averageSpeedKmh": 15.557476231633535,
+      "awards": [
+        {
+          "groupId": "5k:general:masculino",
+          "label": "General Varones",
+          "position": 1
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 224405,
+          "clock": "07:03:44",
+          "rank": 2
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 558356,
+          "clock": "07:09:18",
+          "rank": 1
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 915318,
+          "clock": "07:15:15",
+          "rank": 2
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp015",
+      "raceId": "5k",
+      "bib": "15",
+      "displayName": "María José Céspedes",
+      "searchName": "maria jose cespedes",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "master",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1167000,
+      "chipTimeMs": 1157000,
+      "officialTimeMs": 1167000,
+      "chipTimeNote": null,
+      "overallRank": 2,
+      "overallRankPopulation": 26,
+      "divisionRank": 1,
+      "divisionRankPopulation": 11,
+      "categoryRank": 1,
+      "categoryRankPopulation": 4,
+      "paceSecondsPerKm": 233.4,
+      "averageSpeedKmh": 15.424164524421593,
+      "awards": [
+        {
+          "groupId": "5k:general:femenino",
+          "label": "General Damas",
+          "position": 1
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 230137,
+          "clock": "07:03:50",
+          "rank": 5
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 595041,
+          "clock": "07:09:55",
+          "rank": 4
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 917828,
+          "clock": "07:15:18",
+          "rank": 3
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp039",
+      "raceId": "5k",
+      "bib": "39",
+      "displayName": "Álvaro Prado Sejas",
+      "searchName": "alvaro prado sejas",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "master",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1185000,
+      "chipTimeMs": 1168000,
+      "officialTimeMs": 1185000,
+      "chipTimeNote": null,
+      "overallRank": 3,
+      "overallRankPopulation": 26,
+      "divisionRank": 2,
+      "divisionRankPopulation": 15,
+      "categoryRank": 1,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 237,
+      "averageSpeedKmh": 15.18987341772152,
+      "awards": [
+        {
+          "groupId": "5k:general:masculino",
+          "label": "General Varones",
+          "position": 2
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 228758,
+          "clock": "07:03:49",
+          "rank": 4
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 578959,
+          "clock": "07:09:39",
+          "rank": 2
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 925178,
+          "clock": "07:15:25",
+          "rank": 4
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp031",
+      "raceId": "5k",
+      "bib": "31",
+      "displayName": "Gabriel O. P.",
+      "searchName": "gabriel o. p.",
+      "visibility": "restricted",
+      "division": "masculino",
+      "categoryId": "juvenil",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1189000,
+      "chipTimeMs": 1151000,
+      "officialTimeMs": 1189000,
+      "chipTimeNote": null,
+      "overallRank": 4,
+      "overallRankPopulation": 26,
+      "divisionRank": 3,
+      "divisionRankPopulation": 15,
+      "categoryRank": 1,
+      "categoryRankPopulation": 2,
+      "paceSecondsPerKm": 237.8,
+      "averageSpeedKmh": 15.138772077375947,
+      "awards": [
+        {
+          "groupId": "5k:general:masculino",
+          "label": "General Varones",
+          "position": 3
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 230604,
+          "clock": "07:03:51",
+          "rank": 6
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 591692,
+          "clock": "07:09:52",
+          "rank": 3
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 914499,
+          "clock": "07:15:14",
+          "rank": 1
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp038",
+      "raceId": "5k",
+      "bib": "38",
+      "displayName": "Ignacio Balderrama Paz",
+      "searchName": "ignacio balderrama paz",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1250000,
+      "chipTimeMs": 1220000,
+      "officialTimeMs": 1250000,
+      "chipTimeNote": null,
+      "overallRank": 5,
+      "overallRankPopulation": 26,
+      "divisionRank": 4,
+      "divisionRankPopulation": 15,
+      "categoryRank": 2,
+      "categoryRankPopulation": 8,
+      "paceSecondsPerKm": 250,
+      "averageSpeedKmh": 14.4,
+      "awards": [
+        {
+          "groupId": "5k:mayor:masculino",
+          "label": "Mayor Varones",
+          "position": 1
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 245531,
+          "clock": "07:04:06",
+          "rank": 7
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 617112,
+          "clock": "07:10:17",
+          "rank": 5
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 962992,
+          "clock": "07:16:03",
+          "rank": 5
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp032",
+      "raceId": "5k",
+      "bib": "32",
+      "displayName": "Martín Salinas Beltrán",
+      "searchName": "martin salinas beltran",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "master",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1305000,
+      "chipTimeMs": 1283000,
+      "officialTimeMs": 1305000,
+      "chipTimeNote": null,
+      "overallRank": 6,
+      "overallRankPopulation": 26,
+      "divisionRank": 5,
+      "divisionRankPopulation": 15,
+      "categoryRank": 2,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 261,
+      "averageSpeedKmh": 13.793103448275863,
+      "awards": [
+        {
+          "groupId": "5k:master:masculino",
+          "label": "Master Varones",
+          "position": 1
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 261222,
+          "clock": "07:04:21",
+          "rank": 8
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 657770,
+          "clock": "07:10:58",
+          "rank": 6
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1009017,
+          "clock": "07:16:49",
+          "rank": 6
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp040",
+      "raceId": "5k",
+      "bib": "40",
+      "displayName": "Javier Ledezma Orosco",
+      "searchName": "javier ledezma orosco",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1411000,
+      "chipTimeMs": 1396000,
+      "officialTimeMs": 1411000,
+      "chipTimeNote": null,
+      "overallRank": 7,
+      "overallRankPopulation": 26,
+      "divisionRank": 6,
+      "divisionRankPopulation": 15,
+      "categoryRank": 3,
+      "categoryRankPopulation": 8,
+      "paceSecondsPerKm": 282.2,
+      "averageSpeedKmh": 12.756909992912828,
+      "awards": [
+        {
+          "groupId": "5k:mayor:masculino",
+          "label": "Mayor Varones",
+          "position": 2
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 286263,
+          "clock": "07:04:46",
+          "rank": 10
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 693873,
+          "clock": "07:11:34",
+          "rank": 7
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1135867,
+          "clock": "07:18:56",
+          "rank": 9
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp017",
+      "raceId": "5k",
+      "bib": "17",
+      "displayName": "Sofía M. R.",
+      "searchName": "sofia m. r.",
+      "visibility": "restricted",
+      "division": "femenino",
+      "categoryId": "juvenil",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1416000,
+      "chipTimeMs": 1414000,
+      "officialTimeMs": 1416000,
+      "chipTimeNote": null,
+      "overallRank": 8,
+      "overallRankPopulation": 26,
+      "divisionRank": 2,
+      "divisionRankPopulation": 11,
+      "categoryRank": 1,
+      "categoryRankPopulation": 2,
+      "paceSecondsPerKm": 283.2,
+      "averageSpeedKmh": 12.711864406779661,
+      "awards": [
+        {
+          "groupId": "5k:general:femenino",
+          "label": "General Damas",
+          "position": 2
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 274574,
+          "clock": "07:04:35",
+          "rank": 9
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 704563,
+          "clock": "07:11:45",
+          "rank": 8
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1093344,
+          "clock": "07:18:13",
+          "rank": 8
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp020",
+      "raceId": "5k",
+      "bib": "20",
+      "displayName": "Isabel Z. O.",
+      "searchName": "isabel z. o.",
+      "visibility": "restricted",
+      "division": "femenino",
+      "categoryId": "juvenil",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1531000,
+      "chipTimeMs": 1519000,
+      "officialTimeMs": 1531000,
+      "chipTimeNote": null,
+      "overallRank": 9,
+      "overallRankPopulation": 26,
+      "divisionRank": 3,
+      "divisionRankPopulation": 11,
+      "categoryRank": 2,
+      "categoryRankPopulation": 2,
+      "paceSecondsPerKm": 306.2,
+      "averageSpeedKmh": 11.757021554539516,
+      "awards": [
+        {
+          "groupId": "5k:general:femenino",
+          "label": "General Damas",
+          "position": 3
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 295136,
+          "clock": "07:04:55",
+          "rank": 11
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 776991,
+          "clock": "07:12:57",
+          "rank": 9
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1198882,
+          "clock": "07:19:59",
+          "rank": 10
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp021",
+      "raceId": "5k",
+      "bib": "21",
+      "displayName": "Natalia Claros Ibáñez",
+      "searchName": "natalia claros ibanez",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "master",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1592000,
+      "chipTimeMs": 1572000,
+      "officialTimeMs": 1592000,
+      "chipTimeNote": null,
+      "overallRank": 10,
+      "overallRankPopulation": 26,
+      "divisionRank": 4,
+      "divisionRankPopulation": 11,
+      "categoryRank": 2,
+      "categoryRankPopulation": 4,
+      "paceSecondsPerKm": 318.4,
+      "averageSpeedKmh": 11.306532663316583,
+      "awards": [
+        {
+          "groupId": "5k:master:femenino",
+          "label": "Master Damas",
+          "position": 1
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 321464,
+          "clock": "07:05:21",
+          "rank": 12
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 801745,
+          "clock": "07:13:22",
+          "rank": 11
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1238044,
+          "clock": "07:20:38",
+          "rank": 11
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp033",
+      "raceId": "5k",
+      "bib": "33",
+      "displayName": "Emilio Vidaurre Chávez",
+      "searchName": "emilio vidaurre chavez",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1661000,
+      "chipTimeMs": 1626000,
+      "officialTimeMs": 1661000,
+      "chipTimeNote": null,
+      "overallRank": 11,
+      "overallRankPopulation": 26,
+      "divisionRank": 7,
+      "divisionRankPopulation": 15,
+      "categoryRank": 4,
+      "categoryRankPopulation": 8,
+      "paceSecondsPerKm": 332.2,
+      "averageSpeedKmh": 10.836845273931367,
+      "awards": [
+        {
+          "groupId": "5k:mayor:masculino",
+          "label": "Mayor Varones",
+          "position": 3
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 331588,
+          "clock": "07:05:32",
+          "rank": 13
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 798284,
+          "clock": "07:13:18",
+          "rank": 10
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1338011,
+          "clock": "07:22:18",
+          "rank": 12
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp034",
+      "raceId": "5k",
+      "bib": "34",
+      "displayName": "Lucas Iriarte Mamani",
+      "searchName": "lucas iriarte mamani",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1678000,
+      "chipTimeMs": 1673000,
+      "officialTimeMs": 1678000,
+      "chipTimeNote": null,
+      "overallRank": 12,
+      "overallRankPopulation": 26,
+      "divisionRank": 8,
+      "divisionRankPopulation": 15,
+      "categoryRank": 5,
+      "categoryRankPopulation": 8,
+      "paceSecondsPerKm": 335.6,
+      "averageSpeedKmh": 10.727056019070323,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 339447,
+          "clock": "07:05:39",
+          "rank": 15
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 835281,
+          "clock": "07:13:55",
+          "rank": 12
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1347951,
+          "clock": "07:22:28",
+          "rank": 14
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp029",
+      "raceId": "5k",
+      "bib": "29",
+      "displayName": "Andrés Siles Navia",
+      "searchName": "andres siles navia",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "master",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1734000,
+      "chipTimeMs": 1731000,
+      "officialTimeMs": 1734000,
+      "chipTimeNote": null,
+      "overallRank": 13,
+      "overallRankPopulation": 26,
+      "divisionRank": 9,
+      "divisionRankPopulation": 15,
+      "categoryRank": 3,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 346.8,
+      "averageSpeedKmh": 10.380622837370241,
+      "awards": [
+        {
+          "groupId": "5k:master:masculino",
+          "label": "Master Varones",
+          "position": 2
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 335410,
+          "clock": "07:05:35",
+          "rank": 14
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 838224,
+          "clock": "07:13:58",
+          "rank": 13
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1341053,
+          "clock": "07:22:21",
+          "rank": 13
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp018",
+      "raceId": "5k",
+      "bib": "18",
+      "displayName": "Gabriela Peñaranda Salas",
+      "searchName": "gabriela penaranda salas",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "master",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1764000,
+      "chipTimeMs": 1759000,
+      "officialTimeMs": 1764000,
+      "chipTimeNote": null,
+      "overallRank": 14,
+      "overallRankPopulation": 26,
+      "divisionRank": 5,
+      "divisionRankPopulation": 11,
+      "categoryRank": 3,
+      "categoryRankPopulation": 4,
+      "paceSecondsPerKm": 352.8,
+      "averageSpeedKmh": 10.204081632653061,
+      "awards": [
+        {
+          "groupId": "5k:master:femenino",
+          "label": "Master Damas",
+          "position": 2
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 354242,
+          "clock": "07:05:54",
+          "rank": 16
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 888864,
+          "clock": "07:14:49",
+          "rank": 15
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1382670,
+          "clock": "07:23:03",
+          "rank": 15
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp024",
+      "raceId": "5k",
+      "bib": "24",
+      "displayName": "Mateo Arandia Coca",
+      "searchName": "mateo arandia coca",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1791000,
+      "chipTimeMs": 1773000,
+      "officialTimeMs": 1791000,
+      "chipTimeNote": null,
+      "overallRank": 15,
+      "overallRankPopulation": 26,
+      "divisionRank": 10,
+      "divisionRankPopulation": 15,
+      "categoryRank": 6,
+      "categoryRankPopulation": 8,
+      "paceSecondsPerKm": 358.2,
+      "averageSpeedKmh": 10.050251256281408,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 359223,
+          "clock": "07:05:59",
+          "rank": 18
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 898598,
+          "clock": "07:14:59",
+          "rank": 16
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1435047,
+          "clock": "07:23:55",
+          "rank": 17
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp011",
+      "raceId": "5k",
+      "bib": "11",
+      "displayName": "Valentina Rojas Mercado",
+      "searchName": "valentina rojas mercado",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1828000,
+      "chipTimeMs": 1789000,
+      "officialTimeMs": 1828000,
+      "chipTimeNote": null,
+      "overallRank": 16,
+      "overallRankPopulation": 26,
+      "divisionRank": 6,
+      "divisionRankPopulation": 11,
+      "categoryRank": 1,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 365.6,
+      "averageSpeedKmh": 9.846827133479213,
+      "awards": [
+        {
+          "groupId": "5k:mayor:femenino",
+          "label": "Mayor Damas",
+          "position": 1
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 360908,
+          "clock": "07:06:01",
+          "rank": 19
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 879232,
+          "clock": "07:14:39",
+          "rank": 14
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1422054,
+          "clock": "07:23:42",
+          "rank": 16
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp035",
+      "raceId": "5k",
+      "bib": "35",
+      "displayName": "Felipe Crespo Ayala",
+      "searchName": "felipe crespo ayala",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "master",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 1922000,
+      "chipTimeMs": 1887000,
+      "officialTimeMs": 1922000,
+      "chipTimeNote": null,
+      "overallRank": 17,
+      "overallRankPopulation": 26,
+      "divisionRank": 11,
+      "divisionRankPopulation": 15,
+      "categoryRank": 4,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 384.4,
+      "averageSpeedKmh": 9.365244536940688,
+      "awards": [
+        {
+          "groupId": "5k:master:masculino",
+          "label": "Master Varones",
+          "position": 3
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 388282,
+          "clock": "07:06:28",
+          "rank": 20
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 958817,
+          "clock": "07:15:59",
+          "rank": 18
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1511370,
+          "clock": "07:25:11",
+          "rank": 18
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp030",
+      "raceId": "5k",
+      "bib": "30",
+      "displayName": "Tomás Rivero Gamarra",
+      "searchName": "tomas rivero gamarra",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 2092000,
+      "chipTimeMs": 2057000,
+      "officialTimeMs": 2092000,
+      "chipTimeNote": null,
+      "overallRank": 18,
+      "overallRankPopulation": 26,
+      "divisionRank": 12,
+      "divisionRankPopulation": 15,
+      "categoryRank": 7,
+      "categoryRankPopulation": 8,
+      "paceSecondsPerKm": 418.4,
+      "averageSpeedKmh": 8.604206500956023,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": null,
+          "clock": null,
+          "rank": null
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 1005704,
+          "clock": "07:16:46",
+          "rank": 19
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1626188,
+          "clock": "07:27:06",
+          "rank": 19
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp013",
+      "raceId": "5k",
+      "bib": "13",
+      "displayName": "Lucía Antezana Vargas",
+      "searchName": "lucia antezana vargas",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "master",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 2148000,
+      "chipTimeMs": 2129000,
+      "officialTimeMs": 2148000,
+      "chipTimeNote": null,
+      "overallRank": 19,
+      "overallRankPopulation": 26,
+      "divisionRank": 7,
+      "divisionRankPopulation": 11,
+      "categoryRank": 4,
+      "categoryRankPopulation": 4,
+      "paceSecondsPerKm": 429.6,
+      "averageSpeedKmh": 8.379888268156424,
+      "awards": [
+        {
+          "groupId": "5k:master:femenino",
+          "label": "Master Damas",
+          "position": 3
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 416736,
+          "clock": "07:06:57",
+          "rank": 21
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 1064673,
+          "clock": "07:17:45",
+          "rank": 20
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1681939,
+          "clock": "07:28:02",
+          "rank": 21
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp016",
+      "raceId": "5k",
+      "bib": "16",
+      "displayName": "Andrea Gutiérrez Lima",
+      "searchName": "andrea gutierrez lima",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 2150000,
+      "chipTimeMs": 2127000,
+      "officialTimeMs": 2150000,
+      "chipTimeNote": null,
+      "overallRank": 20,
+      "overallRankPopulation": 26,
+      "divisionRank": 8,
+      "divisionRankPopulation": 11,
+      "categoryRank": 2,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 430,
+      "averageSpeedKmh": 8.372093023255815,
+      "awards": [
+        {
+          "groupId": "5k:mayor:femenino",
+          "label": "Mayor Damas",
+          "position": 2
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 431803,
+          "clock": "07:07:12",
+          "rank": 22
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": null,
+          "clock": null,
+          "rank": null
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1671430,
+          "clock": "07:27:51",
+          "rank": 20
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp019",
+      "raceId": "5k",
+      "bib": "19",
+      "displayName": "Paola Villarroel Arce",
+      "searchName": "paola villarroel arce",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 2276000,
+      "chipTimeMs": 2253000,
+      "officialTimeMs": 2276000,
+      "chipTimeNote": null,
+      "overallRank": 21,
+      "overallRankPopulation": 26,
+      "divisionRank": 9,
+      "divisionRankPopulation": 11,
+      "categoryRank": 3,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 455.2,
+      "averageSpeedKmh": 7.908611599297012,
+      "awards": [
+        {
+          "groupId": "5k:mayor:femenino",
+          "label": "Mayor Damas",
+          "position": 3
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 464260,
+          "clock": "07:07:44",
+          "rank": 23
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 1117435,
+          "clock": "07:18:37",
+          "rank": 21
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1761275,
+          "clock": "07:29:21",
+          "rank": 22
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp027",
+      "raceId": "5k",
+      "bib": "27",
+      "displayName": "Joaquín Mendoza Aguilar",
+      "searchName": "joaquin mendoza aguilar",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "master",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 2301000,
+      "chipTimeMs": 2273000,
+      "officialTimeMs": 2301000,
+      "chipTimeNote": null,
+      "overallRank": 22,
+      "overallRankPopulation": 26,
+      "divisionRank": 13,
+      "divisionRankPopulation": 15,
+      "categoryRank": 5,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 460.2,
+      "averageSpeedKmh": 7.822685788787484,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 467356,
+          "clock": "07:07:47",
+          "rank": 24
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 1150164,
+          "clock": "07:19:10",
+          "rank": 23
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1804614,
+          "clock": "07:30:05",
+          "rank": 23
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp025",
+      "raceId": "5k",
+      "bib": "25",
+      "displayName": "Sebastián Torrico Flores",
+      "searchName": "sebastian torrico flores",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 2314000,
+      "chipTimeMs": 2291000,
+      "officialTimeMs": 2314000,
+      "chipTimeNote": null,
+      "overallRank": 23,
+      "overallRankPopulation": 26,
+      "divisionRank": 14,
+      "divisionRankPopulation": 15,
+      "categoryRank": 8,
+      "categoryRankPopulation": 8,
+      "paceSecondsPerKm": 462.8,
+      "averageSpeedKmh": 7.778738115816767,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 468869,
+          "clock": "07:07:49",
+          "rank": 25
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 1146812,
+          "clock": "07:19:07",
+          "rank": 22
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1817639,
+          "clock": "07:30:18",
+          "rank": 24
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp026",
+      "raceId": "5k",
+      "bib": "26",
+      "displayName": "Diego C. U.",
+      "searchName": "diego c. u.",
+      "visibility": "restricted",
+      "division": "masculino",
+      "categoryId": "juvenil",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 2406000,
+      "chipTimeMs": 2376000,
+      "officialTimeMs": 2406000,
+      "chipTimeNote": null,
+      "overallRank": 24,
+      "overallRankPopulation": 26,
+      "divisionRank": 15,
+      "divisionRankPopulation": 15,
+      "categoryRank": 2,
+      "categoryRankPopulation": 2,
+      "paceSecondsPerKm": 481.2,
+      "averageSpeedKmh": 7.4812967581047385,
+      "awards": [
+        {
+          "groupId": "5k:juvenil:masculino",
+          "label": "Juvenil Varones",
+          "position": 1
+        }
+      ],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 481311,
+          "clock": "07:08:01",
+          "rank": 26
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 1162459,
+          "clock": "07:19:22",
+          "rank": 24
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1875844,
+          "clock": "07:31:16",
+          "rank": 25
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp012",
+      "raceId": "5k",
+      "bib": "12",
+      "displayName": "Camila Fernández Quiroga",
+      "searchName": "camila fernandez quiroga",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 2568000,
+      "chipTimeMs": 2556000,
+      "officialTimeMs": 2568000,
+      "chipTimeNote": null,
+      "overallRank": 25,
+      "overallRankPopulation": 26,
+      "divisionRank": 10,
+      "divisionRankPopulation": 11,
+      "categoryRank": 4,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 513.6,
+      "averageSpeedKmh": 7.009345794392523,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 523333,
+          "clock": "07:08:43",
+          "rank": 27
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 1267321,
+          "clock": "07:21:07",
+          "rank": 25
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 2085684,
+          "clock": "07:34:46",
+          "rank": 27
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp014",
+      "raceId": "5k",
+      "bib": "14",
+      "displayName": "Daniela Soria Paz",
+      "searchName": "daniela soria paz",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "FINISHED",
+      "gunTimeMs": 2608000,
+      "chipTimeMs": 2570000,
+      "officialTimeMs": 2608000,
+      "chipTimeNote": null,
+      "overallRank": 26,
+      "overallRankPopulation": 26,
+      "divisionRank": 11,
+      "divisionRankPopulation": 11,
+      "categoryRank": 5,
+      "categoryRankPopulation": 5,
+      "paceSecondsPerKm": 521.6,
+      "averageSpeedKmh": 6.901840490797546,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 525299,
+          "clock": "07:08:45",
+          "rank": 28
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 1301644,
+          "clock": "07:21:42",
+          "rank": 26
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 2048902,
+          "clock": "07:34:09",
+          "rank": 26
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": true,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp022",
+      "raceId": "5k",
+      "bib": "22",
+      "displayName": "Carla Saavedra Rocha",
+      "searchName": "carla saavedra rocha",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "DNF",
+      "gunTimeMs": null,
+      "chipTimeMs": null,
+      "officialTimeMs": null,
+      "chipTimeNote": null,
+      "overallRank": null,
+      "overallRankPopulation": null,
+      "divisionRank": null,
+      "divisionRankPopulation": null,
+      "categoryRank": null,
+      "categoryRankPopulation": null,
+      "paceSecondsPerKm": null,
+      "averageSpeedKmh": null,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 356837,
+          "clock": "07:05:57",
+          "rank": 17
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": null,
+          "clock": null,
+          "rank": null
+        },
+        {
+          "id": "km4",
+          "elapsedMs": null,
+          "clock": null,
+          "rank": null
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp023",
+      "raceId": "5k",
+      "bib": "23",
+      "displayName": "Rocío Terrazas Molina",
+      "searchName": "rocio terrazas molina",
+      "visibility": "public",
+      "division": "femenino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "DNS",
+      "gunTimeMs": null,
+      "chipTimeMs": null,
+      "officialTimeMs": null,
+      "chipTimeNote": null,
+      "overallRank": null,
+      "overallRankPopulation": null,
+      "divisionRank": null,
+      "divisionRankPopulation": null,
+      "categoryRank": null,
+      "categoryRankPopulation": null,
+      "paceSecondsPerKm": null,
+      "averageSpeedKmh": null,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": null,
+          "clock": null,
+          "rank": null
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": null,
+          "clock": null,
+          "rank": null
+        },
+        {
+          "id": "km4",
+          "elapsedMs": null,
+          "clock": null,
+          "rank": null
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp036",
+      "raceId": "5k",
+      "bib": "36",
+      "displayName": "José Luis Jiménez",
+      "searchName": "jose luis jimenez",
+      "visibility": "public",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "club": null,
+      "status": "DQ",
+      "gunTimeMs": null,
+      "chipTimeMs": null,
+      "officialTimeMs": null,
+      "chipTimeNote": null,
+      "overallRank": null,
+      "overallRankPopulation": null,
+      "divisionRank": null,
+      "divisionRankPopulation": null,
+      "categoryRank": null,
+      "categoryRankPopulation": null,
+      "paceSecondsPerKm": null,
+      "averageSpeedKmh": null,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 224477,
+          "clock": "07:03:44",
+          "rank": 3
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": 926236,
+          "clock": "07:15:26",
+          "rank": 17
+        },
+        {
+          "id": "km4",
+          "elapsedMs": 1060057,
+          "clock": "07:17:40",
+          "rank": 7
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": true,
+      "indexable": false
+    },
+    {
+      "entryId": "5k-smp037",
+      "raceId": "5k",
+      "bib": "37",
+      "displayName": "Rodrigo E. L.",
+      "searchName": "rodrigo e. l.",
+      "visibility": "restricted",
+      "division": "masculino",
+      "categoryId": "juvenil",
+      "club": null,
+      "status": "DNF",
+      "gunTimeMs": null,
+      "chipTimeMs": null,
+      "officialTimeMs": null,
+      "chipTimeNote": null,
+      "overallRank": null,
+      "overallRankPopulation": null,
+      "divisionRank": null,
+      "divisionRankPopulation": null,
+      "categoryRank": null,
+      "categoryRankPopulation": null,
+      "paceSecondsPerKm": null,
+      "averageSpeedKmh": null,
+      "awards": [],
+      "splits": [
+        {
+          "id": "km1",
+          "elapsedMs": 220712,
+          "clock": "07:03:41",
+          "rank": 1
+        },
+        {
+          "id": "km2-5",
+          "elapsedMs": null,
+          "clock": null,
+          "rank": null
+        },
+        {
+          "id": "km4",
+          "elapsedMs": null,
+          "clock": null,
+          "rank": null
+        }
+      ],
+      "profileAvailable": true,
+      "certificateAvailable": false,
+      "socialPreviewAllowed": false,
+      "indexable": false
+    }
+  ],
+  "awards": [
+    {
+      "groupId": "1.5k:ninos:femenino",
+      "raceId": "1.5k",
+      "kind": "category",
+      "label": "Niños Damas",
+      "division": "femenino",
+      "categoryId": "ninos",
+      "status": "provisional",
+      "finishers": 4,
+      "withheldReason": null,
+      "podium": [
+        {
+          "position": 1,
+          "entryId": "1.5k-smp502"
+        },
+        {
+          "position": 2,
+          "entryId": "1.5k-smp504"
+        },
+        {
+          "position": 3,
+          "entryId": "1.5k-smp501"
+        }
+      ]
+    },
+    {
+      "groupId": "1.5k:ninos:masculino",
+      "raceId": "1.5k",
+      "kind": "category",
+      "label": "Niños Varones",
+      "division": "masculino",
+      "categoryId": "ninos",
+      "status": "provisional",
+      "finishers": 5,
+      "withheldReason": null,
+      "podium": [
+        {
+          "position": 1,
+          "entryId": "1.5k-smp506"
+        },
+        {
+          "position": 2,
+          "entryId": "1.5k-smp510"
+        },
+        {
+          "position": 3,
+          "entryId": "1.5k-smp505"
+        }
+      ]
+    },
+    {
+      "groupId": "5k:general:femenino",
+      "raceId": "5k",
+      "kind": "division",
+      "label": "General Damas",
+      "division": "femenino",
+      "categoryId": null,
+      "status": "provisional",
+      "finishers": 11,
+      "withheldReason": null,
+      "podium": [
+        {
+          "position": 1,
+          "entryId": "5k-smp015"
+        },
+        {
+          "position": 2,
+          "entryId": "5k-smp017"
+        },
+        {
+          "position": 3,
+          "entryId": "5k-smp020"
+        }
+      ]
+    },
+    {
+      "groupId": "5k:general:masculino",
+      "raceId": "5k",
+      "kind": "division",
+      "label": "General Varones",
+      "division": "masculino",
+      "categoryId": null,
+      "status": "provisional",
+      "finishers": 15,
+      "withheldReason": null,
+      "podium": [
+        {
+          "position": 1,
+          "entryId": "5k-smp028"
+        },
+        {
+          "position": 2,
+          "entryId": "5k-smp039"
+        },
+        {
+          "position": 3,
+          "entryId": "5k-smp031"
+        }
+      ]
+    },
+    {
+      "groupId": "5k:juvenil:femenino",
+      "raceId": "5k",
+      "kind": "category",
+      "label": "Juvenil Damas",
+      "division": "femenino",
+      "categoryId": "juvenil",
+      "status": "provisional",
+      "finishers": 2,
+      "withheldReason": null,
+      "podium": []
+    },
+    {
+      "groupId": "5k:juvenil:masculino",
+      "raceId": "5k",
+      "kind": "category",
+      "label": "Juvenil Varones",
+      "division": "masculino",
+      "categoryId": "juvenil",
+      "status": "provisional",
+      "finishers": 2,
+      "withheldReason": null,
+      "podium": [
+        {
+          "position": 1,
+          "entryId": "5k-smp026"
+        }
+      ]
+    },
+    {
+      "groupId": "5k:mayor:femenino",
+      "raceId": "5k",
+      "kind": "category",
+      "label": "Mayor Damas",
+      "division": "femenino",
+      "categoryId": "mayor",
+      "status": "provisional",
+      "finishers": 5,
+      "withheldReason": null,
+      "podium": [
+        {
+          "position": 1,
+          "entryId": "5k-smp011"
+        },
+        {
+          "position": 2,
+          "entryId": "5k-smp016"
+        },
+        {
+          "position": 3,
+          "entryId": "5k-smp019"
+        }
+      ]
+    },
+    {
+      "groupId": "5k:mayor:masculino",
+      "raceId": "5k",
+      "kind": "category",
+      "label": "Mayor Varones",
+      "division": "masculino",
+      "categoryId": "mayor",
+      "status": "provisional",
+      "finishers": 8,
+      "withheldReason": null,
+      "podium": [
+        {
+          "position": 1,
+          "entryId": "5k-smp038"
+        },
+        {
+          "position": 2,
+          "entryId": "5k-smp040"
+        },
+        {
+          "position": 3,
+          "entryId": "5k-smp033"
+        }
+      ]
+    },
+    {
+      "groupId": "5k:master:femenino",
+      "raceId": "5k",
+      "kind": "category",
+      "label": "Master Damas",
+      "division": "femenino",
+      "categoryId": "master",
+      "status": "provisional",
+      "finishers": 4,
+      "withheldReason": null,
+      "podium": [
+        {
+          "position": 1,
+          "entryId": "5k-smp021"
+        },
+        {
+          "position": 2,
+          "entryId": "5k-smp018"
+        },
+        {
+          "position": 3,
+          "entryId": "5k-smp013"
+        }
+      ]
+    },
+    {
+      "groupId": "5k:master:masculino",
+      "raceId": "5k",
+      "kind": "category",
+      "label": "Master Varones",
+      "division": "masculino",
+      "categoryId": "master",
+      "status": "provisional",
+      "finishers": 5,
+      "withheldReason": null,
+      "podium": [
+        {
+          "position": 1,
+          "entryId": "5k-smp032"
+        },
+        {
+          "position": 2,
+          "entryId": "5k-smp029"
+        },
+        {
+          "position": 3,
+          "entryId": "5k-smp035"
+        }
+      ]
+    }
+  ],
+  "sample": true
+}

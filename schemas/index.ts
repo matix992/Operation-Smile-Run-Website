@@ -4,7 +4,26 @@ export const ResultStatus = z.enum(["FINISHED", "DNS", "DNF", "DQ", "UNKNOWN"]);
 export type ResultStatus = z.infer<typeof ResultStatus>;
 
 export const Division = z.enum(["femenino", "masculino"]);
-export const Category = z.enum(["juvenil", "mayor", "master"]);
+export const Category = z.enum(["juvenil", "mayor", "master", "ninos"]);
+
+/** A timing point on the course (parcial). The finish is not listed: it is the result itself. */
+export const SplitPoint = z.object({
+  id: z.string(),
+  label: z.string(),
+  distanceMeters: z.number().positive(),
+});
+export type SplitPoint = z.infer<typeof SplitPoint>;
+
+/** One runner's reading at a split point. Nulls mean "Sin lectura". */
+export const SplitResult = z.object({
+  id: z.string(),
+  elapsedMs: z.number().int().positive().nullable(),
+  /** Local wall time "HH:MM:SS" of the reading. */
+  clock: z.string().nullable(),
+  /** Place at that point among runners of the same race. */
+  rank: z.number().int().positive().nullable(),
+});
+export type SplitResult = z.infer<typeof SplitResult>;
 
 export const SourceReference = z.object({
   sourceId: z.string(),
@@ -38,6 +57,8 @@ export const CanonicalEntry = z.object({
   sourceReference: SourceReference,
   /** Field-level notes produced during import (e.g. a withheld chip time). */
   reviewNotes: z.array(z.string()),
+  /** Split readings, when the timing export has them. */
+  splits: z.array(SplitResult).optional(),
   updatedAt: z.string(),
 });
 export type CanonicalEntry = z.infer<typeof CanonicalEntry>;
@@ -93,6 +114,7 @@ export const PublicEntry = z.object({
   paceSecondsPerKm: z.number().nullable(),
   averageSpeedKmh: z.number().nullable(),
   awards: z.array(AwardRef),
+  splits: z.array(SplitResult).optional(),
   profileAvailable: z.boolean(),
   certificateAvailable: z.boolean(),
   socialPreviewAllowed: z.boolean(),
@@ -126,6 +148,7 @@ export const PublicRace = z.object({
   hasChipTimes: z.boolean(),
   hasGunTimes: z.boolean(),
   medianTimeMs: z.number().nullable(),
+  splitPoints: z.array(SplitPoint).optional(),
 });
 export type PublicRace = z.infer<typeof PublicRace>;
 
@@ -137,6 +160,8 @@ export const PublicDataset = z.object({
   races: z.array(PublicRace),
   entries: z.array(PublicEntry),
   awards: z.array(AwardGroup),
+  /** Present only in fixtures: the UI shows a "Datos de ejemplo" banner. */
+  sample: z.boolean().optional(),
 });
 export type PublicDataset = z.infer<typeof PublicDataset>;
 

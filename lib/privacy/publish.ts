@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { PRIVACY, RACES, type PrivacyConfig } from "@/config/event";
 import { foldText, restrictedDisplayName } from "@/lib/formatting/text";
 import type { RankedEntry } from "@/lib/ranking/engine";
-import type { AwardGroup, PublicDataset, PublicEntry, PublicRace } from "@/schemas";
+import type { AwardGroup, PublicDataset, PublicEntry, PublicRace, SplitPoint } from "@/schemas";
 import type { RaceSummary } from "@/lib/ingest/pipeline";
 
 export function visibilityOf(e: RankedEntry, privacy: PrivacyConfig = PRIVACY): PublicEntry["visibility"] {
@@ -44,6 +44,7 @@ export function toPublicEntry(e: RankedEntry, privacy: PrivacyConfig = PRIVACY):
     paceSecondsPerKm: e.derived.paceSecondsPerKm,
     averageSpeedKmh: e.derived.averageSpeedKmh,
     awards: e.derived.confirmedAwards,
+    ...(e.splits ? { splits: e.splits } : {}),
     profileAvailable: visibility !== "anonymous",
     certificateAvailable: visibility === "public" && finished,
     socialPreviewAllowed: visibility === "public",
@@ -65,12 +66,16 @@ export function buildPublicDataset(args: {
   checksums: Record<string, string>;
   generatedAt: string;
   privacy?: PrivacyConfig;
+  /** Race configs to publish (defaults to config/event.ts). */
+  raceConfigs?: typeof RACES;
+  /** Split points per race id, when the timing export has them. */
+  splitPoints?: Record<string, SplitPoint[]>;
 }): PublicDataset {
   const entries = args.ranked
     .map((e) => toPublicEntry(e, args.privacy))
     .sort((a, b) => a.raceId.localeCompare(b.raceId) || (a.overallRank ?? 1e9) - (b.overallRank ?? 1e9) || Number(a.bib) - Number(b.bib));
 
-  const races: PublicRace[] = RACES.map((cfg) => {
+  const races: PublicRace[] = (args.raceConfigs ?? RACES).map((cfg) => {
     const summary = args.races.find((r) => r.raceId === cfg.raceId);
     const own = entries.filter((e) => e.raceId === cfg.raceId);
     const finishers = own.filter((e) => e.overallRank != null);
@@ -94,6 +99,7 @@ export function buildPublicDataset(args: {
       hasChipTimes: own.some((e) => e.chipTimeMs != null),
       hasGunTimes: own.some((e) => e.gunTimeMs != null),
       medianTimeMs: median(finishers.map((e) => e.officialTimeMs!).filter((x) => x != null)),
+      ...(args.splitPoints?.[cfg.raceId] ? { splitPoints: args.splitPoints[cfg.raceId] } : {}),
     };
   });
 

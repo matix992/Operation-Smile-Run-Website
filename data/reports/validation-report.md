@@ -1,6 +1,6 @@
 # Informe de validación de datos
 
-Generado: 2026-11-29T14:57:31Z · Versión de datos públicos: `90d36bc7784d`
+Generado: 2026-11-29T14:57:31Z · Versión de datos públicos: `3b24e74d532c`
 
 > Versión pública: los atletas se identifican por dorsal y entryId.
 
@@ -45,14 +45,14 @@ Ninguno.
 - **CROSSCHECK_MISSING** El dorsal 198 está en la clasificación general pero no figura en "Por categorías". Su puesto por categoría se calcula desde la clasificación general (5.º). _(dorsal 198 · 5k-ve7gy3)_
 
 ## Podios: comparación con la planilla oficial por categorías
-- General Femenino (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 73 llegadas
-- General Masculino (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 71 llegadas
-- Juvenil Femenino (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 21 llegadas
-- Juvenil Masculino (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 16 llegadas
-- Mayores Femenino (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 35 llegadas
-- Mayores Masculino (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 39 llegadas
-- Master Femenino (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 17 llegadas
-- Master Masculino (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 16 llegadas
+- General Damas (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 73 llegadas
+- General Varones (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 71 llegadas
+- Juvenil Damas (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 21 llegadas
+- Juvenil Varones (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 16 llegadas
+- Mayor Damas (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 35 llegadas
+- Mayor Varones (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 39 llegadas
+- Master Damas (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 17 llegadas
+- Master Varones (5k): coincide / sin registro oficial que contradiga · 3 puestos de podio de 16 llegadas
 
 ## Notas detalladas
 - **NAME_WHITESPACE** Espacios sobrantes en el nombre del dorsal 86 normalizados. _(dorsal 86 · 5k-yqzk3y · Resultados generales fila 22)_
@@ -113,9 +113,9 @@ Ninguno.
 - **RANK_ORDER_PAIR** Puesto 129 (dorsal 255) tiene tiempo chip 37:50 y el puesto 130 (dorsal 295) 37:28 (diferencia 21.7 s). _(dorsal 255)_
 - **RANK_ORDER_PAIR** Puesto 143 (dorsal 299) tiene tiempo chip 45:34 y el puesto 144 (dorsal 191) 45:31 (diferencia 3.2 s). _(dorsal 299)_
 - **RANK_ORDER_PAIR** Puesto 144 (dorsal 191) tiene tiempo chip 45:31 y el puesto 145 (dorsal 149) 45:30 (diferencia 1.3 s). _(dorsal 191)_
-- **AWARD_MATCH** Podio Juvenil Femenino: coincide con "Por categorías". _(cronosports-5k)_
-- **AWARD_MATCH** Podio Juvenil Masculino: coincide con "Por categorías". _(cronosports-5k)_
-- **AWARD_MATCH** Podio Master Femenino: coincide con "Por categorías". _(cronosports-5k)_
-- **AWARD_MATCH** Podio Master Masculino: coincide con "Por categorías". _(cronosports-5k)_
-- **AWARD_MATCH** Podio Mayores Femenino: coincide con "Por categorías". _(cronosports-5k)_
-- **AWARD_MATCH** Podio Mayores Masculino: coincide con "Por categorías". _(cronosports-5k)_
+- **AWARD_MATCH** Podio Juvenil Damas: coincide con "Por categorías". _(cronosports-5k)_
+- **AWARD_MATCH** Podio Juvenil Varones: coincide con "Por categorías". _(cronosports-5k)_
+- **AWARD_MATCH** Podio Master Damas: coincide con "Por categorías". _(cronosports-5k)_
+- **AWARD_MATCH** Podio Master Varones: coincide con "Por categorías". _(cronosports-5k)_
+- **AWARD_MATCH** Podio Mayor Damas: coincide con "Por categorías". _(cronosports-5k)_
+- **AWARD_MATCH** Podio Mayor Varones: coincide con "Por categorías". _(cronosports-5k)_

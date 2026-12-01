@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "90d36bc7784d",
+  "version": "3b24e74d532c",
   "generatedAt": "2026-11-29T14:57:31Z",
   "sourceChecksums": {
     "data/raw/5k/CARRERA BENEFICA RESULTADOS.xlsx": "3d820ca518859c64951cf19778830e9156b8c49034c43333fa64f630633dec46"
@@ -68,12 +68,7 @@
       "awards": [
         {
           "groupId": "5k:general:masculino",
-          "label": "General Masculino",
-          "position": 1
-        },
-        {
-          "groupId": "5k:juvenil:masculino",
-          "label": "Juvenil Masculino",
+          "label": "General Varones",
           "position": 1
         }
       ],
@@ -108,12 +103,7 @@
       "awards": [
         {
           "groupId": "5k:general:masculino",
-          "label": "General Masculino",
-          "position": 2
-        },
-        {
-          "groupId": "5k:juvenil:masculino",
-          "label": "Juvenil Masculino",
+          "label": "General Varones",
           "position": 2
         }
       ],
@@ -148,13 +138,8 @@
       "awards": [
         {
           "groupId": "5k:general:masculino",
-          "label": "General Masculino",
+          "label": "General Varones",
           "position": 3
-        },
-        {
-          "groupId": "5k:master:masculino",
-          "label": "Master Masculino",
-          "position": 1
         }
       ],
       "profileAvailable": true,
@@ -188,7 +173,7 @@
       "awards": [
         {
           "groupId": "5k:mayor:masculino",
-          "label": "Mayores Masculino",
+          "label": "Mayor Varones",
           "position": 1
         }
       ],
@@ -223,7 +208,7 @@
       "awards": [
         {
           "groupId": "5k:mayor:masculino",
-          "label": "Mayores Masculino",
+          "label": "Mayor Varones",
           "position": 2
         }
       ],
@@ -258,7 +243,7 @@
       "awards": [
         {
           "groupId": "5k:mayor:masculino",
-          "label": "Mayores Masculino",
+          "label": "Mayor Varones",
           "position": 3
         }
       ],
@@ -293,12 +278,7 @@
       "awards": [
         {
           "groupId": "5k:general:femenino",
-          "label": "General Femenino",
-          "position": 1
-        },
-        {
-          "groupId": "5k:mayor:femenino",
-          "label": "Mayores Femenino",
+          "label": "General Damas",
           "position": 1
         }
       ],
@@ -333,8 +313,8 @@
       "awards": [
         {
           "groupId": "5k:juvenil:masculino",
-          "label": "Juvenil Masculino",
-          "position": 3
+          "label": "Juvenil Varones",
+          "position": 1
         }
       ],
       "profileAvailable": true,
@@ -368,12 +348,7 @@
       "awards": [
         {
           "groupId": "5k:general:femenino",
-          "label": "General Femenino",
-          "position": 2
-        },
-        {
-          "groupId": "5k:mayor:femenino",
-          "label": "Mayores Femenino",
+          "label": "General Damas",
           "position": 2
         }
       ],
@@ -524,13 +499,8 @@
       "awards": [
         {
           "groupId": "5k:general:femenino",
-          "label": "General Femenino",
+          "label": "General Damas",
           "position": 3
-        },
-        {
-          "groupId": "5k:master:femenino",
-          "label": "Master Femenino",
-          "position": 1
         }
       ],
       "profileAvailable": true,
@@ -593,8 +563,8 @@
       "awards": [
         {
           "groupId": "5k:mayor:femenino",
-          "label": "Mayores Femenino",
-          "position": 3
+          "label": "Mayor Damas",
+          "position": 1
         }
       ],
       "profileAvailable": true,
@@ -628,8 +598,8 @@
       "awards": [
         {
           "groupId": "5k:master:masculino",
-          "label": "Master Masculino",
-          "position": 2
+          "label": "Master Varones",
+          "position": 1
         }
       ],
       "profileAvailable": true,
@@ -718,7 +688,13 @@
       "categoryRankPopulation": 16,
       "paceSecondsPerKm": 291.832,
       "averageSpeedKmh": 12.335864469969025,
-      "awards": [],
+      "awards": [
+        {
+          "groupId": "5k:juvenil:masculino",
+          "label": "Juvenil Varones",
+          "position": 2
+        }
+      ],
       "profileAvailable": true,
       "certificateAvailable": false,
       "socialPreviewAllowed": false,
@@ -808,8 +784,8 @@
       "awards": [
         {
           "groupId": "5k:master:masculino",
-          "label": "Master Masculino",
-          "position": 3
+          "label": "Master Varones",
+          "position": 2
         }
       ],
       "profileAvailable": true,
@@ -898,7 +874,13 @@
       "categoryRankPopulation": 16,
       "paceSecondsPerKm": 300.0538,
       "averageSpeedKmh": 11.997848385856136,
-      "awards": [],
+      "awards": [
+        {
+          "groupId": "5k:juvenil:masculino",
+          "label": "Juvenil Varones",
+          "position": 3
+        }
+      ],
       "profileAvailable": true,
       "certificateAvailable": false,
       "socialPreviewAllowed": false,
@@ -930,7 +912,7 @@
       "awards": [
         {
           "groupId": "5k:juvenil:femenino",
-          "label": "Juvenil Femenino",
+          "label": "Juvenil Damas",
           "position": 1
         }
       ],
@@ -994,8 +976,8 @@
       "awards": [
         {
           "groupId": "5k:master:femenino",
-          "label": "Master Femenino",
-          "position": 2
+          "label": "Master Damas",
+          "position": 1
         }
       ],
       "profileAvailable": true,
@@ -1026,7 +1008,13 @@
       "categoryRankPopulation": 35,
       "paceSecondsPerKm": 307.2258,
       "averageSpeedKmh": 11.717765890755269,
-      "awards": [],
+      "awards": [
+        {
+          "groupId": "5k:mayor:femenino",
+          "label": "Mayor Damas",
+          "position": 2
+        }
+      ],
       "profileAvailable": true,
       "certificateAvailable": true,
       "socialPreviewAllowed": true,
@@ -1058,8 +1046,8 @@
       "awards": [
         {
           "groupId": "5k:master:femenino",
-          "label": "Master Femenino",
-          "position": 3
+          "label": "Master Damas",
+          "position": 2
         }
       ],
       "profileAvailable": true,
@@ -1090,7 +1078,13 @@
       "categoryRankPopulation": 35,
       "paceSecondsPerKm": 308.39279999999997,
       "averageSpeedKmh": 11.673424282278964,
-      "awards": [],
+      "awards": [
+        {
+          "groupId": "5k:mayor:femenino",
+          "label": "Mayor Damas",
+          "position": 3
+        }
+      ],
       "profileAvailable": true,
       "certificateAvailable": true,
       "socialPreviewAllowed": true,
@@ -1206,7 +1200,13 @@
       "categoryRankPopulation": 16,
       "paceSecondsPerKm": 311.9038,
       "averageSpeedKmh": 11.54202032806269,
-      "awards": [],
+      "awards": [
+        {
+          "groupId": "5k:master:masculino",
+          "label": "Master Varones",
+          "position": 3
+        }
+      ],
       "profileAvailable": true,
       "certificateAvailable": true,
       "socialPreviewAllowed": true,
@@ -1644,7 +1644,7 @@
       "awards": [
         {
           "groupId": "5k:juvenil:femenino",
-          "label": "Juvenil Femenino",
+          "label": "Juvenil Damas",
           "position": 2
         }
       ],
@@ -1734,7 +1734,13 @@
       "categoryRankPopulation": 17,
       "paceSecondsPerKm": 333.6024,
       "averageSpeedKmh": 10.791289271300206,
-      "awards": [],
+      "awards": [
+        {
+          "groupId": "5k:master:femenino",
+          "label": "Master Damas",
+          "position": 3
+        }
+      ],
       "profileAvailable": true,
       "certificateAvailable": true,
       "socialPreviewAllowed": true,
@@ -1911,7 +1917,7 @@
       "awards": [
         {
           "groupId": "5k:juvenil:femenino",
-          "label": "Juvenil Femenino",
+          "label": "Juvenil Damas",
           "position": 3
         }
       ],
@@ -4420,7 +4426,7 @@
       "groupId": "5k:general:femenino",
       "raceId": "5k",
       "kind": "division",
-      "label": "General Femenino",
+      "label": "General Damas",
       "division": "femenino",
       "categoryId": null,
       "status": "provisional",
@@ -4445,7 +4451,7 @@
       "groupId": "5k:general:masculino",
       "raceId": "5k",
       "kind": "division",
-      "label": "General Masculino",
+      "label": "General Varones",
       "division": "masculino",
       "categoryId": null,
       "status": "provisional",
@@ -4470,7 +4476,7 @@
       "groupId": "5k:juvenil:femenino",
       "raceId": "5k",
       "kind": "category",
-      "label": "Juvenil Femenino",
+      "label": "Juvenil Damas",
       "division": "femenino",
       "categoryId": "juvenil",
       "status": "provisional",
@@ -4495,7 +4501,7 @@
       "groupId": "5k:juvenil:masculino",
       "raceId": "5k",
       "kind": "category",
-      "label": "Juvenil Masculino",
+      "label": "Juvenil Varones",
       "division": "masculino",
       "categoryId": "juvenil",
       "status": "provisional",
@@ -4504,15 +4510,15 @@
       "podium": [
         {
           "position": 1,
-          "entryId": "5k-2rn6ee"
+          "entryId": "5k-fqtkk7"
         },
         {
           "position": 2,
-          "entryId": "5k-mhdmgt"
+          "entryId": "5k-xffnse"
         },
         {
           "position": 3,
-          "entryId": "5k-fqtkk7"
+          "entryId": "5k-7d44gt"
         }
       ]
     },
@@ -4520,7 +4526,7 @@
       "groupId": "5k:mayor:femenino",
       "raceId": "5k",
       "kind": "category",
-      "label": "Mayores Femenino",
+      "label": "Mayor Damas",
       "division": "femenino",
       "categoryId": "mayor",
       "status": "provisional",
@@ -4529,15 +4535,15 @@
       "podium": [
         {
           "position": 1,
-          "entryId": "5k-uw3s3d"
+          "entryId": "5k-fx7tuq"
         },
         {
           "position": 2,
-          "entryId": "5k-2ma5w3"
+          "entryId": "5k-gj7b2g"
         },
         {
           "position": 3,
-          "entryId": "5k-fx7tuq"
+          "entryId": "5k-uxpvuf"
         }
       ]
     },
@@ -4545,7 +4551,7 @@
       "groupId": "5k:mayor:masculino",
       "raceId": "5k",
       "kind": "category",
-      "label": "Mayores Masculino",
+      "label": "Mayor Varones",
       "division": "masculino",
       "categoryId": "mayor",
       "status": "provisional",
@@ -4570,7 +4576,7 @@
       "groupId": "5k:master:femenino",
       "raceId": "5k",
       "kind": "category",
-      "label": "Master Femenino",
+      "label": "Master Damas",
       "division": "femenino",
       "categoryId": "master",
       "status": "provisional",
@@ -4579,15 +4585,15 @@
       "podium": [
         {
           "position": 1,
-          "entryId": "5k-cr53np"
-        },
-        {
-          "position": 2,
           "entryId": "5k-ef56nc"
         },
         {
-          "position": 3,
+          "position": 2,
           "entryId": "5k-pa79zw"
+        },
+        {
+          "position": 3,
+          "entryId": "5k-bdyw68"
         }
       ]
     },
@@ -4595,7 +4601,7 @@
       "groupId": "5k:master:masculino",
       "raceId": "5k",
       "kind": "category",
-      "label": "Master Masculino",
+      "label": "Master Varones",
       "division": "masculino",
       "categoryId": "master",
       "status": "provisional",
@@ -4604,15 +4610,15 @@
       "podium": [
         {
           "position": 1,
-          "entryId": "5k-7susnn"
-        },
-        {
-          "position": 2,
           "entryId": "5k-nvzw92"
         },
         {
-          "position": 3,
+          "position": 2,
           "entryId": "5k-66fjdu"
+        },
+        {
+          "position": 3,
+          "entryId": "5k-tsa8wu"
         }
       ]
     }

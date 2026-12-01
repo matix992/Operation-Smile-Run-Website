@@ -2,7 +2,7 @@
   "name": "resultados-operacion-sonrisa-ccs-2026",
   "version": "1.0.0",
   "private": true,
-  "description": "Resultados de la Carrera Ben\u00e9fica Operaci\u00f3n Sonrisa CCS 2026",
+  "description": "Resultados de la Carrera Benéfica Operación Sonrisa CCS 2026",
   "engines": {
     "node": ">=20.9"
   },
@@ -18,7 +18,8 @@
     "data:import": "tsx scripts/import.ts",
     "data:publish": "tsx scripts/publish.ts",
     "data:rollback": "tsx scripts/rollback.ts",
-    "check": "npm run typecheck && npm run lint && npm test"
+    "check": "npm run typecheck && npm run lint && npm test",
+    "data:sample": "tsx scripts/sample-data.ts"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

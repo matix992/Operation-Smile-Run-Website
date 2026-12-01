@@ -7,7 +7,7 @@
  */
 
 export type DivisionId = "femenino" | "masculino";
-export type CategoryId = "juvenil" | "mayor" | "master";
+export type CategoryId = "juvenil" | "mayor" | "master" | "ninos";
 export type RankingBasis = "official-order" | "gun" | "chip";
 export type TimeField = "gun" | "chip";
 
@@ -15,6 +15,13 @@ export const EVENT = {
   eventId: "operacion-sonrisa-ccs-2026",
   name: "Carrera Benéfica Operación Sonrisa CCS 2026",
   shortName: "Carrera Operación Sonrisa CCS",
+  /** Campaign name and mark as used in the Instagram posts (design-system/README.md). */
+  campaignName: "Carrera Operación Sonrisa 2026",
+  mark: "OPS RUN 26'",
+  /** Display date as in the posts. */
+  dateShort: "29.11.26",
+  /** Scheduled start, from the "Fiesta SOLIDARIA" post. The recorded start is in the timing file. */
+  scheduledStart: "07:00",
   edition: "2026",
   /** ISO date (local, America/La_Paz). Confirmed by the results spreadsheet header ("Fecha: 29/11/2026"). */
   date: "2026-11-29",
@@ -57,13 +64,16 @@ export interface CategoryConfig {
 
 export const CATEGORIES: CategoryConfig[] = [
   { id: "juvenil", label: "Juvenil", ageLabel: "15 a 19 años", sourceAliases: ["juvenil 15 a 19 5 km"] },
-  { id: "mayor", label: "Mayores", ageLabel: "20 a 35 años", sourceAliases: ["mayor 20 a 35 5 km"] },
+  { id: "mayor", label: "Mayor", ageLabel: "20 a 35 años", sourceAliases: ["mayor 20 a 35 5 km"] },
   { id: "master", label: "Master", ageLabel: "35 años o más", sourceAliases: ["master 35 anos 5 km"] },
+  // From the "CATEGORÍAS" post. No 1.5K timing file yet, so the source alias is a best guess.
+  { id: "ninos", label: "Niños", ageLabel: "hasta 10 años", sourceAliases: ["ninos hasta 10", "ninos hasta 10 1 5 km", "infantil"] },
 ];
 
-export const DIVISIONS: { id: DivisionId; label: string; short: string; sourceAliases: string[] }[] = [
-  { id: "femenino", label: "Femenino", short: "F", sourceAliases: ["femenino", "f", "mujer", "damas"] },
-  { id: "masculino", label: "Masculino", short: "M", sourceAliases: ["masculino", "m", "hombre", "varones"] },
+/** Labels and URL slugs follow the design-system glossary: Damas / Varones. */
+export const DIVISIONS: { id: DivisionId; label: string; short: string; slug: string; sourceAliases: string[] }[] = [
+  { id: "femenino", label: "Damas", short: "F", slug: "damas", sourceAliases: ["femenino", "f", "mujer", "damas"] },
+  { id: "masculino", label: "Varones", short: "M", slug: "varones", sourceAliases: ["masculino", "m", "hombre", "varones"] },
 ];
 
 export interface AwardConfig {
@@ -75,7 +85,8 @@ export interface AwardConfig {
   groups: ("division" | "category")[];
   /**
    * Whether an athlete can appear in both the overall-by-division podium and a
-   * category podium. No rule was supplied, so nobody is excluded (documented).
+   * category podium. The design brief sets the no-double-award rule (false):
+   * an overall winner is removed from their category podium. Still provisional.
    */
   allowMultipleAwards: boolean;
 }
@@ -85,6 +96,8 @@ export interface RaceConfig {
   /** Value used in URLs (?distancia=). */
   slug: string;
   name: string;
+  /** RaceCard subtitle ("Recorrido completo", "Niños"). */
+  subtitle: string;
   distanceMeters: number;
   resultsAvailable: boolean;
   /**
@@ -108,27 +121,30 @@ export const RACES: RaceConfig[] = [
     raceId: "1.5k",
     slug: "1.5k",
     name: "1.5K",
+    subtitle: "Niños",
     distanceMeters: 1500,
     // No timing file for 1.5K has been supplied.
     resultsAvailable: false,
     rankingBasis: "official-order",
     officialTimeField: "gun",
-    categories: [],
+    categories: ["ninos"],
     categoryRankingGroup: "category-division",
-    awards: { status: "provisional", podiumSize: 3, groups: ["division", "category"], allowMultipleAwards: true },
+    // One category (Niños): podiums by category only, Damas and Varones.
+    awards: { status: "provisional", podiumSize: 3, groups: ["category"], allowMultipleAwards: false },
     suspiciousPace: { minSecondsPerKm: 150, maxSecondsPerKm: 1200 },
   },
   {
     raceId: "5k",
     slug: "5k",
     name: "5K",
+    subtitle: "Recorrido completo",
     distanceMeters: 5000,
     resultsAvailable: true,
     rankingBasis: "official-order",
     officialTimeField: "gun",
     categories: ["juvenil", "mayor", "master"],
     categoryRankingGroup: "category-division",
-    awards: { status: "provisional", podiumSize: 3, groups: ["division", "category"], allowMultipleAwards: true },
+    awards: { status: "provisional", podiumSize: 3, groups: ["division", "category"], allowMultipleAwards: false },
     suspiciousPace: { minSecondsPerKm: 150, maxSecondsPerKm: 900 },
   },
 ];
@@ -148,7 +164,7 @@ export interface PrivacyConfig {
 }
 
 export const PRIVACY: PrivacyConfig = {
-  restrictedCategories: ["juvenil"],
+  restrictedCategories: ["juvenil", "ninos"],
   minorsPublicationAuthorized: false,
   indexAthletePages: false,
 };
@@ -158,6 +174,34 @@ export const SITE = {
   locale: "es-BO",
   defaultPageSize: 50,
   pageSizes: [25, 50, 100],
+};
+
+/**
+ * Sponsor strip groups, in the order of the posts' footer. Logo files are not
+ * supplied yet: when they arrive, put them in /public/brand and set `logo`.
+ * Never redraw a sponsor mark.
+ */
+export const SPONSORS: { label: string; items: { name: string; logo?: string }[] }[] = [
+  { label: "Organiza", items: [{ name: "PEP Running" }, { name: "Operación Sonrisa" }] },
+  { label: "Auspiciador principal", items: [{ name: "Tigo" }] },
+  { label: "Auspicia", items: [{ name: "Macor" }] },
+  { label: "Puntos de venta", items: [{ name: "Farmacorp" }, { name: "SuperTicket" }] },
+];
+
+/**
+ * Cause figures for the impact band and /la-causa.
+ * TODO(organizer): every value is null until the organizer confirms it
+ * (the posts show "[X]%", "Bs [0000]", "[000] sonrisas"). Null values are
+ * not rendered: the site never shows a placeholder or an invented number.
+ */
+export const CAUSE = {
+  donatedPercent: null as number | null,
+  raisedBs: null as number | null,
+  surgeries: null as number | null,
+  donateUrl: null as string | null,
+  foundationUrl: "https://www.operationsmile.org/",
+  /** Foundation quote for /la-causa. TODO(organizer): supply a quote approved by the foundation. */
+  quote: null as { text: string; author: string } | null,
 };
 
 export function getRaceConfig(raceIdOrSlug: string): RaceConfig | undefined {
@@ -170,4 +214,10 @@ export function getCategoryConfig(id: string | null | undefined): CategoryConfig
 
 export function getDivisionConfig(id: string | null | undefined) {
   return DIVISIONS.find((d) => d.id === id);
+}
+
+/** Accepts the glossary slug (damas/varones) and the legacy id (femenino/masculino). */
+export function divisionFromSlug(slug: string | null | undefined): DivisionId | null {
+  if (!slug) return null;
+  return DIVISIONS.find((d) => d.slug === slug || d.id === slug)?.id ?? null;
 }

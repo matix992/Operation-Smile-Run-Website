@@ -1,17 +1,31 @@
 import "server-only";
-import raw from "@/data/public/results.json";
-import { getRaceConfig, RACES, SITE, type RaceConfig } from "@/config/event";
+import published from "@/data/public/results.json";
+import sample from "@/data/sample/results.json";
+import { divisionFromSlug, getRaceConfig, RACES, SITE, type RaceConfig } from "@/config/event";
 import { formatDuration } from "@/lib/formatting/time";
+import { normalizeBib } from "@/lib/formatting/text";
 import { searchRecords, type SearchRecord } from "@/lib/search/search";
-import { PublicDataset, type AwardGroup, type PublicEntry, type PublicRace } from "@/schemas";
-import { CATEGORY_FROM_SLUG, CATEGORY_SLUG, groupShort } from "./labels";
+import { PublicDataset, type AwardGroup, type PublicEntry, type PublicRace, type SplitResult } from "@/schemas";
+import { CATEGORY_FROM_SLUG, CATEGORY_SLUG, divisionSlug, groupShort } from "./labels";
 
-/** Validated once at startup: a malformed dataset fails the build, not a page view. */
-const DATA: PublicDataset = PublicDataset.parse(raw);
+/**
+ * The only data source of the site. `data/public/results.json` is produced by
+ * the import pipeline from the timing export (see README); swapping it never
+ * touches UI code. RESULTS_DATASET=sample loads the fictitious fixture in
+ * data/sample/ for UI work (DNF/DSQ rows, splits, 1.5K).
+ *
+ * Validated once at startup: a malformed dataset fails the build, not a page view.
+ */
+const DATA: PublicDataset = PublicDataset.parse(process.env.RESULTS_DATASET === "sample" ? sample : published);
 const BY_ID = new Map(DATA.entries.map((e) => [e.entryId, e]));
 
 export function getDataset() {
   return DATA;
+}
+
+/** True when the fictitious sample dataset is loaded. */
+export function isSampleData(): boolean {
+  return DATA.sample === true;
 }
 
 export function getRaces(): { config: RaceConfig; stats: PublicRace }[] {
@@ -35,6 +49,38 @@ export function getEntries(raceId: string): PublicEntry[] {
 
 export function getEntry(entryId: string): PublicEntry | undefined {
   return BY_ID.get(entryId);
+}
+
+/** Entries with this bib (across distances); leading zeros and "#" are ignored. */
+export function getEntriesByBib(bib: string): PublicEntry[] {
+  const b = normalizeBib(bib.replace(/^#/, ""));
+  return b ? DATA.entries.filter((e) => e.bib === b && e.profileAvailable) : [];
+}
+
+/** The runner's reading at a split point, if any. */
+export function splitOf(e: PublicEntry, splitId: string | null | undefined): SplitResult | null {
+  if (!splitId) return null;
+  return e.splits?.find((s) => s.id === splitId) ?? null;
+}
+
+/** Local wall time the runner crossed the finish: recorded start + official (gun) time. "07:28". */
+export function finishClock(e: PublicEntry): string | null {
+  const start = DATA.races.find((r) => r.raceId === e.raceId)?.startTimeLocal;
+  if (!start || e.gunTimeMs == null) return null;
+  const [h, m, s] = start.split(":").map(Number) as [number, number, number];
+  const total = Math.round((h * 3600 + m * 60 + (s || 0)) + e.gunTimeMs / 1000);
+  const hh = Math.floor(total / 3600) % 24;
+  const mm = Math.floor((total % 3600) / 60);
+  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+}
+
+/** Started ("largaron") and finished ("finalizaron") counts for the RaceCard. */
+export function raceCounts(raceId: string): { started: number; finished: number } {
+  const own = getEntries(raceId);
+  return {
+    started: own.filter((e) => e.status !== "DNS").length,
+    finished: own.filter((e) => e.overallRank != null).length,
+  };
 }
 
 export function getProfileEntries(): PublicEntry[] {
@@ -75,6 +121,8 @@ export interface ResultsQuery {
   raceId: string;
   division: "femenino" | "masculino" | null;
   categoryId: string | null;
+  /** Split point id (?parcial=): places and times at that point. */
+  split: string | null;
   status: string | null;
   q: string;
   sort: SortKey;
@@ -99,10 +147,12 @@ export function parseResultsQuery(params: Params): ResultsQuery {
   const perPage = SITE.pageSizes.includes(perPageRaw) ? perPageRaw : SITE.defaultPageSize;
   const page = Math.max(1, Math.floor(Number(one(params, "page")) || 1));
   const status = one(params, "estado");
+  const parcial = one(params, "parcial");
   return {
     raceId: race.config.raceId,
-    division: g === "femenino" || g === "masculino" ? g : null,
+    division: divisionFromSlug(g),
     categoryId: cat && race.config.categories.includes(cat as never) ? cat : null,
+    split: parcial && race.stats.splitPoints?.some((p) => p.id === parcial) ? parcial : null,
     status: status && ["FINISHED", "UNKNOWN", "DNF", "DNS", "DQ"].includes(status) ? status : null,
     q: (one(params, "q") ?? "").slice(0, 80),
     sort,
@@ -117,8 +167,9 @@ export function resultsHref(q: Partial<ResultsQuery> & { raceId: string }, base 
   const race = getRaceConfig(q.raceId);
   const sp = new URLSearchParams();
   sp.set("distancia", race?.slug ?? q.raceId);
-  if (q.division) sp.set("genero", q.division);
+  if (q.division) sp.set("genero", divisionSlug(q.division) ?? q.division);
   if (q.categoryId) sp.set("categoria", CATEGORY_SLUG[q.categoryId] ?? q.categoryId);
+  if (q.split) sp.set("parcial", q.split);
   if (q.status) sp.set("estado", q.status);
   if (q.q) sp.set("q", q.q);
   if (q.sort && q.sort !== "puesto") sp.set("orden", q.sort);
@@ -166,8 +217,13 @@ export function filterEntries(q: Omit<ResultsQuery, "page" | "perPage" | "sort" 
 
 export function queryResults(q: ResultsQuery) {
   const filtered = filterEntries(q);
+  const splitRank = (e: PublicEntry) => splitOf(e, q.split)?.rank ?? null;
   const sorted = [...filtered].sort((a, b) => {
-    const c = compare(a, b, q.sort);
+    // With a split selected, the default order is the place at that split.
+    const c =
+      q.split && q.sort === "puesto"
+        ? (splitRank(a) ?? 1e9) - (splitRank(b) ?? 1e9)
+        : compare(a, b, q.sort);
     const tie = compare(a, b, "puesto") || Number(a.bib) - Number(b.bib);
     return (q.dir === "desc" ? -c : c) || tie;
   });
@@ -180,7 +236,7 @@ export function queryResults(q: ResultsQuery) {
 
 /** Counts per filter option given the other active filters (for "Femenino (73)"). */
 export function facetCounts(q: ResultsQuery) {
-  const base = { raceId: q.raceId, q: q.q, status: q.status };
+  const base = { raceId: q.raceId, q: q.q, status: q.status, split: null };
   const division: Record<string, number> = {};
   for (const d of ["femenino", "masculino"] as const) {
     division[d] = filterEntries({ ...base, division: d, categoryId: q.categoryId }).length;
@@ -200,7 +256,7 @@ export function facetCounts(q: ResultsQuery) {
 
 /** Page (with default sorting) on which an entry appears inside a filtered view. */
 export function pageOf(entry: PublicEntry, filter: Partial<ResultsQuery>, perPage = SITE.defaultPageSize): number {
-  const list = filterEntries({ raceId: entry.raceId, division: filter.division ?? null, categoryId: filter.categoryId ?? null, status: null, q: "" })
+  const list = filterEntries({ raceId: entry.raceId, division: filter.division ?? null, categoryId: filter.categoryId ?? null, split: null, status: null, q: "" })
     .filter((e) => e.overallRank != null)
     .sort((a, b) => a.overallRank! - b.overallRank!);
   const idx = list.findIndex((e) => e.entryId === entry.entryId);

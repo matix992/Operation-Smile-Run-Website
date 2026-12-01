@@ -401,7 +401,13 @@ function crossCheck(sheet: ParsedSheet, race: RaceConfig, ranked: RankedEntry[],
       .filter((m) => m.row.position != null && m.row.position <= race.awards.podiumSize)
       .map((m) => `${m.row.position}:${m.entry.entryId}`)
       .join(",");
-    const calculatedTop = group.podium.map((p) => `${p.position}:${p.entryId}`).join(",");
+    // Compare with the category ranking itself: with the no-double-award rule
+    // the podium intentionally differs from the category classification.
+    const calculatedTop = own
+      .filter((e) => e.categoryId === first.categoryId && e.competitionDivision === first.competitionDivision && e.derived.categoryRank != null && e.derived.categoryRank <= race.awards.podiumSize)
+      .sort((a, b) => a.derived.categoryRank! - b.derived.categoryRank! || Number(a.bibNumber) - Number(b.bibNumber))
+      .map((e) => `${e.derived.categoryRank}:${e.entryId}`)
+      .join(",");
     if (officialTop !== calculatedTop) {
       group.withheldReason = "El podio calculado no coincide con la clasificación por categorías de la planilla oficial.";
       log.warning("AWARD_DISCREPANCY", `Podio ${group.label}: la planilla y el cálculo difieren. Se retiene hasta su confirmación.`, { raceId: race.raceId, source: sheet.sheet });

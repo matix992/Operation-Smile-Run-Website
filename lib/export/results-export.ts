@@ -11,13 +11,13 @@ import { formatDuration, formatPace } from "@/lib/formatting/time";
 import type { PublicEntry } from "@/schemas";
 
 export const CSV_HEADERS = [
-  "Posición general",
+  "Puesto general",
   "Dorsal",
-  "Atleta",
-  "Género",
+  "Corredor",
+  "Damas/Varones",
   "Categoría",
-  "Posición por género",
-  "Posición por categoría",
+  "Puesto Damas/Varones",
+  "Puesto en categoría",
   "Tiempo oficial",
   "Tiempo chip",
   "Ritmo (min/km)",
@@ -79,12 +79,12 @@ export async function resultsPdf(
   const line = rgb(0.9, 0.886, 0.851);
   const gold = rgb(0.843, 0.6, 0.267);
   const cols: { label: string; w: number; align?: "right"; get: (e: PublicEntry) => string; font?: PDFFont }[] = [
-    { label: "Pos.", w: 30, align: "right", get: (e) => String(e.overallRank ?? "—"), font: semi },
+    { label: "Puesto", w: 30, align: "right", get: (e) => String(e.overallRank ?? "—"), font: semi },
     { label: "Dorsal", w: 38, align: "right", get: (e) => e.bib },
-    { label: "Atleta", w: 136, get: (e) => entryName(e), font: semi },
-    { label: "Gén.", w: 28, get: (e) => (e.division === "femenino" ? "F" : e.division === "masculino" ? "M" : "—") },
+    { label: "Corredor", w: 136, get: (e) => entryName(e), font: semi },
+    { label: "D/V", w: 28, get: (e) => (e.division === "femenino" ? "D" : e.division === "masculino" ? "V" : "—") },
     { label: "Categoría", w: 52, get: (e) => (e.categoryId ? categoryLabel(e.categoryId) : "—") },
-    { label: "P. gén.", w: 34, align: "right", get: (e) => String(e.divisionRank ?? "—") },
+    { label: "P. D/V", w: 34, align: "right", get: (e) => String(e.divisionRank ?? "—") },
     { label: "P. cat.", w: 34, align: "right", get: (e) => String(e.categoryRank ?? "—") },
     { label: "Oficial", w: 46, align: "right", get: (e) => formatDuration(e.officialTimeMs), font: semi },
     { label: "Chip", w: 42, align: "right", get: (e) => (e.chipTimeMs != null ? formatDuration(e.chipTimeMs) : "rev.") },

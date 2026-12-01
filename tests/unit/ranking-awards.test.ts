@@ -6,7 +6,7 @@ import { validateSplits, segmentsOf } from "@/lib/validation/splits";
 import { entry } from "../fixtures/factory";
 
 const base = getRaceConfig("5k")!;
-const gunRace: RaceConfig = { ...base, rankingBasis: "gun" };
+const gunRace: RaceConfig = { ...base, rankingBasis: "gun", awards: { ...base.awards, allowMultipleAwards: true } };
 
 describe("ranking engine", () => {
   it("ranks overall, division and category separately by integer ms", () => {
