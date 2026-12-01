@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { Bib } from "@/components/athletes/Bib";
+import { notFound, redirect } from "next/navigation";
 import { ShareActions } from "@/components/athletes/ShareActions";
-import { TimeHistogram } from "@/components/athletes/TimeHistogram";
-import { AwardMark, StatusBadge } from "@/components/ui/Badges";
-import { Icon } from "@/components/ui/Icon";
-import { SmileArc } from "@/components/ui/SmileArc";
+import { Notices } from "@/components/layout/Notices";
+import { Section } from "@/components/layout/primitives";
+import { Icon } from "@/components/ops/Icon";
+import { SearchBox } from "@/components/ops/SearchBox";
+import { Bib, Button, Chip, DuoHeadline, RankBox, SplitsTable, StatusChip, type SplitRow } from "@/components/ops/ops";
 import { EVENT, getRaceConfig, SITE } from "@/config/event";
-import { categoryWithAges, divisionLabel, categoryLabel, entryName, rankText } from "@/lib/data/labels";
-import { getEntry, getProfileEntries, getRace, pageOf, resultsHref, timeHistogram } from "@/lib/data/results";
-import { formatDuration, formatPace, formatSpeed, formatDifference, isoDuration } from "@/lib/formatting/time";
-import { formatEventDate } from "@/lib/formatting/dates";
+import { bibDisplay, categoryLabel, divisionLabel, entryName } from "@/lib/data/labels";
+import { finishClock, getEntriesByBib, getEntry, getProfileEntries, getRace, pageOf, resultsHref } from "@/lib/data/results";
+import { rowStatus } from "@/lib/data/view";
+import { formatClock } from "@/lib/formatting/dates";
+import { formatDuration, formatPace, isoDuration } from "@/lib/formatting/time";
+import type { PublicEntry } from "@/schemas";
 
-export const dynamicParams = false;
+// Runner pages are prerendered; other values are tried as a bib (/resultados/137) and redirected.
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return getProfileEntries().map((e) => ({ entryId: e.entryId }));
@@ -21,248 +24,250 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ entryId: string }> };
 
+function resolve(param: string): PublicEntry | undefined {
+  const e = getEntry(param);
+  if (e?.profileAvailable) return e;
+  if (/^#?\d+$/.test(param)) {
+    const hits = getEntriesByBib(param);
+    if (hits.length === 1) redirect(`/resultados/${hits[0]!.entryId}`);
+    if (hits.length > 1) redirect(`/resultados?q=${encodeURIComponent(param)}`);
+  }
+  return undefined;
+}
+
+const km = (m: number) => `${(m / 1000).toLocaleString("es-BO")} km`;
+
+/** "1° Damas", "1° Mayor" from the award group id ("5k:general:femenino", "5k:mayor:femenino"). */
+function awardChip(a: PublicEntry["awards"][number]): string {
+  const [, group, division] = a.groupId.split(":");
+  return `${a.position}° ${group === "general" ? divisionLabel(division) : categoryLabel(group)}`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const e = getEntry((await params).entryId);
-  if (!e || !e.profileAvailable) return { title: "Resultado no encontrado", robots: { index: false } };
+  const e = resolve(decodeURIComponent((await params).entryId));
+  if (!e) return { title: "Corredor no encontrado", robots: { index: false } };
   const race = getRaceConfig(e.raceId)!;
   const name = entryName(e);
-  const description = `${name} completó los ${race.name} de la ${EVENT.name} en ${formatDuration(e.officialTimeMs)}. Posición general: ${rankText(e.overallRank, e.overallRankPopulation)}.`;
+  const finished = rowStatus(e) === "OK";
+  const description = finished
+    ? `${name} cruzó la meta de ${race.name} en ${formatDuration(e.officialTimeMs)}. Puesto general ${e.overallRank} de ${e.overallRankPopulation}.`
+    : `Resultado de ${name} en ${race.name}, ${EVENT.campaignName}.`;
   return {
-    title: `${name} — ${race.name}`,
+    title: `${name} · ${race.name}`,
     description,
     alternates: { canonical: `/resultados/${e.entryId}` },
     robots: e.indexable ? undefined : { index: false, follow: true },
-    openGraph: { title: `${name} · ${race.name} en ${formatDuration(e.officialTimeMs)}`, description, url: `/resultados/${e.entryId}` },
+    openGraph: {
+      title: finished ? `${name} · ${race.name} en ${formatDuration(e.officialTimeMs)}` : `${name} · ${race.name}`,
+      description,
+      url: `/resultados/${e.entryId}`,
+    },
   };
 }
 
-export default async function AthletePage({ params }: Props) {
-  const e = getEntry((await params).entryId);
-  if (!e || !e.profileAvailable) notFound();
+export default async function RunnerPage({ params }: Props) {
+  const e = resolve(decodeURIComponent((await params).entryId));
+  if (!e) notFound();
   const race = getRace(e.raceId)!;
   const cfg = race.config;
   const name = entryName(e);
-  const finished = e.status === "FINISHED" && e.officialTimeMs != null;
-  const provisionalAwards = cfg.awards.status !== "confirmed";
-  const url = `${SITE.url}/resultados/${e.entryId}`;
+  const status = rowStatus(e);
+  const finished = status === "OK";
   const restricted = e.visibility === "restricted";
+  const url = `${SITE.url}/resultados/${e.entryId}`;
+  const crossed = finishClock(e);
+  const distance = cfg.raceId === "1.5k" ? "1.5K" : cfg.name;
 
-  const overallHref = resultsHref({ raceId: e.raceId, page: pageOf(e, {}) });
-  const divisionHref = resultsHref({ raceId: e.raceId, division: e.division, page: pageOf(e, { division: e.division }) });
-  const categoryHref = resultsHref({ raceId: e.raceId, division: e.division, categoryId: e.categoryId, page: pageOf(e, { division: e.division, categoryId: e.categoryId }) });
+  const highlight = (filter: Parameters<typeof pageOf>[1]) =>
+    `${resultsHref({ raceId: e.raceId, ...filter, page: pageOf(e, filter) })}&resaltar=${e.entryId}#e-${e.entryId}`;
 
-  const hist = finished && !restricted ? timeHistogram(e.raceId) : null;
-  const median = race.stats.medianTimeMs;
-  const aheadPct =
-    finished && e.overallRank && e.overallRankPopulation && e.overallRankPopulation > 1
-      ? Math.floor(((e.overallRankPopulation - e.overallRank) / (e.overallRankPopulation - 1)) * 100)
-      : null;
+  const serif = finished ? "¡Lo lograste!" : status === "DNF" ? "Gracias por correr," : "Tu resultado,";
+  const share = finished
+    ? `¡Crucé la meta de la ${EVENT.campaignName}! ${cfg.name} en ${formatDuration(e.officialTimeMs)}. Corrimos por más sonrisas.`
+    : `Corrí la ${EVENT.campaignName} por más sonrisas.`;
 
-  const shareMessage = finished
-    ? `¡Completé los ${cfg.name} de la ${EVENT.name} en ${formatDuration(e.officialTimeMs)}! Puesto ${e.overallRank} de ${e.overallRankPopulation}.`
-    : `Mi resultado en la ${EVENT.name}.`;
+  const points = race.stats.splitPoints ?? [];
+  const splitRows: SplitRow[] = e.splits?.length
+    ? [
+        ...points.map((p) => {
+          const s = e.splits!.find((x) => x.id === p.id);
+          return {
+            name: p.label,
+            distance: km(p.distanceMeters),
+            clock: formatClock(s?.clock ?? null),
+            pace: s?.elapsedMs ? formatPace(s.elapsedMs / 1000 / (p.distanceMeters / 1000)) : null,
+            place: s?.rank ?? null,
+            time: s?.elapsedMs ? formatDuration(s.elapsedMs) : null,
+          };
+        }),
+        ...(finished ? [{
+          name: "Meta",
+          distance: km(cfg.distanceMeters),
+          clock: crossed,
+          pace: finished ? formatPace(e.paceSecondsPerKm) : null,
+          place: e.overallRank,
+          time: finished ? formatDuration(e.officialTimeMs) : null,
+          finish: true,
+        }] : []),
+      ]
+    : [];
 
   return (
-    <article>
-      <div className="page-head">
-        <div className="container">
-          <Link href={overallHref} className="back-link">
-            <Icon name="arrowLeft" size="s" /> Resultados {cfg.name}
+    <>
+      <Section className="runner" labelledBy="runner-title">
+        <div className="runner__top">
+          <Link href={resultsHref({ raceId: e.raceId })} className="back-link">
+            <Icon name="back" /> Resultados
           </Link>
-          <div className="athlete-head">
-            <div>
-              <h1 className="athlete-head__name">{name}</h1>
-              <SmileArc className="arc" />
-              <p className="athlete-head__meta tnum">
-                <span>Dorsal {e.bib}</span>
-                <span>{cfg.name}</span>
-                {e.categoryId ? <span>{categoryWithAges(e.categoryId)}</span> : null}
-                {e.division ? <span>{divisionLabel(e.division)}</span> : null}
-                {e.club ? <span>{e.club}</span> : null}
-              </p>
-              <div className="athlete-head__badges">
-                <StatusBadge status={e.status} />
-                {e.awards.map((a) => (
-                  <AwardMark key={a.groupId} award={a} provisional={provisionalAwards} />
-                ))}
-                {e.awards.length && provisionalAwards ? <span className="badge badge--provisional">Podio pendiente de confirmación</span> : null}
-              </div>
-            </div>
-            <div className="athlete-head__bib">
-              <Bib number={e.bib} race={cfg.name} />
-            </div>
-          </div>
-          {restricted ? (
-            <p className="notice" style={{ marginTop: "var(--space-5)" }}>
-              <Icon name="info" size="s" />
-              <span>
-                Para proteger a participantes menores de edad, en esta categoría mostramos solo el primer nombre y las
-                iniciales. <Link href="/privacidad">Más información</Link>.
-              </span>
-            </p>
-          ) : null}
+          <SearchBox className="runner__search" placeholder="Busca otro corredor" />
         </div>
-      </div>
 
-      <div className="container stack" style={{ paddingBlock: "var(--space-6) var(--space-8)" }}>
-        <section aria-labelledby="result-title" className="result-main">
-          <div className="card time-card">
-            <h2 id="result-title" className="time-card__label">
-              Tiempo oficial <span className="muted">(tiempo general)</span>
-            </h2>
-            <p className="time-card__time">
-              <time dateTime={isoDuration(e.officialTimeMs)}>{formatDuration(e.officialTimeMs)}</time>
-            </p>
-            <dl className="facts time-card__rows">
-              {race.stats.hasChipTimes ? (
-                <div>
-                  <dt>Tiempo chip</dt>
-                  <dd>{e.chipTimeMs != null ? formatDuration(e.chipTimeMs) : <small>{e.chipTimeNote ?? "No disponible"}</small>}</dd>
-                </div>
+        <div className="runner__hero">
+          <div className="runner__head">
+            <DuoHeadline as="h1" size="lg" serif={serif} display={name} id="runner-title" />
+            <p className="runner__meta body-sm muted">
+              <span className="tnum">Dorsal {e.bib}</span>
+              <span aria-hidden="true">·</span>
+              <span>{cfg.name}</span>
+              {e.categoryId ? (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {categoryLabel(e.categoryId)}
+                    {e.division ? ` ${divisionLabel(e.division)}` : ""}
+                  </span>
+                </>
               ) : null}
-              <div>
-                <dt>Ritmo promedio</dt>
-                <dd>
-                  {formatPace(e.paceSecondsPerKm)} <small>min/km</small>
-                </dd>
-              </div>
-              <div>
-                <dt>Velocidad promedio</dt>
-                <dd>
-                  {formatSpeed(e.averageSpeedKmh)} <small>km/h</small>
-                </dd>
-              </div>
-              <div>
-                <dt>Distancia</dt>
-                <dd>
-                  {(cfg.distanceMeters / 1000).toLocaleString("es-BO")} <small>km</small>
-                </dd>
-              </div>
-            </dl>
-            {race.stats.hasChipTimes ? (
-              <p className="time-card__explain">
-                El tiempo general se mide desde la señal de salida; el tiempo chip, desde que cruzaste la línea de salida
-                hasta la meta.
-              </p>
+            </p>
+            {e.awards.length ? (
+              <ul className="runner__chips" aria-label="Podios">
+                {e.awards.map((a) => (
+                  <li key={a.groupId}>
+                    <Chip tone="outline">{awardChip(a)}</Chip>
+                  </li>
+                ))}
+              </ul>
             ) : null}
           </div>
-
-          <div className="stack-s">
-            <h2 className="subhead" style={{ marginBottom: 0 }}>
-              Posiciones
-            </h2>
-            <div className="rank-grid" style={{ gridTemplateColumns: "1fr" }}>
-              <Link href={overallHref} className="rank-card">
-                <span className="rank-card__label">Posición general</span>
-                <span className="rank-card__value">
-                  {e.overallRank ?? "—"} <small>de {e.overallRankPopulation ?? "—"}</small>
-                </span>
-                <span className="rank-card__scope">Llegadas en {cfg.name}</span>
-              </Link>
-              {e.division ? (
-                <Link href={divisionHref} className="rank-card">
-                  <span className="rank-card__label">Posición por género</span>
-                  <span className="rank-card__value">
-                    {e.divisionRank ?? "—"} <small>de {e.divisionRankPopulation ?? "—"}</small>
-                  </span>
-                  <span className="rank-card__scope">{divisionLabel(e.division)}</span>
-                </Link>
-              ) : null}
-              {e.categoryId ? (
-                <Link href={categoryHref} className="rank-card">
-                  <span className="rank-card__label">Posición por categoría</span>
-                  <span className="rank-card__value">
-                    {e.categoryRank ?? "—"} <small>de {e.categoryRankPopulation ?? "—"}</small>
-                  </span>
-                  <span className="rank-card__scope">
-                    {categoryLabel(e.categoryId)} · {divisionLabel(e.division)}
-                  </span>
-                </Link>
-              ) : null}
-            </div>
+          <div className="runner__bib">
+            <Bib number={bibDisplay(e.bib)} distance={distance} float tilt={-6} />
           </div>
-        </section>
+        </div>
 
-        {hist && median != null && aheadPct != null ? (
-          <section aria-labelledby="insight-title" className="card insight">
-            <h2 id="insight-title" className="insight__headline">
-              Llegaste antes que el {aheadPct} % de quienes completaron los {cfg.name}
-            </h2>
-            <p className="insight__sub tnum">
-              Tiempo mediano de la carrera: {formatDuration(median)}. Tu tiempo: {formatDuration(e.officialTimeMs)} (
-              {formatDifference(e.officialTimeMs! - median)} respecto a la mediana).
+        <Notices awards={e.awards.length > 0} />
+
+        <div className="finish">
+          <div className="finish__main">
+            <span className="ops-label ops-muted">{finished ? "Tiempo oficial" : "Estado"}</span>
+            {finished ? (
+              <p className="num-hero finish__time">
+                <time dateTime={isoDuration(e.officialTimeMs)}>{formatDuration(e.officialTimeMs)}</time>
+              </p>
+            ) : (
+              <p className="finish__status">
+                <StatusChip status={status} />
+              </p>
+            )}
+            <p className="finish__line body-sm">
+              {finished ? <Chip tone="neutral">Finalizó</Chip> : null}
+              {finished && crossed ? <span>Cruzaste la meta a las {crossed}</span> : null}
+              {!finished && status === "DNF" ? <span>Llegar hasta aquí también cuenta. Te esperamos en la próxima.</span> : null}
             </p>
-            <TimeHistogram bins={hist.bins} binMs={hist.binMs} myTimeMs={e.officialTimeMs!} />
-          </section>
-        ) : null}
-
-        <section aria-labelledby="share-title">
-          <h2 id="share-title" className="subhead">
-            Compartir resultado
-          </h2>
-          <ShareActions url={url} message={shareMessage} subject={`Mi resultado — ${EVENT.name}`} />
-        </section>
-
-        <section aria-labelledby="cert-title">
-          <h2 id="cert-title" className="subhead">
-            Certificado de finalización
-          </h2>
-          {e.certificateAvailable ? (
-            <div className="cert">
-              <a className="cert__preview" href={`/api/certificado/${e.entryId}?formato=png`} target="_blank" rel="noopener">
-                {/* eslint-disable-next-line @next/next/no-img-element -- generated image; next/image would re-encode it */}
-                <img
-                  src={`/api/certificado/${e.entryId}?formato=png&vista=1`}
-                  alt={`Vista previa del certificado de ${name}: ${cfg.name} en ${formatDuration(e.officialTimeMs)}`}
-                  loading="lazy"
-                  width={1754}
-                  height={1240}
-                />
-              </a>
+          </div>
+          <dl className="finish__facts">
+            {finished && race.stats.hasChipTimes ? (
               <div>
-                <p>
-                  Tu certificado personalizado con tu tiempo oficial, ritmo y posición, listo para imprimir o compartir.
-                </p>
-                <div className="cert__actions">
-                  <a className="btn btn--primary" href={`/api/certificado/${e.entryId}?formato=png&descargar=1`} download>
-                    <Icon name="download" size="s" /> Descargar PNG
-                  </a>
-                  <a className="btn btn--secondary" href={`/api/certificado/${e.entryId}?formato=pdf&descargar=1`} download>
-                    <Icon name="file" size="s" /> Descargar PDF
-                  </a>
-                </div>
+                <dt className="ops-label ops-muted">Tiempo chip</dt>
+                <dd className="num-md">{e.chipTimeMs != null ? formatDuration(e.chipTimeMs) : <span className="body-sm">{e.chipTimeNote ?? "—"}</span>}</dd>
               </div>
+            ) : null}
+            {finished ? (
+              <div>
+                <dt className="ops-label ops-muted">Ritmo</dt>
+                <dd className="num-md">
+                  {formatPace(e.paceSecondsPerKm)} <span className="body-sm muted">min/km</span>
+                </dd>
+              </div>
+            ) : null}
+            <div>
+              <dt className="ops-label ops-muted">Distancia</dt>
+              <dd className="num-md">{km(cfg.distanceMeters)}</dd>
             </div>
-          ) : (
-            <p className="notice">
-              <Icon name="info" size="s" />
-              <span>
-                {restricted
-                  ? "Los certificados de esta categoría se habilitarán cuando la organización confirme la autorización de publicación para participantes menores de edad."
-                  : "El certificado estará disponible cuando este resultado haya sido verificado."}
-              </span>
-            </p>
-          )}
-        </section>
+          </dl>
+        </div>
 
-        <section aria-labelledby="fix-title" className="card card__body" style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-4)", alignItems: "center", justifyContent: "space-between" }}>
-          <div>
-            <h2 id="fix-title" className="card__title">
-              ¿Algún dato es incorrecto?
-            </h2>
-            <p className="small muted" style={{ marginTop: "var(--space-1)" }}>
-              Nombre, dorsal, categoría o tiempo. La organización revisa cada solicitud antes de modificar los resultados.
-            </p>
+        {finished ? (
+          <ul className="ranks" aria-label="Tus puestos">
+            <li>
+              <RankBox label="Puesto general" place={e.overallRank} total={e.overallRankPopulation} href={highlight({})} />
+            </li>
+            {e.division ? (
+              <li>
+                <RankBox label={`Puesto ${divisionLabel(e.division)}`} place={e.divisionRank} total={e.divisionRankPopulation} href={highlight({ division: e.division })} />
+              </li>
+            ) : null}
+            {e.categoryId ? (
+              <li>
+                <RankBox
+                  label="Puesto en categoría"
+                  place={e.categoryRank}
+                  total={e.categoryRankPopulation}
+                  href={highlight({ division: e.division, categoryId: e.categoryId })}
+                />
+              </li>
+            ) : null}
+          </ul>
+        ) : null}
+      </Section>
+
+      {splitRows.length ? (
+        <Section labelledBy="splits-title">
+          <DuoHeadline as="h2" size="md" serif="Tus" display="Parciales" id="splits-title" />
+          <div className="splits-scroll">
+            <SplitsTable rows={splitRows} caption={`Parciales de ${name} en ${cfg.name}`} />
           </div>
-          <Link href={`/contacto?tipo=correccion&entrada=${e.entryId}`} className="btn btn--secondary">
-            <Icon name="edit" size="s" /> Solicitar corrección de resultado
-          </Link>
-        </section>
+        </Section>
+      ) : null}
 
-        <p className="small muted">
-          {EVENT.name} · {formatEventDate(EVENT.date)} · {EVENT.city}
+      <Section ground="crema" labelledBy="cert-title" className="cert">
+        <DuoHeadline as="h2" size="md" serif="Certificado" display="Finisher" id="cert-title" />
+        {e.certificateAvailable ? (
+          <div className="cert__body">
+            {/* eslint-disable-next-line @next/next/no-img-element -- server-rendered PNG, already 1200×630 */}
+            <img
+              className="cert__img"
+              src={`/api/certificado/${e.entryId}?formato=png`}
+              alt={`Certificado finisher de ${name}: ${cfg.name} en ${formatDuration(e.officialTimeMs)}, ritmo ${formatPace(e.paceSecondsPerKm)} por kilómetro.`}
+              width={1200}
+              height={630}
+              loading="lazy"
+            />
+            <div className="cert__actions">
+              <Button icon="download" href={`/api/certificado/${e.entryId}?formato=png&descargar=1`} download>
+                Descargar certificado (PNG)
+              </Button>
+              <a className="ops-link cert__pdf" href={`/api/certificado/${e.entryId}?formato=pdf&descargar=1`} download>
+                También en PDF
+              </a>
+            </div>
+            <ShareActions url={url} message={share} />
+          </div>
+        ) : (
+          <p className="lede">
+            {restricted
+              ? "Para cuidar a quienes corren siendo menores de edad, mostramos solo el primer nombre y las iniciales, y el certificado se habilitará cuando la organización lo autorice."
+              : finished
+                ? "Tu certificado estará disponible cuando verifiquemos este resultado."
+                : "El certificado finisher es para quienes cruzan la meta. ¡Nos vemos en la próxima!"}
+          </p>
+        )}
+        <p className="cert__fix body-sm">
+          ¿Algo no está bien?{" "}
+          <Link className="ops-link" href={`/contacto?tipo=correccion&entrada=${e.entryId}`}>
+            Solicitar corrección
+          </Link>
         </p>
-      </div>
-    </article>
+      </Section>
+    </>
   );
 }

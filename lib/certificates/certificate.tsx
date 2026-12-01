@@ -1,138 +1,145 @@
 import "server-only";
+/**
+ * Finisher certificate, 1200×630: the design-system Certificate layout
+ * (components/docs/Certificate.md) rendered server-side. It doubles as the
+ * runner page's WhatsApp/Facebook preview. Noche variant by default;
+ * Amarillo for podium finishers. Colours come from tokens.json.
+ */
 import { ImageResponse } from "next/og";
 import { PDFDocument } from "pdf-lib";
-import { EVENT, getRaceConfig, SITE } from "@/config/event";
-import { entryName } from "@/lib/data/labels";
+import { EVENT, getRaceConfig } from "@/config/event";
+import { color } from "@/lib/brand/tokens";
+import { categoryDivisionLabel, entryName } from "@/lib/data/labels";
 import { formatEventDate } from "@/lib/formatting/dates";
 import { formatDuration, formatPace } from "@/lib/formatting/time";
 import type { PublicEntry } from "@/schemas";
 import { brandAssets } from "./assets";
 
-export const CERT_W = 1754; // A4 landscape at 150 dpi
-export const CERT_H = 1240;
+export const CERT_W = 1200;
+export const CERT_H = 630;
+/** The HTML preview is 720px wide; the PNG scales every measure by 1200/720. */
+const k = CERT_W / 720;
+const px = (n: number) => Math.round(n * k);
 
-const NAVY = "#1f2347";
-const NAVY_700 = "#3b426e";
-const GOLD = "#d79944";
-const INK_2 = "#464a66";
-const PAPER = "#fbf9f4";
-
-/** Shrinks the name to fit one or two lines without clipping. */
+/** Shrinks long names so they stay on at most two lines inside 70% of the width. */
 export function nameFontSize(name: string): number {
   const n = name.length;
-  if (n <= 18) return 128;
-  if (n <= 24) return 112;
-  if (n <= 30) return 96;
-  if (n <= 38) return 82;
-  return 68;
+  if (n <= 16) return px(52);
+  if (n <= 22) return px(46);
+  if (n <= 30) return px(40);
+  return px(34);
 }
 
-const ARC_PATH = "M1 2.5C24 17 50 21.5 66 20.5 87 19.2 106 11 119 1.5 104 9.5 86 14 66 14.6 47 15.2 25 11.6 1 2.5Z";
+export interface CertificateData {
+  name: string;
+  time: string;
+  pace: string;
+  distance: string;
+  category?: string;
+  place?: number | null;
+  variant: "noche" | "amarillo";
+}
 
-function Stat({ label, value, unit }: { label: string; value: string; unit?: string }) {
+export function certificateData(e: PublicEntry): CertificateData {
+  const race = getRaceConfig(e.raceId)!;
+  return {
+    name: entryName(e),
+    time: formatDuration(e.officialTimeMs),
+    pace: formatPace(e.paceSecondsPerKm),
+    distance: race.raceId === "1.5k" ? "1.5K Niños" : race.name,
+    category: e.categoryId ? categoryDivisionLabel(e) : undefined,
+    place: e.overallRank,
+    variant: e.awards.length ? "amarillo" : "noche",
+  };
+}
+
+/** The certificate artwork as a satori tree (flexbox only). */
+export function CertificateArt(d: CertificateData) {
+  const amarillo = d.variant === "amarillo";
+  const ground = amarillo ? color("amarillo") : color("oliva-profundo");
+  const ink = amarillo ? color("oliva-profundo") : color("crema");
+  const band = amarillo ? color("amarillo-suave") : color("oliva");
+  const label = { fontFamily: "Inter", fontWeight: 700, fontSize: px(11), letterSpacing: px(11) * 0.14, textTransform: "uppercase" as const };
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1 }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-        <span style={{ fontFamily: "Fira Sans Condensed", fontWeight: 700, fontSize: 84, color: NAVY, lineHeight: 1 }}>{value}</span>
-        {unit ? <span style={{ fontSize: 28, color: INK_2 }}>{unit}</span> : null}
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", position: "relative", padding: `${px(40)}px ${px(44)}px`, background: ground, color: ink, fontFamily: "Inter" }}>
+      <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "34%", background: band, display: "flex" }} />
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+        <span
+          style={{
+            ...label,
+            fontSize: px(11),
+            letterSpacing: px(11) * 0.12,
+            padding: `${px(6)}px ${px(10)}px`,
+            borderRadius: px(4),
+            background: amarillo ? color("oliva-profundo") : color("amarillo"),
+            color: amarillo ? color("amarillo") : color("oliva-profundo"),
+          }}
+        >
+          {EVENT.campaignName}
+        </span>
+        <span
+          style={{
+            marginTop: px(12),
+            marginBottom: px(8),
+            maxWidth: "70%",
+            fontFamily: "Barlow Condensed",
+            fontStyle: "italic",
+            fontWeight: 900,
+            fontSize: nameFontSize(d.name),
+            lineHeight: 0.9,
+            textTransform: "uppercase",
+          }}
+        >
+          {d.name}
+        </span>
+        <span style={{ fontSize: px(15), fontWeight: 500 }}>
+          {[formatEventDate(EVENT.date), d.distance, d.category].filter(Boolean).join("  |  ")}
+        </span>
       </div>
-      <span style={{ marginTop: 14, fontSize: 22, fontWeight: 600, letterSpacing: 3, color: INK_2, textTransform: "uppercase" }}>{label}</span>
+      <div style={{ display: "flex", gap: px(48) }}>
+        {[
+          { v: d.time, l: "Tiempo oficial" },
+          { v: d.pace, l: "Ritmo min/km" },
+          ...(d.place ? [{ v: String(d.place), l: "Puesto general" }] : []),
+        ].map((n) => (
+          <div key={n.l} style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontFamily: "Barlow Condensed", fontWeight: 700, fontSize: px(72), lineHeight: 0.9 }}>{n.v}</span>
+            <span style={{ ...label, marginTop: px(6) }}>{n.l}</span>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+        <div style={{ display: "flex", flexDirection: "column", fontFamily: "Instrument Serif", fontStyle: "italic", fontSize: px(22), lineHeight: 1.1 }}>
+          <span>Para cada persona</span>
+          <span>que cruce la meta.</span>
+        </div>
+        {/* TODO(organizer): replace the sponsor names with the official logo files when supplied. */}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", ...label, fontSize: px(9), lineHeight: 1.6 }}>
+          <span>Organiza: PEP · Operación Sonrisa</span>
+          <span>Auspicia: Tigo · Macor</span>
+        </div>
+      </div>
     </div>
   );
 }
 
 export async function certificatePng(e: PublicEntry): Promise<ImageResponse> {
-  const { fonts, logo, partnerLogo } = await brandAssets();
-  const race = getRaceConfig(e.raceId)!;
-  const name = entryName(e);
-  const verifyUrl = `${SITE.url.replace(/^https?:\/\//, "")}/resultados/${e.entryId}`;
-
-  return new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: PAPER, fontFamily: "Fira Sans", position: "relative" }}>
-        {/* Large smile arc anchoring the composition */}
-        <svg width={CERT_W * 1.1} height={(CERT_W * 1.1 * 22) / 120} viewBox="0 0 120 22" style={{ position: "absolute", left: -CERT_W * 0.05, bottom: -150, opacity: 0.12 }}>
-          <path d={ARC_PATH} fill={GOLD} />
-        </svg>
-        {/* Frame */}
-        <div style={{ position: "absolute", left: 40, top: 40, right: 40, bottom: 40, border: `3px solid ${NAVY_700}`, display: "flex" }} />
-        <div style={{ position: "absolute", left: 52, top: 52, right: 52, bottom: 52, border: `1px solid ${GOLD}`, display: "flex" }} />
-
-        <div style={{ display: "flex", flexDirection: "column", width: "100%", padding: "110px 150px 100px", alignItems: "center" }}>
-          <div style={{ display: "flex", width: "100%", justifyContent: "space-between", alignItems: "center" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo} width={330} height={(330 * 261) / 739} alt="" />
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-              <span style={{ fontSize: 24, fontWeight: 600, letterSpacing: 5, color: "#8a5a14", textTransform: "uppercase" }}>Certificado de finalización</span>
-              <span style={{ marginTop: 8, fontSize: 26, color: INK_2 }}>{EVENT.name}</span>
-            </div>
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 92 }}>
-            <span style={{ fontSize: 34, color: INK_2 }}>Se certifica que</span>
-            <span
-              style={{
-                marginTop: 18,
-                fontFamily: "Fira Sans Condensed",
-                fontWeight: 700,
-                fontSize: nameFontSize(name),
-                lineHeight: 1.02,
-                color: NAVY,
-                textAlign: "center",
-                maxWidth: 1400,
-              }}
-            >
-              {name}
-            </span>
-            <svg width={300} height={55} viewBox="0 0 120 22" style={{ marginTop: 18 }}>
-              <path d={ARC_PATH} fill={GOLD} />
-            </svg>
-            <span style={{ marginTop: 26, fontSize: 36, color: NAVY_700, textAlign: "center" }}>
-              completó los {race.name} de la {EVENT.name}
-            </span>
-            <span style={{ marginTop: 10, fontSize: 28, color: INK_2 }}>
-              {EVENT.city}, {formatEventDate(EVENT.date)}
-            </span>
-          </div>
-
-          <div style={{ display: "flex", width: "100%", marginTop: 70, paddingTop: 44, borderTop: `2px solid #e6e2d9` }}>
-            <Stat label="Tiempo oficial" value={formatDuration(e.officialTimeMs)} />
-            <Stat label="Ritmo" value={formatPace(e.paceSecondsPerKm)} unit="min/km" />
-            <Stat label="Posición general" value={String(e.overallRank ?? "—")} unit={e.overallRankPopulation ? `de ${e.overallRankPopulation}` : undefined} />
-            <Stat label="Dorsal" value={e.bib} />
-          </div>
-
-          <div style={{ display: "flex", width: "100%", justifyContent: "space-between", alignItems: "flex-end", marginTop: "auto" }}>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: 20, fontWeight: 600, letterSpacing: 3, color: INK_2, textTransform: "uppercase" }}>Organiza</span>
-              <span style={{ marginTop: 6, fontSize: 26, color: NAVY }}>{EVENT.organizer}</span>
-              <span style={{ marginTop: 14, fontSize: 19, color: INK_2 }}>Verifica este resultado: {verifyUrl}</span>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-              <span style={{ fontSize: 20, fontWeight: 600, letterSpacing: 3, color: INK_2, textTransform: "uppercase", marginBottom: 12 }}>A beneficio de</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={partnerLogo} width={380} height={(380 * 246) / 1200} alt="" />
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
-    { width: CERT_W, height: CERT_H, fonts },
-  );
+  const { fonts } = await brandAssets();
+  return new ImageResponse(<CertificateArt {...certificateData(e)} />, { width: CERT_W, height: CERT_H, fonts });
 }
 
-/** A4 landscape PDF containing the full-resolution certificate image. */
+/** PDF with the certificate image on a page of the same proportions. */
 export async function certificatePdf(e: PublicEntry): Promise<Uint8Array> {
   const png = new Uint8Array(await (await certificatePng(e)).arrayBuffer());
   const pdf = await PDFDocument.create();
-  pdf.setTitle(`Certificado — ${entryName(e)} — ${EVENT.name}`);
-  pdf.setAuthor(EVENT.organizer);
+  pdf.setTitle(`Certificado finisher — ${entryName(e)} — ${EVENT.campaignName}`);
+  pdf.setAuthor(EVENT.campaignName);
   pdf.setSubject(`${getRaceConfig(e.raceId)?.name} · ${formatDuration(e.officialTimeMs)}`);
-  pdf.setCreator(EVENT.name);
+  pdf.setCreator(EVENT.mark);
   pdf.setLanguage("es-BO");
   const img = await pdf.embedPng(png);
-  const page = pdf.addPage([841.89, 595.28]);
-  page.drawImage(img, { x: 0, y: 0, width: 841.89, height: 595.28 });
+  const page = pdf.addPage([CERT_W * 0.75, CERT_H * 0.75]);
+  page.drawImage(img, { x: 0, y: 0, width: CERT_W * 0.75, height: CERT_H * 0.75 });
   return pdf.save();
 }
 
@@ -143,5 +150,5 @@ export function certificateFilename(e: PublicEntry, ext: "png" | "pdf") {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  return `certificado-${slug}-${getRaceConfig(e.raceId)?.slug ?? e.raceId}-operacion-sonrisa-ccs-2026.${ext}`;
+  return `certificado-finisher-${slug}-${getRaceConfig(e.raceId)?.slug ?? e.raceId}-ops-run-26.${ext}`;
 }

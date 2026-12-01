@@ -9,6 +9,7 @@ import { categoryLabel, divisionLabel, entryName, STATUS_LABEL } from "@/lib/dat
 import { csvCell } from "@/lib/formatting/text";
 import { formatDuration, formatPace } from "@/lib/formatting/time";
 import type { PublicEntry } from "@/schemas";
+import { rgb01 } from "@/lib/brand/tokens";
 
 export const CSV_HEADERS = [
   "Puesto general",
@@ -74,10 +75,12 @@ export async function resultsPdf(
   const W = 595.28;
   const H = 841.89;
   const M = 36;
-  const navy = rgb(0.122, 0.137, 0.278);
-  const ink2 = rgb(0.275, 0.29, 0.4);
-  const line = rgb(0.9, 0.886, 0.851);
-  const gold = rgb(0.843, 0.6, 0.267);
+  // Printed on white: Crema-theme ink tokens (oliva-profundo / oliva), arena rules, amarillo accent bar.
+  const tok = (n: Parameters<typeof rgb01>[0]) => { const c = rgb01(n); return rgb(c.r, c.g, c.b); };
+  const navy = tok("oliva-profundo");
+  const ink2 = tok("oliva");
+  const line = tok("arena");
+  const gold = tok("amarillo");
   const cols: { label: string; w: number; align?: "right"; get: (e: PublicEntry) => string; font?: PDFFont }[] = [
     { label: "Puesto", w: 30, align: "right", get: (e) => String(e.overallRank ?? "—"), font: semi },
     { label: "Dorsal", w: 38, align: "right", get: (e) => e.bib },
@@ -99,13 +102,13 @@ export async function resultsPdf(
   const header = (first: boolean) => {
     y = H - M;
     if (first) {
-      page.drawText(EVENT.name, { x: M, y: y - 16, size: 16, font: cond, color: navy });
+      page.drawText(EVENT.campaignName, { x: M, y: y - 16, size: 16, font: cond, color: navy });
       page.drawRectangle({ x: M, y: y - 26, width: 40, height: 3, color: gold });
       page.drawText(`Resultados ${opts.raceName} · ${opts.scopeLabel}`, { x: M, y: y - 44, size: 10.5, font: semi, color: navy });
       page.drawText(`${EVENT.city}, 29 de noviembre de 2026 · ${opts.generatedLabel}`, { x: M, y: y - 58, size: 8.5, font: reg, color: ink2 });
       y -= 78;
     } else {
-      page.drawText(`${EVENT.name} · Resultados ${opts.raceName}`, { x: M, y: y - 10, size: 8.5, font: reg, color: ink2 });
+      page.drawText(`${EVENT.campaignName} · Resultados ${opts.raceName}`, { x: M, y: y - 10, size: 8.5, font: reg, color: ink2 });
       y -= 24;
     }
     let x = M;

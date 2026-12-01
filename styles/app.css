@@ -239,3 +239,60 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .ops-table .ops-runner__name { font-size: 15px; }
   .ops-header__nav { gap: var(--space-4); }
 }
+
+/* Runner page */
+.back-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: none; }
+.back-link:hover { text-decoration: underline; text-decoration-color: var(--brand-fill); text-underline-offset: 4px; }
+.runner.l-section { padding-top: var(--space-8); }
+.runner__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
+.runner__search { max-width: 360px; }
+.runner__search .ops-search__input { height: 44px; }
+.runner__hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-12); margin-top: var(--space-12); }
+.runner__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+.runner__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.runner__bib { padding: var(--space-6); }
+.runner .notices { margin-top: var(--space-12); }
+.finish { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-12); padding: var(--space-8); border-radius: var(--radius-md); background: var(--surface-raised); }
+.finish__time { color: var(--accent); margin-top: var(--space-2); }
+.finish__status { margin-top: var(--space-3); }
+.finish__line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); color: var(--ink-muted); }
+.finish__facts { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.finish__facts dd { margin-top: var(--space-1); }
+.ranks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+.ranks .ops-rank { min-width: 0; height: 100%; }
+.splits-scroll { margin-top: var(--space-12); overflow-x: auto; }
+.splits-scroll .ops-table { min-width: 640px; }
+.splits-scroll tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; }
+@media (max-width: 1023px) {
+  .runner__hero { gap: var(--space-6); }
+  .runner__bib .ops-bib { zoom: .7; }
+}
+@media (max-width: 759px) {
+  .runner__top { flex-direction: column; align-items: stretch; gap: var(--space-2); }
+  .runner__search { max-width: none; }
+  .runner__hero { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-8); }
+  .runner__bib { order: -1; justify-self: end; padding: var(--space-2) var(--space-2) 0 0; }
+  .runner__bib .ops-bib { zoom: .5; }
+  .finish { padding: var(--space-6) var(--space-4); }
+  .ranks { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Certificate section (Crema) */
+.cert__body { display: grid; gap: var(--space-8); margin-top: var(--space-12); }
+.cert__img { width: 100%; max-width: 960px; height: auto; border-radius: var(--radius-sm); outline: 1px solid var(--line); }
+.cert__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+.cert__pdf { display: inline-flex; align-items: center; min-height: 44px; }
+.cert__fix { margin-top: var(--space-12); }
+.cert__fix .ops-link { display: inline-flex; align-items: center; min-height: 44px; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.share__note { color: var(--ink-muted); }
+@media (max-width: 759px) {
+  .cert__body { grid-template-columns: minmax(0, 1fr); }
+  .share { position: sticky; bottom: 0; z-index: var(--z-sticky); padding-block: var(--space-3); background: var(--surface); border-top: 1px solid var(--line); flex-wrap: nowrap; }
+  .share .ops-btn { flex: 1 1 0; min-width: 0; padding-inline: var(--space-3); letter-spacing: .04em; }
+  .share .ops-btn span { overflow: hidden; text-overflow: ellipsis; }
+  .share .ops-btn--ghost { flex: 0 0 auto; position: relative; width: 44px; padding: 0; }
+  .share .ops-btn--ghost span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .share__note:empty { display: none; }
+  .cert__actions .ops-btn { width: 100%; }
+}
