@@ -1,0 +1,8 @@
+{
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.exclude": { "**/.DS_Store": true },
+  "liveServer.settings.root": "/",
+  "emmet.includeLanguages": { "javascript": "html" }
+}

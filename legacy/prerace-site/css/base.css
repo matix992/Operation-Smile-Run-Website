@@ -1,0 +1,72 @@
+/* ============================================
+   base.css — variables, reset, typography
+   Edit the :root variables to restyle the whole site.
+   ============================================ */
+
+:root {
+  /* Colors (matches the Operation Smile CCS chapter site) */
+  --navy: #2B3A5C;
+  --navy-dark: #1E2A42;
+  --gold: #C9963B;
+  --gold-hover: #B3832F;
+  --white: #FFFFFF;
+  --bg-light: #F5F7FA;
+  --text: #333333;
+  --text-muted: #5F6473;
+  --border: #E3E7ED;
+
+  /* Type & spacing */
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(30, 42, 66, 0.08);
+  --max-width: 1100px;
+  --header-height: 72px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height); /* anchors don't hide under the sticky header */
+}
+
+body {
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--gold);
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+
+p + p { margin-top: 1rem; }
+
+.muted { color: var(--text-muted); font-size: 0.9rem; }
+.center { text-align: center; }
+.mt { margin-top: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

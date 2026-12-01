@@ -1,0 +1,12 @@
+{
+  "$comment": "Raw timing files. Paths are relative to the project root and live in data/raw/ (git-ignored). Files are read, never modified.",
+  "sources": [
+    {
+      "sourceId": "cronosports-5k",
+      "raceId": "5k",
+      "file": "data/raw/5k/CARRERA BENEFICA RESULTADOS.xlsx",
+      "primarySheet": "Resultados generales",
+      "crossCheckSheets": ["Por categorías"]
+    }
+  ]
+}

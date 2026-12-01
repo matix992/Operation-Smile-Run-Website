@@ -1,0 +1,758 @@
+[
+  {
+    "level": "warning",
+    "code": "FORMULA_VALUE",
+    "message": "El tiempo chip del dorsal 275 proviene de una fórmula (=+G9-L10) en G8, no de un registro de cronometraje.",
+    "raceId": "5k",
+    "entryId": "5k-2rn6ee",
+    "bib": "275",
+    "source": "Resultados generales fila 8"
+  },
+  {
+    "level": "warning",
+    "code": "CHIP_GT_GUN",
+    "message": "Tiempo chip (19:14,566) mayor que el tiempo general (17:56,000) para el dorsal 275. El tiempo chip se retiene hasta su verificación.",
+    "raceId": "5k",
+    "entryId": "5k-2rn6ee",
+    "bib": "275",
+    "source": "Resultados generales fila 8"
+  },
+  {
+    "level": "info",
+    "code": "NAME_WHITESPACE",
+    "message": "Espacios sobrantes en el nombre del dorsal 86 normalizados.",
+    "raceId": "5k",
+    "entryId": "5k-yqzk3y",
+    "bib": "86",
+    "source": "Resultados generales fila 22"
+  },
+  {
+    "level": "warning",
+    "code": "UNMATCHED_TIMING_RECORD",
+    "message": "El dorsal 1 tiene tiempo registrado pero no tiene atleta asociado. Se publica como \"Atleta sin identificar\" hasta su verificación.",
+    "raceId": "5k",
+    "entryId": "5k-4bykz5",
+    "bib": "1",
+    "source": "Resultados generales fila 66"
+  },
+  {
+    "level": "info",
+    "code": "NAME_WHITESPACE",
+    "message": "Espacios sobrantes en el nombre del dorsal 117 normalizados.",
+    "raceId": "5k",
+    "entryId": "5k-shkhpz",
+    "bib": "117",
+    "source": "Resultados generales fila 79"
+  },
+  {
+    "level": "info",
+    "code": "NAME_WHITESPACE",
+    "message": "Espacios sobrantes en el nombre del dorsal 83 normalizados.",
+    "raceId": "5k",
+    "entryId": "5k-jdnywm",
+    "bib": "83",
+    "source": "Resultados generales fila 106"
+  },
+  {
+    "level": "info",
+    "code": "NAME_WHITESPACE",
+    "message": "Espacios sobrantes en el nombre del dorsal 61 normalizados.",
+    "raceId": "5k",
+    "entryId": "5k-cf5qwb",
+    "bib": "61",
+    "source": "Resultados generales fila 107"
+  },
+  {
+    "level": "info",
+    "code": "NAME_WHITESPACE",
+    "message": "Espacios sobrantes en el nombre del dorsal 167 normalizados.",
+    "raceId": "5k",
+    "entryId": "5k-5mcs4b",
+    "bib": "167",
+    "source": "Resultados generales fila 109"
+  },
+  {
+    "level": "warning",
+    "code": "UNMATCHED_TIMING_RECORD",
+    "message": "El dorsal 4 tiene tiempo registrado pero no tiene atleta asociado (la planilla muestra #N/A). Se publica como \"Atleta sin identificar\" hasta su verificación.",
+    "raceId": "5k",
+    "entryId": "5k-8qgwg9",
+    "bib": "4",
+    "source": "Resultados generales fila 128"
+  },
+  {
+    "level": "info",
+    "code": "NAME_WHITESPACE",
+    "message": "Espacios sobrantes en el nombre del dorsal 295 normalizados.",
+    "raceId": "5k",
+    "entryId": "5k-yja6fm",
+    "bib": "295",
+    "source": "Resultados generales fila 137"
+  },
+  {
+    "level": "warning",
+    "code": "RANK_ORDER_VS_TIME",
+    "message": "El orden oficial (columna Puesto) no coincide con el orden por tiempo general en 30 pares consecutivos. Se conserva el orden oficial; la base de clasificación debe confirmarse con el cronometrador.",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": null,
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 12 (dorsal 85) tiene tiempo general 22:23 y el puesto 13 (dorsal 257) 22:16 (diferencia 7.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "85",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 24 (dorsal 106) tiene tiempo general 24:42 y el puesto 25 (dorsal 98) 24:42 (diferencia 0.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "106",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 26 (dorsal 266) tiene tiempo general 25:00 y el puesto 27 (dorsal 286) 24:54 (diferencia 5.9 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "266",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 30 (dorsal 252) tiene tiempo general 25:36 y el puesto 31 (dorsal 187) 25:27 (diferencia 9.2 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "252",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 32 (dorsal 128) tiene tiempo general 25:42 y el puesto 33 (dorsal 270) 25:38 (diferencia 4.0 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "128",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 35 (dorsal 88) tiene tiempo general 26:06 y el puesto 36 (dorsal 178) 26:00 (diferencia 6.7 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "88",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 51 (dorsal 282) tiene tiempo general 27:34 y el puesto 52 (dorsal 256) 27:31 (diferencia 2.6 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "282",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 56 (dorsal 58) tiene tiempo general 27:56 y el puesto 57 (dorsal 148) 27:51 (diferencia 5.9 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "58",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 61 (dorsal 136) tiene tiempo general 28:12 y el puesto 62 (dorsal 110) 28:12 (diferencia 0.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "136",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 69 (dorsal 171) tiene tiempo general 29:17 y el puesto 70 (dorsal 89) 29:15 (diferencia 1.5 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "171",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 71 (dorsal 113) tiene tiempo general 29:24 y el puesto 72 (dorsal 117) 29:18 (diferencia 5.9 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "113",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 74 (dorsal 141) tiene tiempo general 30:04 y el puesto 75 (dorsal 150) 29:46 (diferencia 18.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "141",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 77 (dorsal 280) tiene tiempo general 30:18 y el puesto 78 (dorsal 143) 30:06 (diferencia 11.7 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "280",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 87 (dorsal 281) tiene tiempo general 31:47 y el puesto 88 (dorsal 290) 31:45 (diferencia 1.7 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "281",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 88 (dorsal 290) tiene tiempo general 31:45 y el puesto 89 (dorsal 262) 31:32 (diferencia 13.8 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "290",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 90 (dorsal 132) tiene tiempo general 31:53 y el puesto 91 (dorsal 182) 31:50 (diferencia 3.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "132",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 92 (dorsal 119) tiene tiempo general 32:47 y el puesto 93 (dorsal 259) 32:12 (diferencia 35.1 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "119",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 94 (dorsal 147) tiene tiempo general 32:16 y el puesto 95 (dorsal 97) 32:10 (diferencia 6.7 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "147",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 95 (dorsal 97) tiene tiempo general 32:10 y el puesto 96 (dorsal 92) 31:54 (diferencia 15.9 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "97",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 97 (dorsal 193) tiene tiempo general 32:36 y el puesto 98 (dorsal 104) 32:19 (diferencia 17.5 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "193",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 99 (dorsal 83) tiene tiempo general 32:38 y el puesto 100 (dorsal 61) 31:56 (diferencia 42.2 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "83",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 102 (dorsal 167) tiene tiempo general 33:02 y el puesto 103 (dorsal 274) 32:59 (diferencia 3.3 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "167",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 103 (dorsal 274) tiene tiempo general 32:59 y el puesto 104 (dorsal 90) 32:58 (diferencia 1.2 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "274",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 107 (dorsal 188) tiene tiempo general 33:26 y el puesto 108 (dorsal 261) 33:17 (diferencia 8.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "188",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 111 (dorsal 298) tiene tiempo general 33:36 y el puesto 112 (dorsal 285) 33:34 (diferencia 2.2 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "298",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 124 (dorsal 279) tiene tiempo general 36:44 y el puesto 125 (dorsal 130) 36:32 (diferencia 12.0 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "279",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 129 (dorsal 255) tiene tiempo general 37:50 y el puesto 130 (dorsal 295) 37:28 (diferencia 21.7 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "255",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 133 (dorsal 63) tiene tiempo general 39:00 y el puesto 134 (dorsal 62) 38:59 (diferencia 0.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "63",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 136 (dorsal 107) tiene tiempo general 39:37 y el puesto 137 (dorsal 247) 39:37 (diferencia 0.0 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "107",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 144 (dorsal 191) tiene tiempo general 45:37 y el puesto 145 (dorsal 149) 45:30 (diferencia 7.3 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "191",
+    "source": null
+  },
+  {
+    "level": "warning",
+    "code": "RANK_ORDER_VS_TIME",
+    "message": "El orden oficial (columna Puesto) no coincide con el orden por tiempo chip en 22 pares consecutivos. Se conserva el orden oficial; la base de clasificación debe confirmarse con el cronometrador.",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": null,
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 69 (dorsal 171) tiene tiempo chip 29:15 y el puesto 70 (dorsal 89) 29:06 (diferencia 8.5 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "171",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 71 (dorsal 113) tiene tiempo chip 29:19 y el puesto 72 (dorsal 117) 29:13 (diferencia 5.9 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "113",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 74 (dorsal 141) tiene tiempo chip 30:04 y el puesto 75 (dorsal 150) 29:44 (diferencia 20.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "141",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 77 (dorsal 280) tiene tiempo chip 30:18 y el puesto 78 (dorsal 143) 30:02 (diferencia 15.7 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "280",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 87 (dorsal 281) tiene tiempo chip 31:46 y el puesto 88 (dorsal 290) 31:41 (diferencia 4.7 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "281",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 88 (dorsal 290) tiene tiempo chip 31:41 y el puesto 89 (dorsal 262) 31:30 (diferencia 11.8 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "290",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 90 (dorsal 132) tiene tiempo chip 31:49 y el puesto 91 (dorsal 182) 31:45 (diferencia 4.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "132",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 92 (dorsal 119) tiene tiempo chip 32:44 y el puesto 93 (dorsal 259) 32:07 (diferencia 37.1 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "119",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 93 (dorsal 259) tiene tiempo chip 32:07 y el puesto 94 (dorsal 147) 32:04 (diferencia 2.9 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "259",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 95 (dorsal 97) tiene tiempo chip 32:10 y el puesto 96 (dorsal 92) 31:47 (diferencia 22.9 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "97",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 97 (dorsal 193) tiene tiempo chip 32:36 y el puesto 98 (dorsal 104) 32:07 (diferencia 29.5 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "193",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 99 (dorsal 83) tiene tiempo chip 32:28 y el puesto 100 (dorsal 61) 31:51 (diferencia 37.2 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "83",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 101 (dorsal 84) tiene tiempo chip 32:52 y el puesto 102 (dorsal 167) 32:50 (diferencia 1.8 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "84",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 102 (dorsal 167) tiene tiempo chip 32:50 y el puesto 103 (dorsal 274) 32:49 (diferencia 1.3 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "167",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 103 (dorsal 274) tiene tiempo chip 32:49 y el puesto 104 (dorsal 90) 32:49 (diferencia 0.2 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "274",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 107 (dorsal 188) tiene tiempo chip 33:24 y el puesto 108 (dorsal 261) 33:11 (diferencia 12.4 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "188",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 109 (dorsal 195) tiene tiempo chip 33:21 y el puesto 110 (dorsal 133) 33:17 (diferencia 3.9 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "195",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 111 (dorsal 298) tiene tiempo chip 33:30 y el puesto 112 (dorsal 285) 33:28 (diferencia 2.2 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "298",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 124 (dorsal 279) tiene tiempo chip 36:44 y el puesto 125 (dorsal 130) 36:32 (diferencia 12.0 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "279",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 129 (dorsal 255) tiene tiempo chip 37:50 y el puesto 130 (dorsal 295) 37:28 (diferencia 21.7 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "255",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 143 (dorsal 299) tiene tiempo chip 45:34 y el puesto 144 (dorsal 191) 45:31 (diferencia 3.2 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "299",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "RANK_ORDER_PAIR",
+    "message": "Puesto 144 (dorsal 191) tiene tiempo chip 45:31 y el puesto 145 (dorsal 149) 45:30 (diferencia 1.3 s).",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": "191",
+    "source": null
+  },
+  {
+    "level": "info",
+    "code": "AWARD_MATCH",
+    "message": "Podio Juvenil Femenino: coincide con \"Por categorías\".",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": null,
+    "source": "cronosports-5k"
+  },
+  {
+    "level": "warning",
+    "code": "CROSSCHECK_MISMATCH",
+    "message": "\"Por categorías\" difiere de la clasificación general para el dorsal 275: tiempo chip (17:09,566 frente a retenido). Se publica el valor de la clasificación general.",
+    "raceId": "5k",
+    "entryId": "5k-2rn6ee",
+    "bib": "275",
+    "source": "Por categorías fila 31"
+  },
+  {
+    "level": "info",
+    "code": "AWARD_MATCH",
+    "message": "Podio Juvenil Masculino: coincide con \"Por categorías\".",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": null,
+    "source": "cronosports-5k"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 5.º; calculado: 6.º (dorsal 184).",
+    "raceId": "5k",
+    "entryId": "5k-8yjume",
+    "bib": "184",
+    "source": "Por categorías fila 53"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 6.º; calculado: 7.º (dorsal 186).",
+    "raceId": "5k",
+    "entryId": "5k-dxne8y",
+    "bib": "186",
+    "source": "Por categorías fila 54"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 7.º; calculado: 8.º (dorsal 182).",
+    "raceId": "5k",
+    "entryId": "5k-42q5jc",
+    "bib": "182",
+    "source": "Por categorías fila 55"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 8.º; calculado: 9.º (dorsal 193).",
+    "raceId": "5k",
+    "entryId": "5k-ycujxs",
+    "bib": "193",
+    "source": "Por categorías fila 56"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 9.º; calculado: 10.º (dorsal 188).",
+    "raceId": "5k",
+    "entryId": "5k-gacwjz",
+    "bib": "188",
+    "source": "Por categorías fila 57"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 10.º; calculado: 11.º (dorsal 195).",
+    "raceId": "5k",
+    "entryId": "5k-c98wky",
+    "bib": "195",
+    "source": "Por categorías fila 58"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 11.º; calculado: 12.º (dorsal 194).",
+    "raceId": "5k",
+    "entryId": "5k-eh9rdu",
+    "bib": "194",
+    "source": "Por categorías fila 59"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 12.º; calculado: 13.º (dorsal 190).",
+    "raceId": "5k",
+    "entryId": "5k-8dn8ra",
+    "bib": "190",
+    "source": "Por categorías fila 60"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 13.º; calculado: 14.º (dorsal 196).",
+    "raceId": "5k",
+    "entryId": "5k-yaxxzx",
+    "bib": "196",
+    "source": "Por categorías fila 61"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 14.º; calculado: 15.º (dorsal 245).",
+    "raceId": "5k",
+    "entryId": "5k-shfaxv",
+    "bib": "245",
+    "source": "Por categorías fila 62"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 15.º; calculado: 16.º (dorsal 181).",
+    "raceId": "5k",
+    "entryId": "5k-w3hnwr",
+    "bib": "181",
+    "source": "Por categorías fila 63"
+  },
+  {
+    "level": "warning",
+    "code": "CATEGORY_RANK_MISMATCH",
+    "message": "Puesto por categoría en \"Por categorías\": 16.º; calculado: 17.º (dorsal 191).",
+    "raceId": "5k",
+    "entryId": "5k-jdm6qj",
+    "bib": "191",
+    "source": "Por categorías fila 64"
+  },
+  {
+    "level": "info",
+    "code": "AWARD_MATCH",
+    "message": "Podio Master Femenino: coincide con \"Por categorías\".",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": null,
+    "source": "cronosports-5k"
+  },
+  {
+    "level": "info",
+    "code": "AWARD_MATCH",
+    "message": "Podio Master Masculino: coincide con \"Por categorías\".",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": null,
+    "source": "cronosports-5k"
+  },
+  {
+    "level": "info",
+    "code": "AWARD_MATCH",
+    "message": "Podio Mayores Femenino: coincide con \"Por categorías\".",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": null,
+    "source": "cronosports-5k"
+  },
+  {
+    "level": "info",
+    "code": "AWARD_MATCH",
+    "message": "Podio Mayores Masculino: coincide con \"Por categorías\".",
+    "raceId": "5k",
+    "entryId": null,
+    "bib": null,
+    "source": "cronosports-5k"
+  },
+  {
+    "level": "warning",
+    "code": "CROSSCHECK_MISSING",
+    "message": "El dorsal 198 está en la clasificación general pero no figura en \"Por categorías\". Su puesto por categoría se calcula desde la clasificación general (5.º).",
+    "raceId": "5k",
+    "entryId": "5k-ve7gy3",
+    "bib": "198",
+    "source": null
+  }
+]

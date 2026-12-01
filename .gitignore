@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Dependencies / builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Tests
+playwright-report/
+test-results/
+
+# Environment (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# PRIVATE: raw source spreadsheets and anything derived that may hold
+# unpublished participant data. Only data/public/ is safe to deploy.
+Results 5km/
+data/raw/
+data/private/
