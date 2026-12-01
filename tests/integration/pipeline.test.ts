@@ -118,7 +118,7 @@ describe("import pipeline (synthetic fixture)", () => {
     const csv = resultsCsv(ds.entries.filter((e) => e.raceId === "5k"), "5K");
     expect(csv.startsWith("﻿Puesto general;Dorsal;Corredor")).toBe(true);
     expect(csv).toContain("1;7;Ana Prueba Uno;Damas;Mayor;1;1;20:02;20:00;4:00;Finalizó;5K");
-    expect(csv).toContain("Atleta sin identificar");
+    expect(csv).toContain("Corredor sin identificar");
     expect(csv).not.toMatch(/;=cmd/);
   });
 });

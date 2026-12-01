@@ -163,3 +163,79 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ============================================================ Pages */
+
+/* Page head (all inner pages) */
+.page-head { border-bottom: 1px solid var(--line); }
+.page-head__meta { margin-top: var(--space-4); }
+.page-head__controls { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-12); }
+
+/* Distance cards and pill tabs */
+.race-cards { display: flex; gap: var(--space-4); }
+.tabs { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); }
+.tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-6); border-radius: var(--radius-pill); color: var(--ink); text-decoration: none; font: 700 13px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; transition: background-color var(--duration-fast) var(--ease-out); }
+.tabs a:hover { background: var(--surface-highlight); }
+.tabs a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+@media (max-width: 759px) {
+  .page-head__controls { margin-top: var(--space-8); }
+  .race-cards { width: calc(100% + 2 * var(--space-4)); margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .race-cards .ops-race { flex: 0 0 auto; scroll-snap-align: start; min-width: 180px; }
+}
+
+/* Results */
+.results.l-section { padding-top: var(--space-8); }
+.results__bar { margin-top: var(--space-6); }
+.results__count { margin-top: var(--space-8); }
+.results__table { margin-top: var(--space-3); }
+.results__rows { display: none; margin-top: var(--space-3); }
+.results__rows > * + * { margin-top: var(--space-1); }
+.results__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-8); }
+.results__note { margin-top: var(--space-12); max-width: var(--measure); }
+@media (max-width: 759px) {
+  .results__table { display: none; }
+  .results__rows { display: block; }
+}
+
+/* Filters row → bottom sheet on mobile */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.filters .ops-select { min-width: 180px; }
+.filters__q { flex: 1 1 240px; max-width: 360px; }
+.filters__q .ops-search__input { height: 56px; border-radius: var(--radius-md); background: var(--surface-raised); padding-right: var(--space-4); }
+.filters__submit, .filters__sheet-head, .filters-toggle { display: none; }
+.filters-backdrop { position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--negro); opacity: .6; }
+.sheet__close-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink); cursor: pointer; }
+/* Without JavaScript the inline form keeps working: the Enter key submits. */
+@media (max-width: 759px) {
+  .filters-toggle { display: inline-flex; }
+  .filters { display: none; }
+  .filters.is-open {
+    display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-overlay); max-height: 85vh; overflow-y: auto;
+    padding: var(--space-4) var(--space-4) var(--space-8); background: var(--surface-sunken); border-top: 1px solid var(--line);
+    border-radius: var(--radius-md) var(--radius-md) 0 0; animation: sheet-up var(--duration-base) var(--ease-out);
+  }
+  .filters.is-open .ops-select, .filters.is-open .filters__q { min-width: 0; max-width: none; width: 100%; flex: none; }
+  .filters.is-open .filters__sheet-head { display: flex; align-items: center; justify-content: space-between; }
+  .filters.is-open .filters__submit { display: inline-flex; width: 100%; }
+}
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Pagination */
+.pager { display: flex; align-items: center; gap: var(--space-2); }
+.pager__list { display: flex; align-items: center; gap: var(--space-1); }
+.pager__num, .pager__step { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 var(--space-2); border-radius: var(--radius-pill); color: var(--ink); text-decoration: none; font-size: 18px; font-weight: 700; }
+.pager__num:hover, .pager__step:hover { background: var(--surface-highlight); }
+.pager__num[aria-current="page"] { background: var(--ink); color: var(--surface); }
+.pager__gap { color: var(--ink-muted); padding-inline: var(--space-1); }
+
+/* Empty states */
+.empty { padding-block: var(--space-12); }
+.empty .ops-btn { margin-top: var(--space-8); }
+
+/* Tablet: the results table keeps every column inside 8 columns */
+@media (min-width: 760px) and (max-width: 1023px) {
+  .ops-table th, .ops-table td { padding-inline: var(--space-2); }
+  .ops-table .ops-runner__name { font-size: 15px; }
+  .ops-header__nav { gap: var(--space-4); }
+}

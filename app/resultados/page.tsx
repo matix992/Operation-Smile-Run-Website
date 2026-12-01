@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { DistanceSelector, ViewTabs } from "@/components/results/RaceNav";
-import { ResultsFilters, type FilterOption } from "@/components/results/ResultsFilters";
-import { ResultsList, ResultsTable } from "@/components/results/ResultsList";
+import { Notices } from "@/components/layout/Notices";
+import { Section } from "@/components/layout/primitives";
+import { Button, DuoHeadline, ResultRow, ResultsTable } from "@/components/ops/ops";
 import { Pagination } from "@/components/results/Pagination";
-import { ExportMenu } from "@/components/results/ExportMenu";
-import { ProvisionalNotice } from "@/components/ui/ProvisionalNotice";
-import { SectionTitle } from "@/components/ui/SmileArc";
-import { Icon } from "@/components/ui/Icon";
-import { CATEGORIES, getRaceConfig } from "@/config/event";
-import { CATEGORY_SLUG, STATUS_LABEL, categoryLabel, divisionLabel } from "@/lib/data/labels";
-import { facetCounts, getEntries, getRace, parseResultsQuery, queryResults, resultsHref } from "@/lib/data/results";
-import type { ResultStatus } from "@/schemas";
+import { RaceCards, ViewTabs } from "@/components/results/RaceNav";
+import { ResultsFilters } from "@/components/results/ResultsFilters";
+import { CATEGORIES, DIVISIONS, EVENT, getRaceConfig } from "@/config/event";
+import { CATEGORY_SLUG, categoryLabel, divisionLabel, divisionSlug } from "@/lib/data/labels";
+import { getRace, parseResultsQuery, queryResults } from "@/lib/data/results";
+import { splitPlaces, toRow } from "@/lib/data/view";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
@@ -19,128 +16,125 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const q = parseResultsQuery(await searchParams);
   const race = getRaceConfig(q.raceId)!;
   const parts = [race.name, q.division ? divisionLabel(q.division) : null, q.categoryId ? categoryLabel(q.categoryId) : null].filter(Boolean);
+  const title = `Resultados ${parts.join(" · ")}`;
+  const description = `Puestos, tiempos y ritmo de ${race.name} en la ${EVENT.campaignName}.`;
   return {
-    title: `Resultados ${parts.join(" · ")}`,
-    description: `Clasificación completa de ${race.name}: posiciones, tiempos, ritmo y categorías.`,
+    title,
+    description,
     alternates: { canonical: `/resultados?distancia=${race.slug}` },
+    openGraph: { title: `${title} · ${EVENT.campaignName}`, description, url: `/resultados?distancia=${race.slug}` },
   };
 }
 
+function exportHref(q: ReturnType<typeof parseResultsQuery>) {
+  const sp = new URLSearchParams({ formato: "csv", distancia: getRaceConfig(q.raceId)?.slug ?? q.raceId });
+  if (q.division) sp.set("genero", divisionSlug(q.division)!);
+  if (q.categoryId) sp.set("categoria", CATEGORY_SLUG[q.categoryId] ?? q.categoryId);
+  if (q.q) sp.set("q", q.q);
+  return `/api/exportar?${sp.toString()}`;
+}
+
 export default async function ResultsPage({ searchParams }: { searchParams: SP }) {
-  const q = parseResultsQuery(await searchParams);
+  const params = await searchParams;
+  const q = parseResultsQuery(params);
   const race = getRace(q.raceId)!;
   const { rows, total, page, pages, from, to } = queryResults(q);
-  const facets = facetCounts(q);
-  const all = getEntries(q.raceId);
-  const showChip = race.stats.hasChipTimes;
-  const statusesPresent = [...new Set(all.map((e) => e.status))];
-  const filtered = Boolean(q.division || q.categoryId || q.status || q.q);
-  const resetHref = `/resultados?distancia=${race.config.slug}`;
+  const highlight = typeof params.resaltar === "string" ? params.resaltar : null;
+  const splitPoint = q.split ? race.stats.splitPoints?.find((p) => p.id === q.split) : undefined;
+  const split = splitPoint ? { id: splitPoint.id, places: splitPlaces(race.config.raceId, splitPoint.id) } : null;
+  const data = rows.map((e) => toRow(e, split));
+  const filtered = Boolean(q.division || q.categoryId || q.q || q.split);
 
-  const divisions: FilterOption[] = [
-    { value: "", label: "Todos", count: facets.division.all },
-    { value: "femenino", label: "Femenino", count: facets.division.femenino },
-    { value: "masculino", label: "Masculino", count: facets.division.masculino },
+  const values = {
+    genero: divisionSlug(q.division) ?? "",
+    categoria: q.categoryId ? CATEGORY_SLUG[q.categoryId]! : "",
+    parcial: q.split ?? "",
+    q: q.q,
+  };
+  const genders = [{ value: "", label: "Todos" }, ...DIVISIONS.map((d) => ({ value: d.slug, label: d.label }))];
+  const categories = [
+    { value: "", label: "Todas" },
+    ...CATEGORIES.filter((c) => race.config.categories.includes(c.id)).map((c) => ({ value: CATEGORY_SLUG[c.id]!, label: `${c.label} · ${c.ageLabel.replace(" años", "")}` })),
   ];
-  const categories: FilterOption[] = [
-    { value: "", label: "Todas", count: facets.category.all },
-    ...CATEGORIES.filter((c) => race.config.categories.includes(c.id)).map((c) => ({
-      value: CATEGORY_SLUG[c.id]!,
-      label: `${c.label} (${c.ageLabel})`,
-      count: facets.category[c.id],
-    })),
-  ];
-  const statuses: FilterOption[] = [
-    { value: "", label: "Todos" },
-    ...statusesPresent.map((s) => ({ value: s, label: STATUS_LABEL[s as ResultStatus], count: facets.statuses.get(s) ?? 0 })),
-  ];
+  const splits = race.stats.splitPoints?.length
+    ? [{ value: "", label: "Meta" }, ...race.stats.splitPoints.map((p) => ({ value: p.id, label: p.label }))]
+    : null;
 
-  const chips: { label: string; href: string }[] = [];
-  if (q.division) chips.push({ label: divisionLabel(q.division), href: resultsHref({ ...q, division: null, page: 1 }) });
-  if (q.categoryId) chips.push({ label: categoryLabel(q.categoryId), href: resultsHref({ ...q, categoryId: null, page: 1 }) });
-  if (q.status) chips.push({ label: STATUS_LABEL[q.status as ResultStatus], href: resultsHref({ ...q, status: null, page: 1 }) });
-  if (q.q) chips.push({ label: `“${q.q}”`, href: resultsHref({ ...q, q: "", page: 1 }) });
-
-  const caption = `Resultados ${race.config.name}${chips.length ? " filtrados por " + chips.map((c) => c.label).join(", ") : ""}, página ${page} de ${pages}`;
+  const genderLabel = q.division ? divisionLabel(q.division) : "Damas / Varones";
+  const timeLabel = splitPoint ? `Tiempo · ${splitPoint.label}` : "Tiempo oficial";
+  const caption = [`Resultados ${race.config.name}`, q.division && divisionLabel(q.division), q.categoryId && categoryLabel(q.categoryId), splitPoint && `en ${splitPoint.label}`, pages > 1 && `página ${page} de ${pages}`]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <>
-      <div className="page-head">
-        <div className="container results-head">
-          <div className="results-head__row">
-            <SectionTitle as="h1" className="page-head__title">
-              Resultados
-            </SectionTitle>
-            <ViewTabs current="resultados" raceSlug={race.config.slug} />
-          </div>
-          <DistanceSelector current={race.config.raceId} base="/resultados" />
+      <Section tight as="header" className="page-head">
+        <DuoHeadline as="h1" size="lg" serif="Los" display="Resultados" />
+        <p className="body-sm muted page-head__meta">
+          {EVENT.campaignName} · {EVENT.dateShort} · {EVENT.city}
+        </p>
+        <div className="page-head__controls">
+          <RaceCards current={race.config.raceId} base="/resultados" />
+          <ViewTabs current="resultados" raceSlug={race.config.slug} />
         </div>
-      </div>
-      <ProvisionalNotice />
+      </Section>
 
-      <div className="container results-panel">
+      <Section className="results" label={`Clasificación ${race.config.name}`}>
         {!race.stats.resultsAvailable ? (
           <div className="empty">
-            <h2 className="empty__title">Los resultados de {race.config.name} aún no han sido publicados</h2>
-            <p>Cuando la organización reciba la planilla de cronometraje, los resultados aparecerán aquí.</p>
+            <DuoHeadline as="h2" size="md" serif="Muy" display="pronto" />
+            <p className="lede">
+              Los resultados de {race.config.name} {race.config.subtitle} aún no están publicados. Los verás aquí apenas la organización reciba la planilla de cronometraje.
+            </p>
           </div>
         ) : (
           <>
-            <ResultsFilters
-              raceSlug={race.config.slug}
-              values={{
-                genero: q.division ?? "",
-                categoria: q.categoryId ? CATEGORY_SLUG[q.categoryId]! : "",
-                estado: q.status ?? "",
-                q: q.q,
-                orden: q.sort !== "puesto" ? q.sort : "",
-                dir: q.dir === "desc" ? "desc" : "",
-                por: q.perPage !== 50 ? String(q.perPage) : "",
-              }}
-              divisions={divisions}
-              categories={categories}
-              statuses={statuses}
-              resetHref={resetHref}
-              hasActive={filtered}
-            />
-
-            <div className="results-bar">
-              <div className="active-filters">
-                <p className="results-count tnum" role="status" aria-live="polite">
-                  {total ? `${from}–${to} de ${total} ${total === 1 ? "resultado" : "resultados"}` : "Sin resultados"}
-                </p>
-                {chips.map((c) => (
-                  <Link key={c.label} href={c.href} className="chip" scroll={false} aria-label={`Quitar filtro ${c.label}`}>
-                    {c.label} <Icon name="x" size="s" />
-                  </Link>
-                ))}
-              </div>
-              <ExportMenu q={q} filtered={filtered} filteredCount={total} totalCount={all.length} />
+            <Notices />
+            <div className="results__bar">
+              <ResultsFilters key={JSON.stringify(values)} raceSlug={race.config.slug} values={values} genders={genders} categories={categories} splits={splits} />
             </div>
 
             {total === 0 ? (
               <div className="empty">
-                <h2 className="empty__title">No se encontraron resultados</h2>
-                <p>No encontramos atletas que coincidan con tu búsqueda. Intenta con otro nombre o número de dorsal.</p>
-                <Link href={resetHref} className="btn btn--secondary">
-                  Ver todos los resultados de {race.config.name}
-                </Link>
+                <DuoHeadline as="h2" size="md" serif="Ups," display="Sin resultados" />
+                <p className="lede">Revisa el nombre o prueba con tu número de dorsal.</p>
+                <Button variant="secondary" href={`/resultados?distancia=${race.config.slug}`}>
+                  Ver todos los resultados
+                </Button>
               </div>
             ) : (
               <>
-                <ResultsTable rows={rows} q={q} showChip={showChip} showStatus={statusesPresent.length > 1} caption={caption} />
-                <ResultsList rows={rows} label={caption} />
-                <Pagination q={q} page={page} pages={pages} total={total} />
+                <p className="results__count body-sm muted" role="status">
+                  <span className="tnum">
+                    {from}–{to} de {total}
+                  </span>{" "}
+                  {filtered ? "con estos filtros" : total === 1 ? "corredor" : "corredores"}
+                </p>
+                <div className="results__table">
+                  <ResultsTable rows={data} highlightKey={highlight} genderLabel={genderLabel} timeLabel={timeLabel} caption={caption} />
+                </div>
+                <div className="results__rows" role="list" aria-label={caption}>
+                  {data.map((r) => (
+                    <div role="listitem" key={r.key}>
+                      <ResultRow row={r} me={r.key === highlight} />
+                    </div>
+                  ))}
+                </div>
+                <div className="results__foot">
+                  <Pagination q={q} page={page} pages={pages} />
+                  <Button variant="ghost" icon="download" href={exportHref(q)} download>
+                    Descargar CSV
+                  </Button>
+                </div>
               </>
             )}
-            <p className="results-note">
-              La posición general reproduce el orden oficial de la planilla de cronometraje. El tiempo oficial es el tiempo
-              general (desde la señal de salida); el tiempo chip se mide desde que cada atleta cruzó la línea de salida.
-              Ordenar por una columna no cambia las posiciones.
+            <p className="results__note caption muted">
+              El puesto general sigue el orden oficial de la planilla de cronometraje. El tiempo oficial se mide desde la señal de salida; el tiempo chip, desde que cruzaste la línea de salida.
             </p>
           </>
         )}
-      </div>
+      </Section>
     </>
   );
 }
+

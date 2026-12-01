@@ -290,7 +290,7 @@ export function FilterSelect({
 
 // ------------------------------------------------------- Results (shared)
 
-export type Status = "OK" | "DNF" | "DSQ" | "DNS" | "PENDING";
+export type Status = "OK" | "DNF" | "DSQ" | "DNS" | "PENDING" | "NOREAD";
 
 export interface ResultRowData {
   key: string;
@@ -318,6 +318,7 @@ export function StatusChip({ status }: { status: Status }) {
   if (status === "DSQ") return <Chip tone="danger">Descalificado</Chip>;
   if (status === "DNS") return <Chip tone="outline">No largó</Chip>;
   if (status === "PENDING") return <Chip tone="outline">En verificación</Chip>;
+  if (status === "NOREAD") return <Chip tone="outline">Sin lectura</Chip>;
   return null;
 }
 

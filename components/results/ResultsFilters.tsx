@@ -1,40 +1,36 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useRef, useTransition } from "react";
-import { Icon } from "@/components/ui/Icon";
-
-export interface FilterOption {
-  value: string;
-  label: string;
-  count?: number;
-}
-
 /**
- * Filters are a plain GET form (works without JavaScript); with JavaScript,
- * selects apply immediately and the URL stays shareable. Changing any filter
- * resets pagination.
+ * Filters row: Género, Categoría, Parcial (FilterSelect) and a name/bib field.
+ * Every change writes to the URL (shareable) and resets pagination. It is a
+ * plain GET form, so it also works without JavaScript.
+ * Under 760px the row collapses into a "Filtros (n)" button that opens the
+ * same form as a bottom sheet.
  */
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { FilterSelect, type Option } from "@/components/ops/ops";
+import { Icon } from "@/components/ops/Icon";
+
 export function ResultsFilters({
   raceSlug,
   values,
-  divisions,
+  genders,
   categories,
-  statuses,
-  resetHref,
-  hasActive,
+  splits,
 }: {
   raceSlug: string;
-  values: { genero: string; categoria: string; estado: string; q: string; orden: string; dir: string; por: string };
-  divisions: FilterOption[];
-  categories: FilterOption[];
-  statuses: FilterOption[];
-  resetHref: string;
-  hasActive: boolean;
+  values: { genero: string; categoria: string; parcial: string; q: string };
+  genders: Option[];
+  categories: Option[];
+  splits: Option[] | null;
 }) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const [pending, start] = useTransition();
+  const [open, setOpen] = useState(false);
+  const active = [values.genero, values.categoria, values.parcial, values.q].filter(Boolean).length;
 
   const apply = () => {
     const form = formRef.current;
@@ -44,73 +40,70 @@ export function ResultsFilters({
     start(() => router.push(`/resultados?${sp.toString()}`, { scroll: false }));
   };
 
-  const opt = (o: FilterOption) => (
-    <option key={o.value} value={o.value}>
-      {o.label}
-      {o.count != null ? ` (${o.count})` : ""}
-    </option>
-  );
+  useEffect(() => {
+    if (!open) return;
+    formRef.current?.querySelector<HTMLElement>("select, input:not([type=hidden])")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    document.documentElement.classList.add("has-overlay");
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("has-overlay");
+    };
+  }, [open]);
+
+  function close() {
+    setOpen(false);
+    toggleRef.current?.focus();
+  }
 
   return (
-    <form
-      ref={formRef}
-      className="filters"
-      action="/resultados"
-      method="get"
-      role="search"
-      aria-label="Filtrar resultados"
-      aria-busy={pending}
-      onSubmit={(e) => {
-        e.preventDefault();
-        apply();
-      }}
-    >
-      <input type="hidden" name="distancia" value={raceSlug} />
-      {values.orden ? <input type="hidden" name="orden" value={values.orden} /> : null}
-      {values.dir ? <input type="hidden" name="dir" value={values.dir} /> : null}
-      {values.por ? <input type="hidden" name="por" value={values.por} /> : null}
-      <div className="field filters__search">
-        <label className="field__label" htmlFor="f-q">
-          Nombre o dorsal
-        </label>
-        <input id="f-q" name="q" className="input" type="search" defaultValue={values.q} placeholder="Ej.: María o 137" enterKeyHint="search" autoComplete="off" />
-      </div>
-      <div className="field">
-        <label className="field__label" htmlFor="f-genero">
-          Género
-        </label>
-        <select id="f-genero" name="genero" className="select" defaultValue={values.genero} onChange={apply}>
-          {divisions.map(opt)}
-        </select>
-      </div>
-      <div className="field">
-        <label className="field__label" htmlFor="f-categoria">
-          Categoría
-        </label>
-        <select id="f-categoria" name="categoria" className="select" defaultValue={values.categoria} onChange={apply}>
-          {categories.map(opt)}
-        </select>
-      </div>
-      {statuses.length > 2 ? (
-        <div className="field">
-          <label className="field__label" htmlFor="f-estado">
-            Estado
-          </label>
-          <select id="f-estado" name="estado" className="select" defaultValue={values.estado} onChange={apply}>
-            {statuses.map(opt)}
-          </select>
+    <div className="filters-wrap">
+      <button ref={toggleRef} type="button" className="ops-btn ops-btn--secondary filters-toggle" aria-expanded={open} aria-controls="filtros" onClick={() => setOpen(true)}>
+        <span>Filtros{active ? ` (${active})` : ""}</span>
+      </button>
+      {open ? <div className="filters-backdrop" onClick={close} aria-hidden="true" /> : null}
+      <form
+        id="filtros"
+        ref={formRef}
+        className={open ? "filters is-open" : "filters"}
+        action="/resultados"
+        method="get"
+        role={open ? "dialog" : "search"}
+        aria-modal={open ? true : undefined}
+        aria-label="Filtrar resultados"
+        aria-busy={pending}
+        onSubmit={(e) => {
+          e.preventDefault();
+          apply();
+          if (open) close();
+        }}
+      >
+        <div className="filters__sheet-head">
+          <span className="display-sm">Filtros</span>
+          <button type="button" className="sheet__close-btn ops-focus" aria-label="Cerrar filtros" onClick={close}>
+            <Icon name="close" />
+          </button>
         </div>
-      ) : null}
-      <div className="filters__actions">
-        <button type="submit" className="btn btn--primary">
-          <Icon name="search" size="s" /> Buscar
+        <input type="hidden" name="distancia" value={raceSlug} />
+        <FilterSelect id="f-genero" name="genero" label="Género" options={genders} defaultValue={values.genero} onChange={apply} />
+        <FilterSelect id="f-categoria" name="categoria" label="Categoría" options={categories} defaultValue={values.categoria} onChange={apply} />
+        {splits ? <FilterSelect id="f-parcial" name="parcial" label="Parcial" options={splits} defaultValue={values.parcial} onChange={apply} /> : null}
+        <div className="ops-search filters__q">
+          <label htmlFor="f-q" className="visually-hidden">
+            Filtrar por nombre o dorsal
+          </label>
+          <div className="ops-search__field">
+            <Icon name="search" />
+            <input id="f-q" name="q" type="search" className="ops-search__input" defaultValue={values.q} placeholder="Nombre o dorsal" enterKeyHint="search" autoComplete="off" />
+          </div>
+        </div>
+        <button type="submit" className="ops-btn ops-btn--secondary filters__submit">
+          <span>Ver resultados</span>
         </button>
-        {hasActive ? (
-          <a href={resetHref} className="btn btn--secondary" onClick={(e) => { e.preventDefault(); start(() => router.push(resetHref, { scroll: false })); }}>
-            Restablecer
-          </a>
-        ) : null}
-      </div>
-    </form>
+      </form>
+    </div>
   );
 }

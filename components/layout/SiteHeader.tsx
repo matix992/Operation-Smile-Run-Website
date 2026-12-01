@@ -67,7 +67,7 @@ export function SiteHeader({ mark }: { mark: string }) {
             ))}
           </nav>
           <div className="ops-header__cta">
-            <button type="button" className="ops-btn ops-btn--secondary ops-btn--sm" aria-expanded={panel === "search"} aria-controls="search-sheet" onClick={toggle("search")}>
+            <button type="button" className="ops-btn ops-btn--secondary" aria-expanded={panel === "search"} aria-controls="search-sheet" onClick={toggle("search")}>
               <Icon name="search" />
               <span>Busca tu tiempo</span>
             </button>

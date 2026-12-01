@@ -52,7 +52,7 @@ export function groupShort(e: Pick<PublicEntry, "categoryId" | "division">): str
 }
 
 export function entryName(e: Pick<PublicEntry, "displayName">): string {
-  return e.displayName ?? "Atleta sin identificar";
+  return e.displayName ?? "Corredor sin identificar";
 }
 
 /** Category with the gender label, as podium chips read: "Mayor Damas". */
