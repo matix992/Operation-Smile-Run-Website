@@ -24,7 +24,7 @@ export function Notices({ provisional = true, awards = false }: { provisional?: 
           <Chip tone="outline">Provisional</Chip>
           <span>
             {awards
-              ? "La premiación puede cambiar hasta que la organización la confirme."
+              ? "Resultados y premiación provisionales: pueden cambiar hasta que la organización los confirme."
               : "Resultados provisionales: pueden cambiar hasta que la organización los confirme."}
           </span>
         </p>

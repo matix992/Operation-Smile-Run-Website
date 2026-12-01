@@ -6,6 +6,15 @@ Busca a un atleta por nombre o dorsal, ve su resultado, sus posiciones (general,
 
 > El sitio anterior (página promocional previa a la carrera, con textos de ejemplo) se conserva sin cambios en `legacy/prerace-site/`.
 
+## Diseño: OPS RUN 26'
+
+Todo el sitio sigue el sistema de diseño de `design-system/` (tokens, componentes `ops-`, titulares dobles, textos en español). Lea `CLAUDE.md` y `design-system/README.md` antes de cambiar cualquier página.
+
+- Estilos: `design-system/tokens/tokens.css` → `design-system/components/ops-run.css` → `styles/app.css` (solo tokens).
+- Componentes: `components/ops/` (copias tipadas de `ops-run.jsx`) y `components/layout/` (Container, Section, Grid, cabecera, pie).
+- Datos de ejemplo para diseño: `npm run data:sample` genera `data/sample/results.json` (40 corredores ficticios, 5K y 1.5K, No finalizó/Descalificado/No largó y parciales). Se cargan solo con `RESULTS_DATASET=sample npm run dev` y el sitio muestra «Datos de ejemplo».
+- Revisión visual: `node scripts/qa.mjs http://localhost:3000 / /resultados …` revisa desbordes, errores de consola, un solo h1, Open Graph, áreas táctiles de 44 px y el uso del amarillo a 375/768/1280/1440 px en los temas Noche y Crema, y guarda capturas en `qa-shots/`.
+
 ---
 
 ## Arquitectura
@@ -30,11 +39,12 @@ Todas las páginas, exportaciones, certificados y vistas previas sociales leen e
 | Ruta | Contenido |
 |---|---|
 | `/` | Portada: buscador, primeros cinco, podios generales, el evento, organizadores |
-| `/resultados?distancia=5k&genero=femenino&categoria=mayores&q=&page=1&por=50` | Clasificación con filtros en la URL, orden por columnas y paginación |
-| `/resultados/{entryId}` | Resultado individual (estático, URL estable) + imagen Open Graph propia |
-| `/premiacion?distancia=5k&genero=&categoria=` | Podios generales y por categoría |
-| `/evento`, `/contacto`, `/privacidad` | Información, correcciones, privacidad |
-| `/api/certificado/{entryId}?formato=png\|pdf` | Certificado personalizado (A4 apaisado) |
+| `/resultados?distancia=5k&genero=damas&categoria=mayor&parcial=&q=&page=1` | Clasificación con filtros en la URL y paginación (se aceptan también los enlaces antiguos `femenino`/`mayores`) |
+| `/resultados/{entryId}` | Ficha del corredor (estática, URL estable) + imagen Open Graph = certificado |
+| `/resultados/{dorsal}` | Redirige a la ficha del corredor |
+| `/premiacion?distancia=5k&genero=damas` | Podios generales y por categoría (sin doble premio) |
+| `/la-causa`, `/evento`, `/auspiciadores`, `/contacto`, `/privacidad` | La causa, el evento, auspiciadores, correcciones, privacidad |
+| `/api/certificado/{entryId}?formato=png\|pdf` (también `/resultados/{entryId}/certificado`) | Certificado finisher 1200×630 |
 | `/api/exportar?formato=csv\|pdf&…` | Exportación de la vista actual o completa |
 | `/api/contacto` | Solicitudes de contacto y corrección (validación, honeypot, token firmado, límite de frecuencia) |
 | `/api/indice-busqueda` | Índice de búsqueda estático (solo nombres públicos/abreviados) |
@@ -115,7 +125,7 @@ Si una planilla corregida cambia un dorsal en origen, agregue un alias en `data/
 - **Tiempo oficial:** «Tiempo Gral.» (tiempo general, desde la señal de salida). El tiempo chip se muestra aparte.
 - **Empates** (solo con base por tiempo): mismo milisegundo = misma posición (1, 2, 2, 4). Nunca se usan valores redondeados.
 - **Categorías:** Juvenil (15 a 19), Mayores (20 a 35), Master (35 o más), cada una por separado para mujeres y hombres, tal como en la planilla.
-- **Podios:** 3 por grupo (`podiumSize`). Sin regla que lo prohíba, una persona puede figurar en la general y en su categoría (`allowMultipleAwards`).
+- **Podios:** 3 por grupo (`podiumSize`). Sin doble premio (`allowMultipleAwards: false`, del brief de diseño): quien sube al podio general no repite en su categoría y sube el siguiente. El control cruzado compara la planilla por categorías con la clasificación, no con el podio. En 1.5K los podios son solo por categoría (Niños, Damas y Varones).
 - **Estado:** podios marcados como «pendientes de confirmación» (`awards.status = "provisional"`) y resultados como «pendientes de confirmación oficial» (`EVENT.publicationStatus`). Cambie ambos a `confirmed` / `official` solo con confirmación escrita.
 - Si un podio calculado no coincide con la hoja oficial por categorías, se **retiene** automáticamente.
 
@@ -127,7 +137,7 @@ Si una planilla corregida cambia un dorsal en origen, agregue un alias en `data/
 
 ## Certificados
 
-`lib/certificates/certificate.tsx` genera el PNG (1754×1240, A4 apaisado a 150 ppp) con `next/og` y el PDF con `pdf-lib`. Usa las fuentes Fira Sans (licencia OFL, en `assets/fonts/`) y los logotipos de `public/branding/` sin deformarlos ni recolorearlos. Solo se emiten para atletas identificados, públicos y con estado «Finalizó».
+`lib/certificates/certificate.tsx` genera el PNG (1200×630, el diseño `Certificate` del sistema; variante Amarillo para podios) con `next/og` y el PDF con `pdf-lib`. Usa Barlow Condensed, Instrument Serif e Inter (licencia OFL, en `assets/fonts/`) y toma los colores de `design-system/tokens/tokens.json`. Es también la imagen para compartir de cada ficha. Solo se emite para corredores identificados, públicos y con estado «Finalizó».
 
 ## Despliegue (Vercel recomendado)
 
@@ -142,5 +152,7 @@ Si una planilla corregida cambia un dorsal en origen, agregue un alias en `data/
 - **1.5K:** no se recibió archivo de resultados. La distancia aparece como «resultados aún no publicados».
 - **Sin parciales:** la planilla no tiene puntos de control; la sección de parciales no se muestra (el validador está listo para cuando existan).
 - **Contacto:** no hay canales verificados en `EVENT.contact` ni un destino configurado; el formulario permanece oculto hasta configurar `CONTACT_DELIVERY`.
-- **Patrocinadores:** no se recibió una lista confirmada; no se muestra sección de patrocinio.
+- **Auspiciadores:** la lista viene de las publicaciones de Instagram (`SPONSORS` en `config/event.ts`); se muestran como texto hasta recibir los logotipos oficiales en `public/brand/`.
+- **Cifras de la causa:** porcentaje donado, Bs recaudados y cirugías (`CAUSE` en `config/event.ts`) no se muestran hasta que la organización los confirme.
+- **Fotos:** espacios neutros con el tratamiento duotono hasta recibir fotos (sin rostros de niños sin consentimiento escrito).
 - El límite de frecuencia del formulario es en memoria (por instancia); se complementa con honeypot y token firmado.

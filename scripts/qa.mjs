@@ -40,7 +40,8 @@ for (const p of paths.length ? paths : ["/"]) {
             const b = el.getBoundingClientRect();
             const cs = getComputedStyle(el);
             if (!b.width || !b.height || cs.visibility === "hidden") return false;
-            if (el.closest("p, li.caption, .caption, .prose, .ops-runner__name")) return false; // inline text links
+            if (el.closest("p, li.caption, .caption, .prose, .ops-runner__name, .hp-field")) return false; // inline text links, honeypot
+            if (el.closest("label") && el.closest("label").getBoundingClientRect().height >= 44) return false; // input inside a 44px label
             return b.height < 44 || b.width < 44;
           })
           .slice(0, 6)
