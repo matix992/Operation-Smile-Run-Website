@@ -1,287 +1,165 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
-import { AthleteSearch } from "@/components/ui/AthleteSearch";
-import { Icon } from "@/components/ui/Icon";
-import { SectionTitle, SmileArc } from "@/components/ui/SmileArc";
-import { ResultsList } from "@/components/results/ResultsList";
-import { ProvisionalNotice } from "@/components/ui/ProvisionalNotice";
-import { CATEGORIES, EVENT } from "@/config/event";
-import { getAwardGroups, getEntry, getRaces, topFinishers } from "@/lib/data/results";
-import { entryName } from "@/lib/data/labels";
-import { formatClock, formatEventDate } from "@/lib/formatting/dates";
-import { formatDuration } from "@/lib/formatting/time";
+import Link from "next/link";
+import { Grid, Col, Photo, Section } from "@/components/layout/primitives";
+import { SearchBox } from "@/components/ops/SearchBox";
+import { Bib, Button, DuoHeadline, ImpactStat, TopFiveCard } from "@/components/ops/ops";
+import { CAUSE, EVENT } from "@/config/event";
+import { getRaces, isSampleData, raceCounts, resultsHref, topFinishers } from "@/lib/data/results";
+import { toRow } from "@/lib/data/view";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const bs = (n: number) => `Bs ${n.toLocaleString("es-BO")}`;
+
 export default function HomePage() {
-  const races = getRaces();
-  const published = races.filter((r) => r.stats.resultsAvailable);
-  const pending = races.filter((r) => !r.stats.resultsAvailable);
-  const main = published[0];
+  // 5K first: it is the main distance and carries the section's one yellow header.
+  const races = [...getRaces()].sort((a, b) => b.config.distanceMeters - a.config.distanceMeters);
+  const counts = races.map((r) => ({ ...raceCounts(r.config.raceId), meters: r.config.distanceMeters }));
+  const runners = counts.reduce((s, c) => s + c.started, 0);
+  const kmTogether = Math.round(counts.reduce((s, c) => s + (c.finished * c.meters) / 1000, 0));
+
+  // Impact numbers: only live or organizer-confirmed values are shown (never "[000]").
+  const stats = [
+    { value: runners.toLocaleString("es-BO"), label: "Corredores", note: isSampleData() ? "datos de ejemplo" : undefined },
+    { value: kmTogether.toLocaleString("es-BO"), label: "Km recorridos juntos" },
+    // TODO(organizer): set CAUSE.raisedBs and CAUSE.surgeries in config/event.ts to show these two.
+    ...(CAUSE.raisedBs != null ? [{ value: bs(CAUSE.raisedBs), label: "Recaudados" }] : []),
+    ...(CAUSE.surgeries != null ? [{ value: CAUSE.surgeries.toLocaleString("es-BO"), label: "Sonrisas", note: "cirugías gratuitas para niños" }] : []),
+  ];
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="container hero__grid">
-          <div>
-            <p className="hero__eyebrow">
-              <span>Resultados</span>
-              <span aria-hidden="true">·</span>
-              <span>{formatEventDate(EVENT.date)}</span>
-              <span aria-hidden="true">·</span>
-              <span>{EVENT.city}</span>
+      {/* 1 · Hero: one yellow element, the bib. */}
+      <Section className="hero grain" labelledBy="hero-title">
+        <Grid align="center">
+          <Col span={7}>
+            <p className="label hero__kicker">
+              {EVENT.dateShort} · {EVENT.city} · corre por una causa
             </p>
-            <h1 id="hero-title" className="hero__title">
-              {EVENT.name}
-            </h1>
-            <p className="hero__slogan">Cada kilómetro, una sonrisa.</p>
-            <div className="hero__search">
-              <span className="hero__search-label" id="hero-search-label">
-                Encuentra tu resultado
-              </span>
-              <AthleteSearch variant="hero" label="Encuentra tu resultado: busca por nombre o número de dorsal" placeholder="Tu nombre o número de dorsal" />
-            </div>
+            <DuoHeadline as="h1" size="xl" serif="Los" display="Resultados" id="hero-title" />
+            <p className="lede hero__lede">
+              Gracias por correr la {EVENT.campaignName}. Busca tu tiempo, mira tu puesto y descarga tu certificado finisher.
+            </p>
             <div className="hero__actions">
-              <Link href="/resultados" className="btn btn--accent">
-                Ver resultados <Icon name="arrowRight" size="s" />
-              </Link>
-              <Link href="/premiacion" className="btn btn--on-dark">
-                Premiación
-              </Link>
+              <Button variant="secondary" icon="search" href="#buscar">
+                Busca tu tiempo
+              </Button>
+              <Button variant="ghost" href="/resultados">
+                Ver resultados
+              </Button>
             </div>
-          </div>
-          <dl className="hero__facts" aria-label="Datos de la carrera">
-            {races.map(({ config, stats }) => (
-              <div className="hero__fact" key={config.raceId}>
-                <dt>{config.name}</dt>
-                {stats.resultsAvailable ? (
-                  <dd>{stats.finishers} llegadas</dd>
-                ) : (
-                  <dd className="is-pending">Resultados aún no publicados</dd>
-                )}
-              </div>
-            ))}
-            {main?.stats.startTimeLocal ? (
-              <div className="hero__fact">
-                <dt>Partida {main.config.name}</dt>
-                <dd>{formatClock(main.stats.startTimeLocal)}</dd>
-              </div>
-            ) : null}
-            <div className="hero__fact">
-              <dt>Lugar</dt>
-              <dd style={{ fontSize: "var(--text-base)" }}>{EVENT.venue}</dd>
-            </div>
-          </dl>
+          </Col>
+          <Col span={5} className="hero__bib">
+            <Bib number="026" distance="5K" float tilt={-6} />
+          </Col>
+        </Grid>
+      </Section>
+
+      {/* 2 · Search band */}
+      <Section ground="band" className="search-band" labelledBy="buscar-title">
+        <div id="buscar" className="search-band__inner">
+          <h2 id="buscar-title" className="visually-hidden">
+            Busca tu tiempo
+          </h2>
+          <SearchBox size="lg" placeholder="Tu nombre o número de dorsal" describedBy="buscar-help" />
+          <p id="buscar-help" className="body-sm search-band__help">
+            Escribe tu nombre o número de dorsal.
+          </p>
         </div>
-        <SmileArc className="hero__arc" stretch />
-      </section>
+      </Section>
 
-      <ProvisionalNotice />
-
-      {main ? (
-        <section className="section section--tight" aria-labelledby="stats-title">
-          <div className="container">
-            <h2 id="stats-title" className="visually-hidden">
-              Cifras de la carrera
-            </h2>
-            <div className="stats">
-              <div className="stat">
-                <span className="stat__value">{main.stats.finishers}</span>
-                <span className="stat__label">llegadas registradas en {main.config.name}</span>
-              </div>
-              <div className="stat">
-                <span className="stat__value">{main.stats.divisionCounts.femenino ?? 0}</span>
-                <span className="stat__label">mujeres finalizaron</span>
-              </div>
-              <div className="stat">
-                <span className="stat__value">{main.stats.divisionCounts.masculino ?? 0}</span>
-                <span className="stat__label">hombres finalizaron</span>
-              </div>
-              <div className="stat">
-                <span className="stat__value">{main.config.categories.length}</span>
-                <span className="stat__label">categorías por edad ({CATEGORIES.filter((c) => main.config.categories.includes(c.id)).map((c) => c.label).join(", ")})</span>
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {main ? (
-        <section className="section section--tight" aria-labelledby="preview-title" style={{ paddingTop: 0 }}>
-          <div className="container">
-            <div className="section-head">
-              <SectionTitle id="preview-title">Primeros en llegar</SectionTitle>
-              <Link href={`/resultados?distancia=${main.config.slug}`} className="link-arrow">
-                Ver todos los resultados <Icon name="arrowRight" size="s" />
-              </Link>
-            </div>
-            {pending.length ? (
-              <p className="small muted" style={{ marginBottom: "var(--space-4)" }}>
-                {pending.map((p) => p.config.name).join(" y ")}: los resultados aún no han sido publicados.
-              </p>
-            ) : null}
-            <div className="preview-grid">
-              {published.map(({ config, stats }) => (
-                <article className="card preview-card" key={config.raceId} aria-labelledby={`top-${config.raceId}`}>
-                  <header className="card__head">
-                    <h3 id={`top-${config.raceId}`} className="card__title">
-                      {config.name} · Clasificación general
-                    </h3>
-                    <span className="small muted tnum">{stats.finishers} llegadas</span>
-                  </header>
-                  <ResultsList rows={topFinishers(config.raceId, 5)} always label={`Primeros cinco de ${config.name}`} />
-                  <footer className="card__foot">
-                    <Link href={`/resultados?distancia=${config.slug}`} className="link-arrow">
-                      Ver los {stats.finishers} resultados de {config.name} <Icon name="arrowRight" size="s" />
-                    </Link>
-                  </footer>
-                </article>
-              ))}
-              {main ? <GeneralPodiums raceId={main.config.raceId} raceName={main.config.name} slug={main.config.slug} /> : null}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      <section className="section section--alt" aria-labelledby="about-title">
-        <div className="container about">
-          <figure>
-            <div className="about__photo">
-              <Image
-                src="/images/operacion-sonrisa-nino.jpg"
-                alt="Un niño sonríe mientras sostiene la fotografía de un niño con labio fisurado."
-                width={758}
-                height={900}
-                sizes="(min-width: 900px) 420px, 100vw"
-                loading="lazy"
-              />
-            </div>
-          </figure>
-          <div className="prose">
-            <SectionTitle id="about-title">Corrimos por una sonrisa</SectionTitle>
-            <p className="lead">
-              La {EVENT.name} reunió a corredores de Cochabamba para apoyar la labor de la {EVENT.beneficiary}.
-            </p>
-            <p>
-              Operación Sonrisa es una organización médica sin fines de lucro que brinda cirugías seguras y gratuitas a niñas,
-              niños y adultos con labio y paladar fisurado. La carrera fue organizada por el {EVENT.organizer}, un club
-              estudiantil del {EVENT.organizerSchool}.
-            </p>
-            <p>
-              <Link href="/evento" className="link-arrow">
-                Información del evento <Icon name="arrowRight" size="s" />
-              </Link>
-            </p>
-            <div className="partners">
-              <div className="partner">
-                <span className="partner__role">Organiza</span>
-                <div className="partner__logo">
-                  <Image src="/branding/operation-smile-ccs.png" alt="Operation Smile CCS" width={739} height={261} sizes="160px" />
-                </div>
-              </div>
-              <div className="partner">
-                <span className="partner__role">A beneficio de</span>
-                <div className="partner__logo">
-                  <Image src="/branding/operacion-sonrisa-bolivia.png" alt="Fundación Operación Sonrisa Bolivia" width={1200} height={246} sizes="280px" />
-                </div>
-              </div>
-              <div className="partner">
-                <span className="partner__role">Cronometraje</span>
-                <span className="partner__text">{EVENT.timingProvider.name}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="info-title">
-        <div className="container info-grid">
-          <div>
-            <SectionTitle id="info-title">El evento</SectionTitle>
-            <p className="lead" style={{ marginTop: "var(--space-4)" }}>
-              La carrera se realizó el {formatEventDate(EVENT.date, { weekday: true })} con salida y llegada en {EVENT.venue}, {EVENT.venueArea}.
-            </p>
-            <p style={{ marginTop: "var(--space-5)", display: "flex", flexWrap: "wrap", gap: "var(--space-3)" }}>
-              <a className="btn btn--secondary" href={EVENT.mapsUrl} target="_blank" rel="noopener noreferrer">
-                <Icon name="mapPin" size="s" /> Ver ubicación en Google Maps <span className="visually-hidden">(se abre en una pestaña nueva)</span>
-              </a>
-              <Link className="btn btn--secondary" href="/evento">
-                Más información del evento
-              </Link>
-            </p>
-          </div>
-          <dl className="facts">
-            <div>
-              <dt>Fecha</dt>
-              <dd>{formatEventDate(EVENT.date)}</dd>
-            </div>
-            <div>
-              <dt>Salida y llegada</dt>
-              <dd>
-                {EVENT.venue}, {EVENT.venueArea}, {EVENT.city}
-              </dd>
-            </div>
-            <div>
-              <dt>Distancias</dt>
-              <dd>{races.map((r) => r.config.name).join(" y ")}</dd>
-            </div>
-            {main?.stats.startTimeLocal ? (
-              <div>
-                <dt>Partida {main.config.name}</dt>
-                <dd className="tnum">{formatClock(main.stats.startTimeLocal)} (registrada por el cronometraje)</dd>
-              </div>
-            ) : null}
-            <div>
-              <dt>Organiza</dt>
-              <dd>{EVENT.organizer}</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-    </>
-  );
-}
-
-function GeneralPodiums({ raceId, raceName, slug }: { raceId: string; raceName: string; slug: string }) {
-  const groups = getAwardGroups(raceId).filter((g) => g.kind === "division" && !g.withheldReason);
-  if (!groups.length) return null;
-  return (
-    <article className="card" aria-labelledby="podiums-title">
-      <header className="card__head">
-        <h3 id="podiums-title" className="card__title">
-          {raceName} · Podios generales
-        </h3>
-      </header>
-      {groups.map((g) => (
-        <div key={g.groupId}>
-          <h4 className="podium-mini__heading">{g.label.replace("General ", "")}</h4>
-          <ol className="podium-mini">
-            {g.podium.map((p) => {
-              const e = getEntry(p.entryId)!;
-              const tone = p.position === 1 ? "gold" : p.position === 2 ? "silver" : "bronze";
+      {/* 3 · Results by distance */}
+      <Section labelledBy="top-title">
+        <DuoHeadline as="h2" size="md" serif="Los más" display="Rápidos" id="top-title" />
+        <div className="top5-grid">
+          {races.map(({ config, stats }, i) => {
+            const href = resultsHref({ raceId: config.raceId });
+            if (!stats.resultsAvailable) {
               return (
-                <li key={p.entryId} style={{ ["--medal" as string]: `var(--medal-${tone})`, ["--medal-bg" as string]: `var(--medal-${tone}-bg)` }}>
-                  <Link href={`/resultados/${e.entryId}`}>
-                    <span className="podium-mini__pos" aria-label={`Puesto ${p.position}`}>
-                      {p.position}
-                    </span>
-                    <span className="podium-mini__name">{entryName(e)}</span>
-                    <span className="podium-mini__time">{formatDuration(e.officialTimeMs)}</span>
-                  </Link>
-                </li>
+                <section key={config.raceId} className="ops-top5 ops-top5--quiet" aria-label={`Primeros 5 · ${config.name}`}>
+                  <div className="ops-top5__head">
+                    <div>
+                      <div className="ops-label">{config.subtitle}</div>
+                      <div className="ops-top5__title">{config.name}</div>
+                    </div>
+                  </div>
+                  <p className="ops-top5__empty body-sm muted">Resultados aún no publicados.</p>
+                </section>
               );
-            })}
-          </ol>
+            }
+            return (
+              <TopFiveCard
+                key={config.raceId}
+                distance={config.name}
+                course={config.subtitle}
+                rows={topFinishers(config.raceId, 5).map((e) => toRow(e))}
+                finishers={stats.finishers}
+                href={href}
+                brand={i === 0}
+              />
+            );
+          })}
         </div>
-      ))}
-      <footer className="card__foot">
-        <Link href={`/premiacion?distancia=${slug}`} className="link-arrow">
-          Ver premiación por categorías <Icon name="arrowRight" size="s" />
-        </Link>
-      </footer>
-    </article>
+      </Section>
+
+      {/* 4 · Impact band */}
+      <Section ground="band" labelledBy="gracias-title">
+        <DuoHeadline as="h2" size="md" serif="¡Gracias" display="por correr!" id="gracias-title" />
+        <div className="impact-row">
+          {stats.map((s) => (
+            <ImpactStat key={s.label} value={s.value} label={s.label} note={s.note} />
+          ))}
+        </div>
+      </Section>
+
+      {/* 5 · Medal (Crema): the primary button is this screen's yellow. */}
+      <Section ground="crema" labelledBy="medalla-title">
+        <Grid align="center">
+          <Col span={5}>
+            {/* TODO(organizer): medal photo (duotone). Placeholder until supplied; the medal is never redrawn. */}
+            <Photo ratio="4 / 5" />
+          </Col>
+          <Col span={6} start={7}>
+            <DuoHeadline as="h2" size="lg" serif="Corre. Llega." display="Llévatela." id="medalla-title" />
+            <p className="lede">Hecha para finishers. Tu certificado lleva tu nombre, tu tiempo oficial y tu ritmo, listo para compartir.</p>
+            <div className="medal__action">
+              <Button icon="download" href="#buscar">
+                Descarga tu certificado
+              </Button>
+            </div>
+          </Col>
+        </Grid>
+      </Section>
+
+      {/* 6 · ¿Por qué corremos? */}
+      <Section className="grain" labelledBy="causa-title">
+        <Grid align="center">
+          <Col span={6}>
+            <DuoHeadline as="h2" size="lg" serif="¿Por qué" display="corremos?" id="causa-title" />
+          </Col>
+          <Col span={6}>
+            <div className="prose">
+              <p className="body-lg">
+                Corremos para apoyar a la {EVENT.beneficiary} y sus cirugías gratuitas para niños con labio y paladar fisurado.
+              </p>
+              {/* TODO(organizer): CAUSE.donatedPercent ("[X]%" in the post). Shown here at num-hero in accent once confirmed. */}
+              {CAUSE.donatedPercent != null ? (
+                <p className="cause__figure">
+                  <span className="num-hero">{CAUSE.donatedPercent}%</span>
+                  <span className="body-sm">de lo recaudado va para Operación Sonrisa.</span>
+                </p>
+              ) : null}
+              <p>
+                <Link className="ops-link" href="/la-causa">
+                  Conoce Operación Sonrisa
+                </Link>
+              </p>
+            </div>
+          </Col>
+        </Grid>
+      </Section>
+    </>
   );
 }

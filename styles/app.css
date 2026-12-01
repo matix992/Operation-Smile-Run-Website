@@ -138,6 +138,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ops-top5--quiet .ops-top5__head { background: var(--surface-sunken); color: var(--ink); }
 .ops-top5--quiet .ops-top5__title { color: var(--accent); }
 
+/* Touch targets >= 44px: the small button keeps its type size but grows from 36px to 44px. */
+.ops-btn--sm { height: 44px; }
+
 /* Links styled as design-system blocks */
 .ops-race { color: var(--ink); text-decoration: none; }
 .ops-rrow { max-width: none; transition: background-color var(--duration-fast) var(--ease-out); }
@@ -295,4 +298,35 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .share .ops-btn--ghost span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .share__note:empty { display: none; }
   .cert__actions .ops-btn { width: 100%; }
+}
+
+/* Home */
+.hero.l-section { padding-block: var(--space-24); }
+.hero__kicker { color: var(--ink-muted); margin-bottom: var(--space-6); }
+.hero__lede { margin-top: var(--space-8); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-8); }
+.hero__bib { display: flex; justify-content: center; }
+.search-band.l-section { padding-block: var(--space-12); }
+.search-band__inner { max-width: calc(var(--container-max) * 8 / 12); }
+.search-band .ops-search { max-width: none; }
+.search-band__help { margin-top: var(--space-3); }
+.top5-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-12); align-items: start; }
+.ops-top5__empty { padding: var(--space-6) var(--space-4); }
+.impact-row { display: flex; flex-wrap: wrap; gap: var(--space-12) var(--space-16); margin-top: var(--space-12); }
+.medal__action { margin-top: var(--space-8); }
+.cause__figure { display: flex; align-items: baseline; gap: var(--space-4); color: var(--accent); }
+.cause__figure .body-sm { color: var(--ink); }
+@media (max-width: 1023px) {
+  .hero__bib .ops-bib { zoom: .8; }
+}
+@media (max-width: 759px) {
+  .hero.l-section { padding-block: var(--space-12) var(--space-16); }
+  .hero__bib .ops-bib { zoom: .7; }
+  .top5-grid { grid-template-columns: minmax(0, 1fr); }
+  .impact-row { flex-direction: column; gap: var(--space-8); }
+  .impact-row .ops-impact__value { font-size: 40px; }
+  /* The search band stays under the header while scrolling the home page. */
+  .search-band.l-section { position: sticky; top: var(--header-height); z-index: calc(var(--z-sticky) - 1); padding-block: var(--space-3); }
+  .search-band__help { display: none; }
+  .search-band .ops-search--lg .ops-search__input { height: 52px; font-size: 16px; }
 }
