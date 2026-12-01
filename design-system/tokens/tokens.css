@@ -1,0 +1,102 @@
+/* OPS RUN 26' — design tokens, generated from tokens.json. Do not edit by hand: edit tokens.json and regenerate. */
+/* Fonts are self-hosted with next/font (display: swap) in app/layout.tsx, which sets --font-barlow-condensed,
+   --font-instrument-serif and --font-inter. The plain family names below are the fallback. */
+
+/* Theme "noche" (dark, primary) is the default. Add data-theme="crema" on <html> or any wrapper for the light theme. */
+:root, [data-theme="noche"] {
+  --amarillo: #fcd963;
+  --amarillo-suave: #fef1c4;
+  --oliva: #605941;
+  --oliva-profundo: #292823;
+  --gris: #333333;
+  --blanco: #ffffff;
+  --crema: #f1ece0;
+  --arena: #dbd6cb;
+  --negro: #0d0d0d;
+  --rojo-sonrisa: #c0312c;
+  --surface: var(--oliva-profundo);
+  --surface-raised: var(--gris);
+  --surface-sunken: var(--negro);
+  --surface-band: var(--oliva);
+  --surface-highlight: #3a3729;
+  --ink: var(--crema);
+  --ink-muted: #b8b29c;
+  --ink-on-band: var(--crema);
+  --accent: var(--amarillo);
+  --brand-fill: var(--amarillo);
+  --on-brand: var(--oliva-profundo);
+  --line: rgba(241,236,224,0.16);
+  --line-strong: #8a8470;
+  --danger: var(--rojo-sonrisa);
+  --danger-text: #e86a5f;
+  --focus-ring: var(--amarillo);
+  --podio-oro: #fcd963;
+  --podio-plata: #dbd6cb;
+  --podio-bronce: #c99a5b;
+  --shadow-dorsal: 0 12px 32px rgba(0,0,0,0.45);
+}
+
+[data-theme="crema"] {
+  --surface: var(--crema);
+  --surface-raised: var(--blanco);
+  --surface-sunken: var(--arena);
+  --surface-band: var(--oliva);
+  --surface-highlight: var(--amarillo-suave);
+  --ink: var(--oliva-profundo);
+  --ink-muted: var(--oliva);
+  --accent: var(--oliva-profundo);
+  --line: rgba(41,40,35,0.16);
+  --line-strong: #8a8470;
+  --danger-text: var(--rojo-sonrisa);
+  --shadow-dorsal: 0 12px 32px rgba(41,40,35,0.22);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --photo-duotone-opacity: 0.72;
+  --grain-opacity: 0.08;
+  --font-display: var(--font-barlow-condensed, "Barlow Condensed"), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-instrument-serif, "Instrument Serif"), Georgia, serif;
+  --font-sans: var(--font-inter, Inter), system-ui, sans-serif;
+  /* Layout (breakpoints are literal in media queries: 760px tablet, 1024px desktop) */
+  --container-max: 1200px;
+  --measure: 66ch;
+  --header-height: 72px;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Type styles */
+.display-xl { font-family: var(--font-display); font-size: 120px; line-height: 0.88; font-weight: 900; font-style: italic; letter-spacing: -0.01em; text-transform: uppercase; }
+.display-lg { font-family: var(--font-display); font-size: 80px; line-height: 0.9; font-weight: 900; font-style: italic; text-transform: uppercase; }
+.display-md { font-family: var(--font-display); font-size: 56px; line-height: 0.92; font-weight: 900; font-style: italic; text-transform: uppercase; }
+.display-sm { font-family: var(--font-display); font-size: 32px; line-height: 1; font-weight: 800; font-style: italic; text-transform: uppercase; }
+.serif-xl { font-family: var(--font-serif); font-size: 96px; line-height: 0.9; font-weight: 400; font-style: italic; }
+.serif-lg { font-family: var(--font-serif); font-size: 64px; line-height: 0.95; font-weight: 400; font-style: italic; }
+.serif-md { font-family: var(--font-serif); font-size: 36px; line-height: 1; font-weight: 400; font-style: italic; }
+.serif-sm { font-family: var(--font-serif); font-size: 22px; line-height: 1.15; font-weight: 400; font-style: italic; }
+.num-hero { font-family: var(--font-display); font-size: 88px; line-height: 0.9; font-weight: 800; font-style: italic; font-variant-numeric: tabular-nums; }
+.num-lg { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.num-md { font-family: var(--font-display); font-size: 24px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.body-lg { font-family: var(--font-sans); font-size: 18px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 700; }
+.body-sm { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.caption { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 500; }

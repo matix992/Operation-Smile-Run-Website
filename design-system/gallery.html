@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es" data-theme="noche">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPS RUN 26' — Galería de componentes</title>
+<style>/* OPS RUN 26' — design tokens, generated from tokens.json. Do not edit by hand: edit tokens.json and regenerate. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700&display=swap');
+
+/* Theme "noche" (dark, primary) is the default. Add data-theme="crema" on <html> or any wrapper for the light theme. */
+:root, [data-theme="noche"] {
+  --amarillo: #fcd963;
+  --amarillo-suave: #fef1c4;
+  --oliva: #605941;
+  --oliva-profundo: #292823;
+  --gris: #333333;
+  --blanco: #ffffff;
+  --crema: #f1ece0;
+  --arena: #dbd6cb;
+  --negro: #0d0d0d;
+  --rojo-sonrisa: #c0312c;
+  --surface: var(--oliva-profundo);
+  --surface-raised: var(--gris);
+  --surface-sunken: var(--negro);
+  --surface-band: var(--oliva);
+  --surface-highlight: #3a3729;
+  --ink: var(--crema);
+  --ink-muted: #b8b29c;
+  --ink-on-band: var(--crema);
+  --accent: var(--amarillo);
+  --brand-fill: var(--amarillo);
+  --on-brand: var(--oliva-profundo);
+  --line: rgba(241,236,224,0.16);
+  --line-strong: #8a8470;
+  --danger: var(--rojo-sonrisa);
+  --danger-text: #e86a5f;
+  --focus-ring: var(--amarillo);
+  --podio-oro: #fcd963;
+  --podio-plata: #dbd6cb;
+  --podio-bronce: #c99a5b;
+  --shadow-dorsal: 0 12px 32px rgba(0,0,0,0.45);
+}
+
+[data-theme="crema"] {
+  --surface: var(--crema);
+  --surface-raised: var(--blanco);
+  --surface-sunken: var(--arena);
+  --surface-band: var(--oliva);
+  --surface-highlight: var(--amarillo-suave);
+  --ink: var(--oliva-profundo);
+  --ink-muted: var(--oliva);
+  --accent: var(--oliva-profundo);
+  --line: rgba(41,40,35,0.16);
+  --line-strong: #8a8470;
+  --danger-text: var(--rojo-sonrisa);
+  --shadow-dorsal: 0 12px 32px rgba(41,40,35,0.22);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --photo-duotone-opacity: 0.72;
+  --grain-opacity: 0.08;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+/* Type styles */
+.display-xl { font-family: var(--font-display); font-size: 120px; line-height: 0.88; font-weight: 900; font-style: italic; letter-spacing: -0.01em; text-transform: uppercase; }
+.display-lg { font-family: var(--font-display); font-size: 80px; line-height: 0.9; font-weight: 900; font-style: italic; text-transform: uppercase; }
+.display-md { font-family: var(--font-display); font-size: 56px; line-height: 0.92; font-weight: 900; font-style: italic; text-transform: uppercase; }
+.display-sm { font-family: var(--font-display); font-size: 32px; line-height: 1; font-weight: 800; font-style: italic; text-transform: uppercase; }
+.serif-xl { font-family: var(--font-serif); font-size: 96px; line-height: 0.9; font-weight: 400; font-style: italic; }
+.serif-lg { font-family: var(--font-serif); font-size: 64px; line-height: 0.95; font-weight: 400; font-style: italic; }
+.serif-md { font-family: var(--font-serif); font-size: 36px; line-height: 1; font-weight: 400; font-style: italic; }
+.serif-sm { font-family: var(--font-serif); font-size: 22px; line-height: 1.15; font-weight: 400; font-style: italic; }
+.num-hero { font-family: var(--font-display); font-size: 88px; line-height: 0.9; font-weight: 800; font-style: italic; font-variant-numeric: tabular-nums; }
+.num-lg { font-family: var(--font-display); font-size: 40px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.num-md { font-family: var(--font-display); font-size: 24px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.body-lg { font-family: var(--font-sans); font-size: 18px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 700; }
+.body-sm { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.caption { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 500; }
+</style>
+<style>
+/* OPS RUN 26' — component styles. Every colour, space and radius is a token (tokens.css). Prefix: ops- */
+
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 24px; -webkit-font-smoothing: antialiased; }
+.ops-demo { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; padding: var(--space-6); }
+.ops-demo--col { flex-direction: column; }
+.ops-num { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+.ops-muted { color: var(--ink-muted); }
+.ops-label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ops-icon { width: 20px; height: 20px; flex: none; }
+.ops-focus:focus-visible, .ops-btn:focus-visible, .ops-race:focus-visible, .ops-search__input:focus-visible, .ops-select__control:focus-visible, .ops-link:focus-visible, .ops-row-link:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: 2px;
+}
+[data-theme="crema"] .ops-btn:focus-visible, [data-theme="crema"] .ops-race:focus-visible, [data-theme="crema"] .ops-search__input:focus-visible, [data-theme="crema"] .ops-select__control:focus-visible, [data-theme="crema"] .ops-link:focus-visible, [data-theme="crema"] .ops-row-link:focus-visible {
+  box-shadow: 0 0 0 6px var(--oliva-profundo);
+}
+.ops-link { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--brand-fill); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Button */
+.ops-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 48px; padding: 0 var(--space-6); border-radius: var(--radius-pill); border: 2px solid transparent; font: 700 14px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out, transform .15s ease-out; text-decoration: none; white-space: nowrap; }
+.ops-btn--primary { background: var(--brand-fill); color: var(--on-brand); }
+.ops-btn--primary:hover { transform: translateY(-1px); }
+.ops-btn--secondary { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+.ops-btn--secondary:hover { border-color: var(--ink); }
+.ops-btn--ghost { background: transparent; color: var(--ink); padding: 0 var(--space-3); text-decoration: underline; text-decoration-color: var(--brand-fill); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ops-btn--sm { height: 36px; padding: 0 var(--space-4); font-size: 12px; }
+.ops-btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* DuoHeadline */
+.ops-duo { margin: 0; font-weight: 400; }
+.ops-duo__serif { display: block; font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--ink); line-height: .9; margin-bottom: -.1em; }
+.ops-duo__display { display: block; font-family: var(--font-display); font-style: italic; font-weight: 900; text-transform: uppercase; color: var(--accent); line-height: .88; letter-spacing: -.005em; }
+[data-theme="crema"] .ops-duo__display { text-decoration: underline; text-decoration-color: var(--brand-fill); text-decoration-thickness: .1em; text-underline-offset: .08em; text-decoration-skip-ink: none; }
+.ops-duo--xl .ops-duo__serif { font-size: 96px; } .ops-duo--xl .ops-duo__display { font-size: 120px; }
+.ops-duo--lg .ops-duo__serif { font-size: 64px; } .ops-duo--lg .ops-duo__display { font-size: 80px; }
+.ops-duo--md .ops-duo__serif { font-size: 40px; } .ops-duo--md .ops-duo__display { font-size: 56px; }
+.ops-duo--sm .ops-duo__serif { font-size: 28px; } .ops-duo--sm .ops-duo__display { font-size: 36px; }
+.ops-duo--reverse .ops-duo__display { margin-bottom: -.02em; }
+.ops-duo--reverse .ops-duo__serif { margin: 0 0 0 .6em; }
+
+/* Chip */
+.ops-chip { display: inline-flex; align-items: center; gap: var(--space-1); height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm); font: 700 12px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; border: 1px solid transparent; }
+.ops-chip--neutral { background: var(--surface-sunken); color: var(--ink); }
+.ops-chip--brand { background: var(--brand-fill); color: var(--on-brand); }
+.ops-chip--outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.ops-chip--danger { background: var(--danger); color: var(--blanco); }
+.ops-chip--date { border-radius: var(--radius-pill); background: var(--brand-fill); color: var(--on-brand); font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 16px; letter-spacing: 0; height: 28px; padding: 0 var(--space-3); }
+
+/* Bib (dorsal) — fixed colours: it is an object, not UI chrome */
+.ops-bib { position: relative; width: 360px; aspect-ratio: 360 / 252; box-sizing: border-box; border-radius: var(--radius-sm); background: var(--amarillo); color: var(--oliva-profundo); display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-sans); }
+.ops-bib--blanco { background: var(--blanco); }
+.ops-bib--float { box-shadow: var(--shadow-dorsal); }
+.ops-bib__top { display: flex; justify-content: space-between; align-items: flex-start; padding: var(--space-3) var(--space-6) 0; }
+.ops-bib__event { font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 1; }
+.ops-bib__meta { font-size: 8px; line-height: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; }
+.ops-bib__sponsor { font-size: 8px; line-height: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-align: right; }
+.ops-bib__body { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-4); gap: var(--space-3); }
+.ops-bib__num { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 116px; line-height: .8; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ops-bib__side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-3); }
+.ops-bib__stamp { border: 2px solid currentColor; border-radius: var(--radius-sm); padding: 4px 8px 3px; text-align: center; background: var(--blanco); }
+.ops-bib__stamp b { display: block; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 26px; line-height: 1; }
+.ops-bib__stamp span { display: block; font-size: 7px; font-weight: 700; letter-spacing: .16em; }
+.ops-bib__speed { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ops-bib__speed i { display: block; height: 3px; border-radius: var(--radius-pill); background: currentColor; opacity: .25; }
+.ops-bib--blanco .ops-bib__speed i { background: var(--amarillo); opacity: 1; }
+.ops-bib__foot { background: var(--blanco); border-top: 1px solid rgba(41,40,35,.14); display: flex; justify-content: space-between; align-items: center; padding: 6px var(--space-4) 7px; font-size: 7px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.ops-bib__hole { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--surface); border: 1px solid rgba(41,40,35,.25); }
+
+/* RaceCard */
+.ops-race { display: flex; flex-direction: column; gap: var(--space-1); min-width: 200px; text-align: left; padding: var(--space-4); border-radius: var(--radius-md); border: 2px solid var(--line); background: var(--surface-raised); color: var(--ink); cursor: pointer; font: inherit; transition: border-color .15s ease-out; }
+.ops-race:hover { border-color: var(--line-strong); }
+.ops-race--active { border-color: var(--brand-fill); }
+.ops-race__title { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 32px; line-height: 1; text-transform: uppercase; color: var(--accent); }
+.ops-race--active .ops-race__title::after { content: ''; display: block; width: 32px; height: 4px; background: var(--brand-fill); margin-top: 6px; }
+.ops-race__line { display: flex; align-items: center; gap: var(--space-2); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.ops-race__line b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* SearchBox */
+.ops-search { position: relative; width: 100%; max-width: 560px; }
+.ops-search__field { position: relative; display: flex; align-items: center; }
+.ops-search__field .ops-icon { position: absolute; left: var(--space-4); color: var(--ink-muted); pointer-events: none; }
+.ops-search__input { width: 100%; box-sizing: border-box; height: 52px; padding: 0 var(--space-12) 0 48px; border-radius: var(--radius-pill); border: 2px solid var(--line-strong); background: var(--surface-sunken); color: var(--ink); font: 500 16px/1 var(--font-sans); }
+.ops-search__input::placeholder { color: var(--ink-muted); opacity: 1; }
+.ops-search--lg .ops-search__input { height: 64px; font-size: 18px; }
+.ops-search__clear { position: absolute; right: var(--space-3); width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--ink-muted); cursor: pointer; display: grid; place-items: center; }
+.ops-search__list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + var(--space-2)); margin: 0; padding: var(--space-2); list-style: none; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.ops-search__opt { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); cursor: pointer; }
+.ops-search__opt[aria-selected="true"], .ops-search__opt:hover { background: var(--surface-highlight); }
+.ops-search__opt mark { background: transparent; color: inherit; text-decoration: underline; text-decoration-color: var(--brand-fill); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.ops-search__name { font-weight: 700; }
+.ops-search__meta { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.ops-search__empty { padding: var(--space-3); color: var(--ink-muted); font-size: 14px; }
+
+/* FilterSelect */
+.ops-select { position: relative; display: inline-flex; flex-direction: column; min-width: 200px; }
+.ops-select__label { position: absolute; left: var(--space-4); top: 8px; font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); pointer-events: none; }
+.ops-select__control { appearance: none; -webkit-appearance: none; height: 56px; padding: 18px 44px 0 var(--space-4); border-radius: var(--radius-md); border: 2px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font: 700 16px/1 var(--font-sans); cursor: pointer; }
+.ops-select .ops-icon { position: absolute; right: var(--space-3); top: 18px; color: var(--accent); pointer-events: none; }
+
+/* Tables */
+.ops-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: 16px; }
+.ops-table th { text-align: left; padding: var(--space-2) var(--space-3); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); background: var(--surface-sunken); white-space: nowrap; }
+.ops-table th.r, .ops-table td.r { text-align: right; }
+.ops-table th.c, .ops-table td.c { text-align: center; }
+.ops-table td { padding: var(--space-3); background: var(--surface-raised); vertical-align: middle; }
+.ops-table tr > td:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.ops-table tr > td:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.ops-table tbody tr:hover td { background: var(--surface-highlight); }
+.ops-table tr.is-me td { background: var(--surface-highlight); }
+.ops-table tr.is-me td:first-child { box-shadow: inset 4px 0 0 var(--brand-fill); }
+.ops-place { font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; display: inline-grid; place-items: center; min-width: 36px; height: 36px; }
+.ops-place--1, .ops-place--2, .ops-place--3 { border-radius: 50%; color: var(--oliva-profundo); }
+.ops-place--1 { background: var(--podio-oro); } .ops-place--2 { background: var(--podio-plata); } .ops-place--3 { background: var(--podio-bronce); }
+.ops-runner__name { font-weight: 700; }
+.ops-runner__meta { display: flex; gap: var(--space-2); align-items: center; font-size: 14px; line-height: 20px; color: var(--ink-muted); margin-top: 2px; }
+.ops-time { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+.ops-pace { font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ops-row-link { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--accent); }
+.ops-row-link:hover { background: var(--surface-sunken); }
+
+/* ResultRow (mobile) */
+.ops-rrow { display: grid; grid-template-columns: 44px 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: var(--surface-raised); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; min-height: 64px; max-width: 420px; box-sizing: border-box; }
+.ops-rrow + .ops-rrow { margin-top: 4px; }
+.ops-rrow.is-me { background: var(--surface-highlight); box-shadow: inset 4px 0 0 var(--brand-fill); }
+.ops-rrow__right { text-align: right; }
+
+/* TopFiveCard */
+.ops-top5 { width: 100%; max-width: 440px; border-radius: var(--radius-md); overflow: hidden; background: var(--surface-raised); border: 1px solid var(--line); }
+.ops-top5__head { display: flex; justify-content: space-between; align-items: flex-end; padding: var(--space-4) var(--space-4) var(--space-3); background: var(--brand-fill); color: var(--on-brand); }
+.ops-top5__title { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 36px; line-height: .9; text-transform: uppercase; }
+.ops-top5__list { list-style: none; margin: 0; padding: var(--space-2) var(--space-4); }
+.ops-top5__item { display: grid; grid-template-columns: 28px 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.ops-top5__item:last-child { border-bottom: 0; }
+.ops-top5__foot { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) var(--space-4) var(--space-4); }
+
+/* RankBox */
+.ops-rank { display: flex; flex-direction: column; gap: var(--space-1); min-width: 170px; padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface-raised); }
+.ops-rank__value { display: flex; align-items: baseline; gap: var(--space-2); }
+.ops-rank__value b { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 48px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* PodiumCard */
+.ops-podium { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 240px; padding: var(--space-6) var(--space-4) var(--space-4); border-radius: var(--radius-md); background: var(--surface-raised); border: 1px solid var(--line); text-align: center; box-sizing: border-box; }
+.ops-laurel { position: relative; width: 96px; height: 84px; }
+.ops-laurel svg { position: absolute; inset: 0; }
+.ops-laurel b { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 14px; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 40px; color: var(--ink); }
+.ops-laurel--1 { color: var(--podio-oro); } .ops-laurel--2 { color: var(--podio-plata); } .ops-laurel--3 { color: var(--podio-bronce); }
+.ops-podium__stats { display: flex; justify-content: space-between; width: 100%; border-top: 1px solid var(--line); padding-top: var(--space-3); margin-top: var(--space-2); }
+
+/* ImpactStat */
+.ops-impact { display: flex; flex-direction: column; gap: var(--space-1); min-width: 200px; }
+.ops-impact__value { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 72px; line-height: .9; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ops-impact__note { font-family: var(--font-serif); font-style: italic; font-size: 20px; line-height: 1.2; color: var(--ink-muted); }
+.ops-band { background: var(--surface-band); color: var(--ink-on-band); }
+.ops-band .ops-impact__value { color: var(--amarillo); }
+.ops-band .ops-impact__note, .ops-band .ops-muted { color: var(--ink-on-band); }
+
+/* Certificate — fixed artwork colours */
+.ops-cert { position: relative; width: 720px; aspect-ratio: 1200 / 630; box-sizing: border-box; padding: 40px 44px; overflow: hidden; border-radius: var(--radius-sm); background: var(--oliva-profundo); color: var(--crema); outline: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; }
+.ops-cert--amarillo { background: var(--amarillo); color: var(--oliva-profundo); }
+.ops-cert__band { position: absolute; right: 0; top: 0; bottom: 0; width: 34%; background: var(--oliva); }
+.ops-cert--amarillo .ops-cert__band { background: var(--amarillo-suave); }
+.ops-cert > :not(.ops-cert__band) { position: relative; }
+.ops-cert__tag { align-self: flex-start; background: var(--amarillo); color: var(--oliva-profundo); font: 700 11px/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; border-radius: var(--radius-sm); }
+.ops-cert--amarillo .ops-cert__tag { background: var(--oliva-profundo); color: var(--amarillo); }
+.ops-cert__name { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 52px; line-height: .9; text-transform: uppercase; max-width: 70%; margin: var(--space-3) 0 var(--space-2); }
+.ops-cert__line { font-size: 15px; font-weight: 500; }
+.ops-cert__nums { display: flex; gap: var(--space-12); }
+.ops-cert__nums b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: .9; font-variant-numeric: tabular-nums; }
+.ops-cert__nums span { display: block; font: 700 11px/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; margin-top: 6px; }
+.ops-cert__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); }
+.ops-cert__quote { font-family: var(--font-serif); font-style: italic; font-size: 22px; line-height: 1.1; }
+.ops-cert__sponsors { font: 700 9px/1.6 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; text-align: right; }
+
+/* SponsorStrip */
+.ops-sponsors { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: flex-start; padding: var(--space-6); background: var(--surface-sunken); }
+.ops-sponsors__group { display: flex; flex-direction: column; gap: var(--space-2); }
+.ops-sponsors__logos { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.ops-sponsors__slot { display: grid; place-items: center; height: 44px; min-width: 96px; padding: 0 var(--space-3); border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); color: var(--ink); font-weight: 700; font-size: 14px; box-sizing: border-box; }
+.ops-sponsors__slot img { max-height: 28px; max-width: 120px; display: block; }
+.ops-sponsors--lead .ops-sponsors__slot { height: 64px; min-width: 160px; font-size: 18px; }
+
+/* SiteHeader */
+.ops-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); height: 72px; padding: 0 var(--space-6); background: var(--surface); border-bottom: 1px solid var(--line); }
+.ops-header__brand { display: flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; }
+.ops-header__mark { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--accent); }
+.ops-header__nav { display: flex; gap: var(--space-6); }
+.ops-header__nav a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; padding: var(--space-2) 0; border-bottom: 3px solid transparent; }
+.ops-header__nav a[aria-current="page"] { border-bottom-color: var(--brand-fill); }
+.ops-header__nav a:hover { border-bottom-color: var(--line-strong); }
+.ops-header__menu { display: none; }
+@media (max-width: 760px) {
+  .ops-header__nav, .ops-header__cta { display: none; }
+  .ops-header__menu { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) { .ops-btn, .ops-race { transition: none; } .ops-btn--primary:hover { transform: none; } }
+
+.g-top { position: sticky; top: 0; z-index: 10; display:flex; justify-content:space-between; align-items:center; padding: 16px 24px; background: var(--surface-sunken); border-bottom:1px solid var(--line); }
+.g-sec { border-bottom: 1px solid var(--line); padding: 24px 0; }
+.g-sec > h2 { margin: 0 24px; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+</head>
+<body>
+<div class="g-top"><span class="display-sm" style="color:var(--accent)">OPS RUN 26' · Componentes</span>
+<button class="ops-btn ops-btn--secondary ops-btn--sm" onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme==='noche'?'crema':'noche'">Cambiar tema (Noche / Crema)</button></div>
+<section class="g-sec"><h2 class="label ops-muted">DuoHeadline</h2><div id="root-DuoHeadline" class="ops-demo" style="gap:56px;align-items:flex-end"></div></section><section class="g-sec"><h2 class="label ops-muted">Button</h2><div id="root-Button" class="ops-demo"></div></section><section class="g-sec"><h2 class="label ops-muted">Chip</h2><div id="root-Chip" class="ops-demo" style="align-items:center"></div></section><section class="g-sec"><h2 class="label ops-muted">Bib</h2><div id="root-Bib" class="ops-demo" style="gap:40px;padding:32px"></div></section><section class="g-sec"><h2 class="label ops-muted">SiteHeader</h2><div id="root-SiteHeader"></div></section><section class="g-sec"><h2 class="label ops-muted">RaceCard</h2><div id="root-RaceCard" class="ops-demo"></div></section><section class="g-sec"><h2 class="label ops-muted">SearchBox</h2><div id="root-SearchBox" class="ops-demo"></div></section><section class="g-sec"><h2 class="label ops-muted">FilterSelect</h2><div id="root-FilterSelect" class="ops-demo"></div></section><section class="g-sec"><h2 class="label ops-muted">ResultsTable</h2><div id="root-ResultsTable" style="padding:24px"></div></section><section class="g-sec"><h2 class="label ops-muted">ResultRow</h2><div id="root-ResultRow" style="padding:24px;max-width:420px"></div></section><section class="g-sec"><h2 class="label ops-muted">TopFiveCard</h2><div id="root-TopFiveCard" class="ops-demo"></div></section><section class="g-sec"><h2 class="label ops-muted">RankBox</h2><div id="root-RankBox" class="ops-demo"></div></section><section class="g-sec"><h2 class="label ops-muted">SplitsTable</h2><div id="root-SplitsTable" style="padding:24px"></div></section><section class="g-sec"><h2 class="label ops-muted">PodiumCard</h2><div id="root-PodiumCard" class="ops-demo"></div></section><section class="g-sec"><h2 class="label ops-muted">ImpactStat</h2><div id="root-ImpactStat" class="ops-demo ops-band" style="gap:56px;padding:32px"></div></section><section class="g-sec"><h2 class="label ops-muted">Certificate</h2><div id="root-Certificate" class="ops-demo" style="padding:32px"></div></section><section class="g-sec"><h2 class="label ops-muted">SponsorStrip</h2><div id="root-SponsorStrip"></div></section>
+<script>/* @ds-bundle: {"format":4,"namespace":"OpsRun","components":[{"name":"Button"},{"name":"DuoHeadline"},{"name":"Chip"},{"name":"Bib"},{"name":"SiteHeader"},{"name":"RaceCard"},{"name":"SearchBox"},{"name":"FilterSelect"},{"name":"ResultsTable"},{"name":"ResultRow"},{"name":"TopFiveCard"},{"name":"RankBox"},{"name":"SplitsTable"},{"name":"PodiumCard"},{"name":"ImpactStat"},{"name":"Certificate"},{"name":"SponsorStrip"}]} */
+(function () {
+  var R = window.React;
+  var h = R.createElement;
+  function cx() { return Array.prototype.filter.call(arguments, Boolean).join(' '); }
+
+  /* 24px line icons, 2px stroke, currentColor */
+  var PATHS = {
+    search: ['M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', 'M21 21l-4.3-4.3'],
+    chevron: ['M6 9l6 6 6-6'],
+    arrow: ['M7 17L17 7', 'M8 7h9v9'],
+    flag: ['M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z', 'M4 22v-7'],
+    start: ['M5 12h14', 'M13 6l6 6-6 6'],
+    download: ['M12 3v12', 'M7 10l5 5 5-5', 'M5 21h14'],
+    share: ['M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7', 'M16 6l-4-4-4 4', 'M12 2v13'],
+    close: ['M18 6L6 18', 'M6 6l12 12'],
+    menu: ['M4 7h16', 'M4 12h16', 'M4 17h16']
+  };
+  function Icon(p) {
+    return h('svg', { className: cx('ops-icon', p.className), viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' },
+      (PATHS[p.name] || []).map(function (d, i) { return h('path', { key: i, d: d }); }));
+  }
+
+  function Button(p) {
+    var variant = p.variant || 'primary';
+    var cls = cx('ops-btn', 'ops-btn--' + variant, p.size === 'sm' && 'ops-btn--sm', p.className);
+    var kids = [p.icon && h(Icon, { key: 'i', name: p.icon }), h('span', { key: 't' }, p.children)];
+    if (p.href) return h('a', { className: cls, href: p.href }, kids);
+    return h('button', { type: p.type || 'button', className: cls, disabled: p.disabled, onClick: p.onClick }, kids);
+  }
+
+  function DuoHeadline(p) {
+    var Tag = p.as || 'h2';
+    var size = p.size || 'lg';
+    var serif = h('span', { key: 's', className: 'ops-duo__serif' }, p.serif);
+    var display = h('span', { key: 'd', className: 'ops-duo__display' }, p.display);
+    return h(Tag, { className: cx('ops-duo', 'ops-duo--' + size, p.order === 'display-first' && 'ops-duo--reverse', p.className) },
+      p.order === 'display-first' ? [display, serif] : [serif, display]);
+  }
+
+  function Chip(p) {
+    return h('span', { className: cx('ops-chip', 'ops-chip--' + (p.tone || 'neutral'), p.className) }, p.children);
+  }
+
+  function Bib(p) {
+    var distance = p.distance || '5K';
+    var white = p.variant === 'blanco';
+    var style = p.tilt ? { transform: 'rotate(' + p.tilt + 'deg)' } : undefined;
+    var holes = [{ left: 10, top: 10 }, { right: 10, top: 10 }, { left: 10, bottom: 34 }, { right: 10, bottom: 34 }];
+    return h('div', { className: cx('ops-bib', white && 'ops-bib--blanco', p.float && 'ops-bib--float', p.className), style: style, role: 'img', 'aria-label': 'Dorsal ' + p.number + ', distancia ' + distance },
+      holes.map(function (s, i) { return h('i', { key: 'h' + i, className: 'ops-bib__hole', style: s }); }),
+      h('div', { className: 'ops-bib__top' },
+        h('div', null,
+          h('div', { className: 'ops-bib__event' }, p.event || 'Carrera Operación Sonrisa'),
+          h('div', { className: 'ops-bib__meta' }, p.meta || '29 · Noviembre · 2026 · Cochabamba')),
+        h('div', { className: 'ops-bib__sponsor' }, 'Auspiciador', h('br'), 'principal: ', p.sponsor || 'Tigo')),
+      h('div', { className: 'ops-bib__body' },
+        h('div', { className: 'ops-bib__num' }, p.number),
+        h('div', { className: 'ops-bib__side' },
+          h('div', { className: 'ops-bib__stamp' }, h('b', null, distance), h('span', null, 'DISTANCIA')),
+          h('div', { className: 'ops-bib__speed' }, h('i', { style: { width: 56 } }), h('i', { style: { width: 40 } }), h('i', { style: { width: 24 } })))),
+      h('div', { className: 'ops-bib__foot' },
+        h('span', null, 'Organiza: PEP · Operación Sonrisa'),
+        h('span', null, 'Auspicia: Macor')));
+  }
+
+  function SiteHeader(p) {
+    var links = p.links || [{ label: 'Resultados', href: '#' }, { label: 'Premiación', href: '#' }, { label: 'La causa', href: '#' }, { label: 'Evento', href: '#' }];
+    return h('header', { className: 'ops-header' },
+      h('a', { className: 'ops-header__brand ops-focus', href: p.homeHref || '#' },
+        p.logo ? h('img', { src: p.logo, alt: "OPS RUN 26'", height: 40 }) : h('span', { className: 'ops-header__mark' }, "OPS RUN 26'")),
+      h('nav', { className: 'ops-header__nav', 'aria-label': 'Principal' },
+        links.map(function (l) { return h('a', { key: l.label, href: l.href, 'aria-current': l.label === p.current ? 'page' : undefined, className: 'ops-focus' }, l.label); })),
+      h('div', { className: 'ops-header__cta' }, h(Button, { size: 'sm', icon: 'search' }, 'Busca tu tiempo')),
+      h('button', { className: 'ops-header__menu ops-focus', 'aria-label': 'Abrir menú' }, h(Icon, { name: 'menu' })));
+  }
+
+  function RaceCard(p) {
+    return h('button', { type: 'button', className: cx('ops-race', p.active && 'ops-race--active'), 'aria-pressed': !!p.active, onClick: p.onClick },
+      h('span', { className: 'ops-race__title' }, p.title),
+      p.subtitle && h('span', { className: 'ops-label ops-muted' }, p.subtitle),
+      h('span', { className: 'ops-race__line' }, h(Icon, { name: 'start' }), h('b', null, p.started), ' largaron'),
+      h('span', { className: 'ops-race__line' }, h(Icon, { name: 'flag' }), h('b', null, p.finished), ' finalizaron'));
+  }
+
+  function highlight(text, q) {
+    if (!q) return text;
+    var i = text.toLowerCase().indexOf(q.toLowerCase());
+    if (i < 0) return text;
+    return [text.slice(0, i), h('mark', { key: 'm' }, text.slice(i, i + q.length)), text.slice(i + q.length)];
+  }
+
+  function SearchBox(p) {
+    var st = R.useState(p.defaultValue || ''); var q = st[0], setQ = st[1];
+    var ac = R.useState(0); var active = ac[0], setActive = ac[1];
+    var list = p.athletes || [];
+    var term = q.trim();
+    var hits = term.length < 2 ? [] : list.filter(function (a) {
+      return a.name.toLowerCase().indexOf(term.toLowerCase()) >= 0 || String(a.bib) === term.replace('#', '');
+    }).slice(0, 6);
+    var open = term.length >= 2 || p.forceOpen;
+    var id = p.id || 'ops-search';
+    function pick(a) { if (p.onSelect) p.onSelect(a); }
+    function onKey(e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(active + 1, hits.length - 1)); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(active - 1, 0)); }
+      if (e.key === 'Enter' && hits[active]) pick(hits[active]);
+      if (e.key === 'Escape') setQ('');
+    }
+    return h('div', { className: cx('ops-search', p.size === 'lg' && 'ops-search--lg', p.className) },
+      h('label', { htmlFor: id + '-input', className: 'ops-label', style: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' } }, 'Buscar corredor'),
+      h('div', { className: 'ops-search__field' },
+        h(Icon, { name: 'search' }),
+        h('input', { id: id + '-input', className: 'ops-search__input', type: 'search', value: q, placeholder: p.placeholder || 'Busca por nombre o número de dorsal', autoComplete: 'off', role: 'combobox', 'aria-expanded': open, 'aria-controls': id + '-list', onChange: function (e) { setQ(e.target.value); setActive(0); }, onKeyDown: onKey }),
+        q && h('button', { type: 'button', className: 'ops-search__clear ops-focus', 'aria-label': 'Borrar búsqueda', onClick: function () { setQ(''); } }, h(Icon, { name: 'close' }))),
+      open && h('ul', { id: id + '-list', className: 'ops-search__list', role: 'listbox' },
+        hits.length ? hits.map(function (a, i) {
+          return h('li', { key: a.bib, role: 'option', 'aria-selected': i === active, className: 'ops-search__opt', onMouseEnter: function () { setActive(i); }, onClick: function () { pick(a); } },
+            h('div', null,
+              h('div', { className: 'ops-search__name' }, highlight(a.name, term)),
+              h('div', { className: 'ops-search__meta' }, '#' + a.bib + ' · ' + a.category + ' · ' + a.distance)),
+            h(Icon, { name: 'arrow' }));
+        }) : h('li', { className: 'ops-search__empty' }, 'Sin resultados. Prueba con tu número de dorsal.')));
+  }
+
+  function FilterSelect(p) {
+    var id = p.id || ('ops-sel-' + String(p.label).toLowerCase().replace(/\W+/g, '-'));
+    return h('div', { className: 'ops-select' },
+      h('label', { htmlFor: id, className: 'ops-select__label' }, p.label),
+      h('select', { id: id, className: 'ops-select__control', value: p.value, defaultValue: p.value === undefined ? p.defaultValue : undefined, onChange: p.onChange },
+        (p.groups || [{ options: p.options || [] }]).map(function (g, gi) {
+          var opts = g.options.map(function (o) { var v = typeof o === 'string' ? o : o.value; var l = typeof o === 'string' ? o : o.label; return h('option', { key: v, value: v }, l); });
+          return g.label ? h('optgroup', { key: gi, label: g.label }, opts) : opts;
+        })),
+      h(Icon, { name: 'chevron' }));
+  }
+
+  function Place(p) {
+    var n = p.place;
+    return h('span', { className: cx('ops-place', n >= 1 && n <= 3 && 'ops-place--' + n) }, n == null ? '—' : n);
+  }
+  function statusChip(s) {
+    if (s === 'DNF') return h(Chip, { tone: 'danger' }, 'No finalizó');
+    if (s === 'DSQ') return h(Chip, { tone: 'danger' }, 'Descalificado');
+    if (s === 'DNS') return h(Chip, { tone: 'outline' }, 'No largó');
+    return null;
+  }
+
+  function ResultsTable(p) {
+    var rows = p.rows || [];
+    var gLabel = p.genderLabel || 'Damas / Varones';
+    return h('table', { className: 'ops-table' },
+      p.caption && h('caption', { className: 'ops-label ops-muted', style: { textAlign: 'left', paddingBottom: 8 } }, p.caption),
+      h('thead', null, h('tr', null,
+        h('th', { className: 'c', scope: 'col' }, 'Puesto'),
+        h('th', { scope: 'col' }, 'Corredor'),
+        h('th', { className: 'c', scope: 'col' }, gLabel),
+        h('th', { className: 'c', scope: 'col' }, 'Categoría'),
+        h('th', { className: 'r', scope: 'col' }, 'Ritmo'),
+        h('th', { className: 'r', scope: 'col' }, 'Tiempo oficial'),
+        h('th', { scope: 'col' }, h('span', { style: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' } }, 'Ver ficha')))),
+      h('tbody', null, rows.map(function (r) {
+        var status = r.status && r.status !== 'OK';
+        return h('tr', { key: r.bib, className: r.bib === p.highlightBib ? 'is-me' : undefined },
+          h('td', { className: 'c' }, h(Place, { place: status ? null : r.place })),
+          h('td', null,
+            h('div', { className: 'ops-runner__name' }, r.name),
+            h('div', { className: 'ops-runner__meta' }, h('span', { className: 'ops-num' }, '#' + r.bib), h('span', null, '·'), h('span', null, r.gender + ' ' + r.age))),
+          h('td', { className: 'c ops-num', style: { fontSize: 20, fontWeight: 700 } }, status ? '—' : r.genderPlace),
+          h('td', { className: 'c' }, h('div', { className: 'ops-num', style: { fontSize: 20, fontWeight: 700 } }, status ? '—' : r.categoryPlace), h('div', { className: 'ops-pace' }, r.category)),
+          h('td', { className: 'r' }, h('span', { className: 'ops-pace' }, status ? '—' : r.pace + ' /km')),
+          h('td', { className: 'r' }, status ? statusChip(r.status) : h('span', { className: 'ops-time' }, r.time)),
+          h('td', { className: 'c' }, h('a', { className: 'ops-row-link', href: r.href || '#', 'aria-label': 'Ver ficha de ' + r.name }, h(Icon, { name: 'arrow' }))));
+      })));
+  }
+
+  function ResultRow(p) {
+    var status = p.status && p.status !== 'OK';
+    return h('a', { className: cx('ops-rrow', p.me && 'is-me'), href: p.href || '#' },
+      h(Place, { place: status ? null : p.place }),
+      h('div', null,
+        h('div', { className: 'ops-runner__name' }, p.name),
+        h('div', { className: 'ops-runner__meta' }, h('span', { className: 'ops-num' }, '#' + p.bib), h('span', null, '·'), h('span', null, p.category))),
+      h('div', { className: 'ops-rrow__right' },
+        status ? statusChip(p.status) : [h('div', { key: 't', className: 'ops-time' }, p.time), h('div', { key: 'p', className: 'ops-pace' }, p.pace + ' /km')]));
+  }
+
+  function TopFiveCard(p) {
+    var rows = (p.rows || []).slice(0, 5);
+    return h('section', { className: 'ops-top5', 'aria-label': 'Top 5 ' + p.distance },
+      h('div', { className: 'ops-top5__head' },
+        h('div', null, h('div', { className: 'ops-label' }, p.course || 'Recorrido completo'), h('div', { className: 'ops-top5__title' }, p.distance)),
+        h('div', { className: 'ops-label' }, 'Tiempo oficial')),
+      h('ol', { className: 'ops-top5__list' }, rows.map(function (r) {
+        return h('li', { key: r.bib, className: 'ops-top5__item' },
+          h(Place, { place: r.place }),
+          h('div', null, h('div', { className: 'ops-runner__name' }, r.name), h('div', { className: 'ops-runner__meta' }, '#' + r.bib + ' · ' + r.gender + ' ' + r.age)),
+          h('div', { style: { textAlign: 'right' } }, h('div', { className: 'ops-time', style: { fontSize: 22 } }, r.time), h('div', { className: 'ops-pace' }, r.pace + ' /km')));
+      })),
+      h('div', { className: 'ops-top5__foot' },
+        h('span', { className: 'ops-muted', style: { fontSize: 14 } }, h('b', { className: 'ops-num', style: { color: 'var(--ink)', fontSize: 18 } }, p.finishers), ' finalizaron'),
+        h(Button, { size: 'sm', href: p.href || '#' }, 'Ver resultados')));
+  }
+
+  function RankBox(p) {
+    return h('div', { className: 'ops-rank' },
+      h('span', { className: 'ops-label ops-muted' }, p.label),
+      h('span', { className: 'ops-rank__value' }, h('b', null, p.place), h('span', { className: 'ops-muted' }, 'de ' + p.total)),
+      p.href && h('a', { className: 'ops-link', href: p.href, style: { fontSize: 14, marginTop: 4 } }, p.linkLabel || 'Ver tabla'));
+  }
+
+  function SplitsTable(p) {
+    var rows = p.rows || [];
+    return h('table', { className: 'ops-table' },
+      h('thead', null, h('tr', null,
+        h('th', { scope: 'col' }, 'Parcial'), h('th', { className: 'r', scope: 'col' }, 'Distancia'), h('th', { className: 'r', scope: 'col' }, 'Hora'),
+        h('th', { className: 'r', scope: 'col' }, 'Ritmo'), h('th', { className: 'c', scope: 'col' }, 'Puesto'), h('th', { className: 'r', scope: 'col' }, 'Tiempo'))),
+      h('tbody', null, rows.map(function (r) {
+        var missing = !r.time;
+        return h('tr', { key: r.name, className: r.finish ? 'is-me' : undefined },
+          h('td', null, h('span', { className: 'ops-runner__name' }, r.name), missing && h('div', { className: 'ops-pace' }, 'Sin lectura')),
+          h('td', { className: 'r ops-num', style: { fontSize: 18 } }, r.distance),
+          h('td', { className: 'r ops-pace' }, missing ? '—' : r.clock),
+          h('td', { className: 'r ops-pace' }, missing ? '—' : r.pace + ' /km'),
+          h('td', { className: 'c ops-num', style: { fontSize: 18, fontWeight: 700 } }, missing ? '—' : r.place),
+          h('td', { className: 'r' }, missing ? h('span', { className: 'ops-muted' }, '—') : h('span', { className: 'ops-time' }, r.time)));
+      })));
+  }
+
+  function Laurel(p) {
+    var leaves = [];
+    for (var i = 0; i < 6; i++) {
+      var deg = 255 - i * 22, a = deg * Math.PI / 180;
+      var x = 48 + 34 * Math.cos(a), y = 46 - 34 * Math.sin(a);
+      var rot = 180 - deg + 34;
+      leaves.push(h('ellipse', { key: 'l' + i, cx: x, cy: y, rx: 4.5, ry: 11, transform: 'rotate(' + rot + ' ' + x + ' ' + y + ')' }));
+      var x2 = 96 - x;
+      leaves.push(h('ellipse', { key: 'r' + i, cx: x2, cy: y, rx: 4.5, ry: 11, transform: 'rotate(' + (-rot) + ' ' + x2 + ' ' + y + ')' }));
+    }
+    return h('div', { className: cx('ops-laurel', 'ops-laurel--' + p.place) },
+      h('svg', { viewBox: '0 0 96 84', fill: 'currentColor', 'aria-hidden': 'true' }, leaves),
+      h('b', null, p.place));
+  }
+
+  function PodiumCard(p) {
+    return h('article', { className: 'ops-podium' },
+      h(Laurel, { place: p.place }),
+      h(Chip, { tone: 'brand' }, p.category),
+      h('div', { className: 'ops-runner__name', style: { fontSize: 18, lineHeight: '22px', marginTop: 4 } }, p.name),
+      h('div', { className: 'ops-runner__meta' }, '#' + p.bib + ' · ' + p.gender + ' ' + p.age),
+      h('div', { className: 'ops-podium__stats' },
+        h('div', { style: { textAlign: 'left' } }, h('div', { className: 'ops-label ops-muted' }, 'Tiempo'), h('div', { className: 'ops-time' }, p.time)),
+        h('div', { style: { textAlign: 'right' } }, h('div', { className: 'ops-label ops-muted' }, 'Ritmo'), h('div', { className: 'ops-time' }, p.pace))));
+  }
+
+  function ImpactStat(p) {
+    return h('div', { className: 'ops-impact' },
+      h('span', { className: 'ops-impact__value' }, p.value),
+      h('span', { className: 'ops-label' }, p.label),
+      p.note && h('span', { className: 'ops-impact__note' }, p.note));
+  }
+
+  function Certificate(p) {
+    return h('div', { className: cx('ops-cert', p.variant === 'amarillo' && 'ops-cert--amarillo'), role: 'img', 'aria-label': 'Certificado finisher de ' + p.name + ': ' + p.time + ' en ' + p.distance },
+      h('div', { className: 'ops-cert__band', 'aria-hidden': 'true' }),
+      h('div', null,
+        h('span', { className: 'ops-cert__tag' }, p.event || 'Carrera Operación Sonrisa 2026'),
+        h('div', { className: 'ops-cert__name' }, p.name),
+        h('div', { className: 'ops-cert__line' }, (p.date || '29 de noviembre de 2026') + '  |  ' + p.distance + (p.category ? '  |  ' + p.category : ''))),
+      h('div', { className: 'ops-cert__nums' },
+        h('div', null, h('b', null, p.time), h('span', null, 'Tiempo oficial')),
+        h('div', null, h('b', null, p.pace), h('span', null, 'Ritmo min/km')),
+        p.place && h('div', null, h('b', null, p.place), h('span', null, 'Puesto general'))),
+      h('div', { className: 'ops-cert__foot' },
+        h('div', { className: 'ops-cert__quote' }, 'Para cada persona', h('br'), 'que cruce la meta.'),
+        h('div', { className: 'ops-cert__sponsors' }, 'Organiza: PEP · Operación Sonrisa', h('br'), 'Auspicia: Tigo · Macor')));
+  }
+
+  function SponsorStrip(p) {
+    var groups = p.groups || [];
+    return h('div', { className: cx('ops-sponsors', p.lead && 'ops-sponsors--lead') },
+      groups.map(function (g) {
+        return h('div', { key: g.label, className: 'ops-sponsors__group' },
+          h('span', { className: 'ops-label ops-muted' }, g.label),
+          h('div', { className: 'ops-sponsors__logos' }, g.items.map(function (it) {
+            var name = typeof it === 'string' ? it : it.name;
+            return h('span', { key: name, className: 'ops-sponsors__slot', title: name }, it.logo ? h('img', { src: it.logo, alt: name }) : name);
+          })));
+      }));
+  }
+
+  var api = { Icon: Icon, Button: Button, DuoHeadline: DuoHeadline, Chip: Chip, Bib: Bib, SiteHeader: SiteHeader, RaceCard: RaceCard, SearchBox: SearchBox, FilterSelect: FilterSelect, ResultsTable: ResultsTable, ResultRow: ResultRow, TopFiveCard: TopFiveCard, RankBox: RankBox, SplitsTable: SplitsTable, PodiumCard: PodiumCard, ImpactStat: ImpactStat, Certificate: Certificate, SponsorStrip: SponsorStrip };
+  window.OpsRun = Object.assign(window.OpsRun || {}, api);
+})();
+</script>
+<script>
+var O = window.OpsRun, h = React.createElement;
+var D = {
+  rows: [
+    {place:1,bib:412,name:'Diego Mamani Rocha',gender:'M',age:27,category:'Mayor 20–35',genderPlace:1,categoryPlace:1,pace:'3:28',time:'17:22'},
+    {place:2,bib:388,name:'Luis Fernando Vargas',gender:'M',age:38,category:'Master 35+',genderPlace:2,categoryPlace:1,pace:'3:31',time:'17:36'},
+    {place:3,bib:527,name:'Andrés Quiroga Soliz',gender:'M',age:17,category:'Juvenil 11–19',genderPlace:3,categoryPlace:1,pace:'3:33',time:'17:45'},
+    {place:4,bib:26,name:'Valeria Rojas Céspedes',gender:'F',age:31,category:'Mayor 20–35',genderPlace:1,categoryPlace:1,pace:'3:36',time:'18:01'},
+    {place:5,bib:640,name:'Marco Antonio Gutiérrez',gender:'M',age:24,category:'Mayor 20–35',genderPlace:4,categoryPlace:2,pace:'3:40',time:'18:20'},
+    {place:6,bib:301,name:'Camila Arce Torrico',gender:'F',age:19,category:'Juvenil 11–19',genderPlace:2,categoryPlace:1,pace:'3:49',time:'19:05'},
+    {bib:118,name:'Jorge Siles Paz',gender:'M',age:45,category:'Master 35+',status:'DNF'}
+  ]
+};
+
+ReactDOM.createRoot(document.getElementById('root-DuoHeadline')).render(h(React.Fragment,null,h(O.DuoHeadline,{as:'h1',size:'lg',serif:'Los',display:'Resultados'}),h(O.DuoHeadline,{size:'md',serif:'Medalla',display:'Finisher'}),h(O.DuoHeadline,{size:'sm',order:'display-first',serif:'abiertas',display:'Inscripciones'})));
+
+ReactDOM.createRoot(document.getElementById('root-Button')).render(h(React.Fragment,null,h(O.Button,{icon:'search'},'Busca tu tiempo'),h(O.Button,{variant:'secondary'},'Ver resultados'),h(O.Button,{variant:'ghost',icon:'download'},'Descargar CSV'),h(O.Button,{size:'sm'},'Ver ficha'),h(O.Button,{disabled:true},'Próximamente')));
+
+ReactDOM.createRoot(document.getElementById('root-Chip')).render(h(React.Fragment,null,h(O.Chip,{tone:'date'},'29.11.26'),h(O.Chip,{tone:'brand'},'5K'),h(O.Chip,{tone:'brand'},'1° Damas'),h(O.Chip,null,'Mayor 20–35'),h(O.Chip,{tone:'outline'},'No largó'),h(O.Chip,{tone:'danger'},'No finalizó')));
+
+ReactDOM.createRoot(document.getElementById('root-Bib')).render(h(React.Fragment,null,h(O.Bib,{number:'026',distance:'5K',float:true,tilt:-5}),h(O.Bib,{number:'114',distance:'1.5K',variant:'blanco'})));
+
+ReactDOM.createRoot(document.getElementById('root-SiteHeader')).render(h(O.SiteHeader,{current:'Resultados'}));
+
+ReactDOM.createRoot(document.getElementById('root-RaceCard')).render(h(React.Fragment,null,h(O.RaceCard,{title:'5K',subtitle:'Carrera benéfica',started:612,finished:604,active:true}),h(O.RaceCard,{title:'1.5K',subtitle:'Niños hasta 10',started:148,finished:147})));
+
+var A=[{name:'Valeria Rojas Céspedes',bib:26,category:'Mayor 20–35',distance:'5K'},{name:'Valentina Arce',bib:118,category:'Niños hasta 10',distance:'1.5K'},{name:'Valentín Mamani',bib:402,category:'Juvenil 11–19',distance:'5K'},{name:'Diego Mamani Rocha',bib:412,category:'Mayor 20–35',distance:'5K'}];
+ReactDOM.createRoot(document.getElementById('root-SearchBox')).render(h(O.SearchBox,{athletes:A,size:'lg',defaultValue:'Vale'}));
+
+ReactDOM.createRoot(document.getElementById('root-FilterSelect')).render(h(React.Fragment,null,h(O.FilterSelect,{label:'Género',options:['Todos','Damas','Varones']}),h(O.FilterSelect,{label:'Categoría',groups:[{options:['Todas']},{label:'5K',options:['Juvenil 11–19','Mayor 20–35','Master 35+']},{label:'1.5K',options:['Niños hasta 10']}]}),h(O.FilterSelect,{label:'Parcial',options:['Meta (5 km)','KM 2.5']})));
+
+var D = {
+  rows: [
+    {place:1,bib:412,name:'Diego Mamani Rocha',gender:'M',age:27,category:'Mayor 20–35',genderPlace:1,categoryPlace:1,pace:'3:28',time:'17:22'},
+    {place:2,bib:388,name:'Luis Fernando Vargas',gender:'M',age:38,category:'Master 35+',genderPlace:2,categoryPlace:1,pace:'3:31',time:'17:36'},
+    {place:3,bib:527,name:'Andrés Quiroga Soliz',gender:'M',age:17,category:'Juvenil 11–19',genderPlace:3,categoryPlace:1,pace:'3:33',time:'17:45'},
+    {place:4,bib:26,name:'Valeria Rojas Céspedes',gender:'F',age:31,category:'Mayor 20–35',genderPlace:1,categoryPlace:1,pace:'3:36',time:'18:01'},
+    {place:5,bib:640,name:'Marco Antonio Gutiérrez',gender:'M',age:24,category:'Mayor 20–35',genderPlace:4,categoryPlace:2,pace:'3:40',time:'18:20'},
+    {place:6,bib:301,name:'Camila Arce Torrico',gender:'F',age:19,category:'Juvenil 11–19',genderPlace:2,categoryPlace:1,pace:'3:49',time:'19:05'},
+    {bib:118,name:'Jorge Siles Paz',gender:'M',age:45,category:'Master 35+',status:'DNF'}
+  ]
+};
+
+ReactDOM.createRoot(document.getElementById('root-ResultsTable')).render(h(O.ResultsTable,{rows:D.rows,highlightBib:26,caption:'5K · General'}));
+
+var D = {
+  rows: [
+    {place:1,bib:412,name:'Diego Mamani Rocha',gender:'M',age:27,category:'Mayor 20–35',genderPlace:1,categoryPlace:1,pace:'3:28',time:'17:22'},
+    {place:2,bib:388,name:'Luis Fernando Vargas',gender:'M',age:38,category:'Master 35+',genderPlace:2,categoryPlace:1,pace:'3:31',time:'17:36'},
+    {place:3,bib:527,name:'Andrés Quiroga Soliz',gender:'M',age:17,category:'Juvenil 11–19',genderPlace:3,categoryPlace:1,pace:'3:33',time:'17:45'},
+    {place:4,bib:26,name:'Valeria Rojas Céspedes',gender:'F',age:31,category:'Mayor 20–35',genderPlace:1,categoryPlace:1,pace:'3:36',time:'18:01'},
+    {place:5,bib:640,name:'Marco Antonio Gutiérrez',gender:'M',age:24,category:'Mayor 20–35',genderPlace:4,categoryPlace:2,pace:'3:40',time:'18:20'},
+    {place:6,bib:301,name:'Camila Arce Torrico',gender:'F',age:19,category:'Juvenil 11–19',genderPlace:2,categoryPlace:1,pace:'3:49',time:'19:05'},
+    {bib:118,name:'Jorge Siles Paz',gender:'M',age:45,category:'Master 35+',status:'DNF'}
+  ]
+};
+
+ReactDOM.createRoot(document.getElementById('root-ResultRow')).render(h('div',null,h(O.ResultRow,D.rows[0]),h(O.ResultRow,Object.assign({me:true},D.rows[3])),h(O.ResultRow,D.rows[5]),h(O.ResultRow,D.rows[6])));
+
+var D = {
+  rows: [
+    {place:1,bib:412,name:'Diego Mamani Rocha',gender:'M',age:27,category:'Mayor 20–35',genderPlace:1,categoryPlace:1,pace:'3:28',time:'17:22'},
+    {place:2,bib:388,name:'Luis Fernando Vargas',gender:'M',age:38,category:'Master 35+',genderPlace:2,categoryPlace:1,pace:'3:31',time:'17:36'},
+    {place:3,bib:527,name:'Andrés Quiroga Soliz',gender:'M',age:17,category:'Juvenil 11–19',genderPlace:3,categoryPlace:1,pace:'3:33',time:'17:45'},
+    {place:4,bib:26,name:'Valeria Rojas Céspedes',gender:'F',age:31,category:'Mayor 20–35',genderPlace:1,categoryPlace:1,pace:'3:36',time:'18:01'},
+    {place:5,bib:640,name:'Marco Antonio Gutiérrez',gender:'M',age:24,category:'Mayor 20–35',genderPlace:4,categoryPlace:2,pace:'3:40',time:'18:20'},
+    {place:6,bib:301,name:'Camila Arce Torrico',gender:'F',age:19,category:'Juvenil 11–19',genderPlace:2,categoryPlace:1,pace:'3:49',time:'19:05'},
+    {bib:118,name:'Jorge Siles Paz',gender:'M',age:45,category:'Master 35+',status:'DNF'}
+  ]
+};
+
+ReactDOM.createRoot(document.getElementById('root-TopFiveCard')).render(h(O.TopFiveCard,{distance:'5K',rows:D.rows,finishers:604}));
+
+ReactDOM.createRoot(document.getElementById('root-RankBox')).render(h(React.Fragment,null,h(O.RankBox,{label:'General',place:4,total:604,href:'#'}),h(O.RankBox,{label:'Damas',place:1,total:251,href:'#'}),h(O.RankBox,{label:'Mayor 20–35',place:1,total:118,href:'#'})));
+
+ReactDOM.createRoot(document.getElementById('root-SplitsTable')).render(h(O.SplitsTable,{rows:[{name:'KM 2.5',distance:'2.5 km',clock:'07:09:05',pace:'3:38',place:6,time:'9:05'},{name:'KM 4',distance:'4.0 km'},{name:'Meta',distance:'5.0 km',clock:'07:18:01',pace:'3:36',place:4,time:'18:01',finish:true}]}));
+
+ReactDOM.createRoot(document.getElementById('root-PodiumCard')).render(h(React.Fragment,null,h(O.PodiumCard,{place:1,category:'Damas',name:'Valeria Rojas Céspedes',bib:26,gender:'F',age:31,time:'18:01',pace:'3:36'}),h(O.PodiumCard,{place:2,category:'Damas',name:'Camila Arce Torrico',bib:301,gender:'F',age:19,time:'19:05',pace:'3:49'}),h(O.PodiumCard,{place:3,category:'Damas',name:'Lucía Montaño',bib:233,gender:'F',age:42,time:'19:40',pace:'3:56'})));
+
+ReactDOM.createRoot(document.getElementById('root-ImpactStat')).render(h(React.Fragment,null,h(O.ImpactStat,{value:'751',label:'Corredores'}),h(O.ImpactStat,{value:'Bs 45.060',label:'Recaudados'}),h(O.ImpactStat,{value:'30',label:'Sonrisas',note:'cirugías gratuitas'})));
+
+ReactDOM.createRoot(document.getElementById('root-Certificate')).render(h(O.Certificate,{name:'Valeria Rojas Céspedes',time:'18:01',pace:'3:36',distance:'5K',category:'Mayor 20–35',place:4}));
+
+ReactDOM.createRoot(document.getElementById('root-SponsorStrip')).render(h(O.SponsorStrip,{groups:[{label:'Organiza',items:['PEP Running','Operación Sonrisa']},{label:'Auspiciador principal',items:['Tigo']},{label:'Auspicia',items:['Macor']},{label:'Puntos de venta',items:['Farmacorp','SuperTicket']}]}));
+</script>
+</body>
+</html>
