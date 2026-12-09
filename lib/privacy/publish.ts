@@ -46,7 +46,8 @@ export function toPublicEntry(e: RankedEntry, privacy: PrivacyConfig = PRIVACY):
     awards: e.derived.confirmedAwards,
     ...(e.splits ? { splits: e.splits } : {}),
     profileAvailable: visibility !== "anonymous",
-    certificateAvailable: visibility === "public" && finished,
+    // Certificate and Instagram Story: public names, or restricted (initials) names when the organizer allows it.
+    certificateAvailable: finished && (visibility === "public" || (visibility === "restricted" && privacy.minorsExportsWithInitials === true)),
     socialPreviewAllowed: visibility === "public",
     indexable: visibility === "public" && privacy.indexAthletePages,
   };

@@ -24,3 +24,39 @@ export function rgb01(name: BrandColor): { r: number; g: number; b: number } {
   const n = parseInt(hex, 16);
   return { r: ((n >> 16) & 255) / 255, g: ((n >> 8) & 255) / 255, b: (n & 255) / 255 };
 }
+
+type ArtworkToken = { name: string; value: string };
+const ARTWORK = new Map(((tokens as unknown as { artwork: { tokens: ArtworkToken[] } }).artwork.tokens).map((t) => [t.name, t.value]));
+
+export type ArtworkColor =
+  | "amarillo-evento"
+  | "tinta"
+  | "logo"
+  | "texto"
+  | "texto-suave"
+  | "texto-tenue"
+  | "etiqueta"
+  | "etiqueta-tenue"
+  | "separador"
+  | "borde"
+  | "marca-agua"
+  | "rojo-fundacion"
+  | "noche"
+  | "mapa"
+  | "mapa-grilla"
+  | "mapa-calle"
+  | "mapa-parque"
+  | "historia-texto"
+  | "historia-etiqueta"
+  | "historia-tenue"
+  | "historia-linea"
+  | "podio-oro"
+  | "podio-plata"
+  | "podio-bronce";
+
+/** Fixed colours of the generated artwork (certificate, Story), from the tokens' "artwork" group. */
+export function artwork(name: ArtworkColor): string {
+  const v = ARTWORK.get(name);
+  if (!v) throw new Error(`Color de arte desconocido: ${name}`);
+  return v;
+}

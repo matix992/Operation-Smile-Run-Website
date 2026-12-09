@@ -6,7 +6,7 @@ const RECORDS = [
   rec("a", "José Andrés Jiménez Contreras", "256", 52),
   rec("b", "Jose Antonio Zabalaga Vaca", "254", 84),
   rec("c", "Mauricio De La Rosa Duran", "117", 72),
-  rec("d", "María Beatriz Saavedra Sánchez", "280", 77),
+  rec("d", "María Beatriz Salvatierra Núñez", "980", 77), // fictitious
   rec("e", "Mauricio Zapata", "120", 22),
   rec("f", "Ana Frias Rivero", "25", 129),
 ];
@@ -23,7 +23,7 @@ describe("athlete search", () => {
     expect(searchRecords(RECORDS, "  mauricio   zap ").map((r) => r.id)).toEqual(["e"]);
   });
   it("finds partial names inside words", () => {
-    expect(searchRecords(RECORDS, "saave").map((r) => r.id)).toEqual(["d"]);
+    expect(searchRecords(RECORDS, "salva").map((r) => r.id)).toEqual(["d"]);
   });
   it("puts an exact bib first and ignores leading zeros", () => {
     expect(searchRecords(RECORDS, "25")[0]!.id).toBe("f");

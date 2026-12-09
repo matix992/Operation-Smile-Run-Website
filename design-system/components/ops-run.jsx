@@ -45,24 +45,20 @@ import * as R from 'react';
 
   function Bib(p) {
     var distance = p.distance || '5K';
-    var white = p.variant === 'blanco';
+    var white = (p.variant || (distance === '5K' ? 'amarillo' : 'blanco')) === 'blanco';
     var style = p.tilt ? { transform: 'rotate(' + p.tilt + 'deg)' } : undefined;
-    var holes = [{ left: 10, top: 10 }, { right: 10, top: 10 }, { left: 10, bottom: 34 }, { right: 10, bottom: 34 }];
     return h('div', { className: cx('ops-bib', white && 'ops-bib--blanco', p.float && 'ops-bib--float', p.className), style: style, role: 'img', 'aria-label': 'Dorsal ' + p.number + ', distancia ' + distance },
-      holes.map(function (s, i) { return h('i', { key: 'h' + i, className: 'ops-bib__hole', style: s }); }),
       h('div', { className: 'ops-bib__top' },
-        h('div', null,
-          h('div', { className: 'ops-bib__event' }, p.event || 'Carrera Operación Sonrisa'),
-          h('div', { className: 'ops-bib__meta' }, p.meta || '29 · Noviembre · 2026 · Cochabamba')),
-        h('div', { className: 'ops-bib__sponsor' }, 'Auspiciador', h('br'), 'principal: ', p.sponsor || 'Tigo')),
+        h('span', { className: 'ops-bib__dist' }, distance),
+        p.logo ? h('img', { className: 'ops-bib__logo', src: p.logo, alt: '' }) : h('span', { className: 'ops-bib__logo' }),
+        p.sponsorLogo ? h('img', { className: 'ops-bib__sponsor', src: p.sponsorLogo, alt: '' }) : h('span', { className: 'ops-bib__sponsor' })),
       h('div', { className: 'ops-bib__body' },
-        h('div', { className: 'ops-bib__num' }, p.number),
-        h('div', { className: 'ops-bib__side' },
-          h('div', { className: 'ops-bib__stamp' }, h('b', null, distance), h('span', null, 'DISTANCIA')),
-          h('div', { className: 'ops-bib__speed' }, h('i', { style: { width: 56 } }), h('i', { style: { width: 40 } }), h('i', { style: { width: 24 } })))),
+        h('span', { className: 'ops-bib__speed' }, h('i'), h('i'), h('i')),
+        h('span', { className: 'ops-bib__num' }, p.number)),
       h('div', { className: 'ops-bib__foot' },
-        h('span', null, 'Organiza: PEP · Operación Sonrisa'),
-        h('span', null, 'Auspicia: Macor')));
+        h('span', null, '#OPSRUN26'),
+        h('span', { className: 'ops-bib__line' }, 'Carrera Benéfica Cochabamba - 2026'),
+        h('span', null, '#OPSRUN26')));
   }
 
   function SiteHeader(p) {

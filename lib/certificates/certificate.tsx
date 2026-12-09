@@ -1,154 +1,137 @@
 import "server-only";
 /**
- * Finisher certificate, 1200×630: the design-system Certificate layout
- * (components/docs/Certificate.md) rendered server-side. It doubles as the
- * runner page's WhatsApp/Facebook preview. Noche variant by default;
- * Amarillo for podium finishers. Colours come from tokens.json.
+ * Generated graphics of a runner, all from the published dataset:
+ *  - Bib card (1200×630 PNG): the runner's Open Graph / WhatsApp image (./scene.ts).
+ *  - Certificate (./certificate-a4.ts): vector A4 landscape PDF (one page, real
+ *    text in subset fonts, logos as paths) and a PNG preview of the same layout.
+ *  - Instagram Story (./story.ts): 1080×1920 PNG.
+ * Generated on demand for one runner and kept in a small in-memory LRU keyed by
+ * participant, result fingerprint, format and template version, so corrected
+ * results or a new design always produce new files.
  */
 import { ImageResponse } from "next/og";
 import { PDFDocument } from "pdf-lib";
 import { EVENT, getRaceConfig } from "@/config/event";
-import { color } from "@/lib/brand/tokens";
-import { categoryDivisionLabel, entryName } from "@/lib/data/labels";
-import { formatEventDate } from "@/lib/formatting/dates";
+import { bibDisplay, categoryDivisionLabel, entryName } from "@/lib/data/labels";
+import { getDataset } from "@/lib/data/results";
+import type { ParticipantExportData } from "@/lib/exports/model";
 import { formatDuration, formatPace } from "@/lib/formatting/time";
 import type { PublicEntry } from "@/schemas";
 import { brandAssets } from "./assets";
+import { A4_DESIGN, certificateScene, certificateTitle } from "./certificate-a4";
+import { drawPrims, embedSceneFonts } from "./render-pdf";
+import { SceneArt } from "./render-satori";
+import { bibCardScene, type BibCardData } from "./scene";
+import { STORY, storyScene } from "./story";
+
+// ------------------------------------------------------------------ bib card (Open Graph)
 
 export const CERT_W = 1200;
 export const CERT_H = 630;
-/** The HTML preview is 720px wide; the PNG scales every measure by 1200/720. */
-const k = CERT_W / 720;
-const px = (n: number) => Math.round(n * k);
 
-/** Shrinks long names so they stay on at most two lines inside 70% of the width. */
-export function nameFontSize(name: string): number {
-  const n = name.length;
-  if (n <= 16) return px(52);
-  if (n <= 22) return px(46);
-  if (n <= 30) return px(40);
-  return px(34);
-}
-
-export interface CertificateData {
-  name: string;
-  time: string;
-  pace: string;
-  distance: string;
-  category?: string;
-  place?: number | null;
-  variant: "noche" | "amarillo";
-}
-
-export function certificateData(e: PublicEntry): CertificateData {
-  const race = getRaceConfig(e.raceId)!;
+export function bibCardData(e: PublicEntry): BibCardData {
+  const race = getRaceConfig(e.raceId);
+  const distance = race?.name ?? e.raceId.toUpperCase();
+  const award = e.awards[0];
+  const stats: BibCardData["stats"] = [{ value: formatDuration(e.officialTimeMs), label: "Tiempo oficial" }];
+  if (e.paceSecondsPerKm != null) stats.push({ value: formatPace(e.paceSecondsPerKm), label: "Ritmo min/km" });
+  if (e.overallRank != null) stats.push({ value: place(e.overallRank, e.overallRankPopulation), label: "Puesto general" });
+  if (e.categoryId && e.categoryRank != null) stats.push({ value: place(e.categoryRank, e.categoryRankPopulation), label: `Puesto ${categoryDivisionLabel(e)}` });
   return {
+    bib: bibDisplay(e.bib),
+    distance,
     name: entryName(e),
-    time: formatDuration(e.officialTimeMs),
-    pace: formatPace(e.paceSecondsPerKm),
-    distance: race.raceId === "1.5k" ? "1.5K Niños" : race.name,
-    category: e.categoryId ? categoryDivisionLabel(e) : undefined,
-    place: e.overallRank,
-    variant: e.awards.length ? "amarillo" : "noche",
+    kicker: award ? `Certificado finisher · ${award.position}.º ${award.label}` : "Certificado finisher",
+    stats,
+    variant: distance === "5K" ? "amarillo" : "blanco",
   };
 }
 
-/** The certificate artwork as a satori tree (flexbox only). */
-export function CertificateArt(d: CertificateData) {
-  const amarillo = d.variant === "amarillo";
-  const ground = amarillo ? color("amarillo") : color("oliva-profundo");
-  const ink = amarillo ? color("oliva-profundo") : color("crema");
-  const band = amarillo ? color("amarillo-suave") : color("oliva");
-  const label = { fontFamily: "Inter", fontWeight: 700, fontSize: px(11), letterSpacing: px(11) * 0.14, textTransform: "uppercase" as const };
-  return (
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", position: "relative", padding: `${px(40)}px ${px(44)}px`, background: ground, color: ink, fontFamily: "Inter" }}>
-      <div style={{ position: "absolute", right: 0, top: 0, bottom: 0, width: "34%", background: band, display: "flex" }} />
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
-        <span
-          style={{
-            ...label,
-            fontSize: px(11),
-            letterSpacing: px(11) * 0.12,
-            padding: `${px(6)}px ${px(10)}px`,
-            borderRadius: px(4),
-            background: amarillo ? color("oliva-profundo") : color("amarillo"),
-            color: amarillo ? color("amarillo") : color("oliva-profundo"),
-          }}
-        >
-          {EVENT.campaignName}
-        </span>
-        <span
-          style={{
-            marginTop: px(12),
-            marginBottom: px(8),
-            maxWidth: "70%",
-            fontFamily: "Barlow Condensed",
-            fontStyle: "italic",
-            fontWeight: 900,
-            fontSize: nameFontSize(d.name),
-            lineHeight: 0.9,
-            textTransform: "uppercase",
-          }}
-        >
-          {d.name}
-        </span>
-        <span style={{ fontSize: px(15), fontWeight: 500 }}>
-          {[formatEventDate(EVENT.date), d.distance, d.category].filter(Boolean).join("  |  ")}
-        </span>
-      </div>
-      <div style={{ display: "flex", gap: px(48) }}>
-        {[
-          { v: d.time, l: "Tiempo oficial" },
-          { v: d.pace, l: "Ritmo min/km" },
-          ...(d.place ? [{ v: String(d.place), l: "Puesto general" }] : []),
-        ].map((n) => (
-          <div key={n.l} style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontFamily: "Barlow Condensed", fontWeight: 700, fontSize: px(72), lineHeight: 0.9 }}>{n.v}</span>
-            <span style={{ ...label, marginTop: px(6) }}>{n.l}</span>
-          </div>
-        ))}
-      </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-        <div style={{ display: "flex", flexDirection: "column", fontFamily: "Instrument Serif", fontStyle: "italic", fontSize: px(22), lineHeight: 1.1 }}>
-          <span>Para cada persona</span>
-          <span>que cruce la meta.</span>
-        </div>
-        {/* TODO(organizer): replace the sponsor names with the official logo files when supplied. */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", ...label, fontSize: px(9), lineHeight: 1.6 }}>
-          <span>Organiza: PEP · Operación Sonrisa</span>
-          <span>Auspicia: Tigo · Macor</span>
-        </div>
-      </div>
-    </div>
-  );
+const place = (rank: number, population: number | null) => (population ? `${rank} de ${population}` : String(rank));
+
+/** The runner's share image: the bib with the result (1200×630). */
+export async function bibCardImage(e: PublicEntry): Promise<ImageResponse> {
+  const { fonts, cert } = await brandAssets();
+  const prims = bibCardScene(bibCardData(e), CERT_W, CERT_H, cert.metrics);
+  return new ImageResponse(<SceneArt prims={prims} m={cert.metrics} W={CERT_W} H={CERT_H} />, { width: CERT_W, height: CERT_H, fonts });
 }
 
-export async function certificatePng(e: PublicEntry): Promise<ImageResponse> {
-  const { fonts } = await brandAssets();
-  return new ImageResponse(<CertificateArt {...certificateData(e)} />, { width: CERT_W, height: CERT_H, fonts });
-}
+// ------------------------------------------------------------------ certificate
 
-/** PDF with the certificate image on a page of the same proportions. */
-export async function certificatePdf(e: PublicEntry): Promise<Uint8Array> {
-  const png = new Uint8Array(await (await certificatePng(e)).arrayBuffer());
+/** A4 landscape in points: 297 × 210 mm. */
+export const PDF_W = 841.89;
+export const PDF_H = 595.28;
+/** PNG preview of the certificate: 1.5 × the design (1685 × 1191; the page's preview uses these numbers). */
+export const CERT_PNG_W = Math.round(A4_DESIGN.width * 1.5);
+export const CERT_PNG_H = Math.round(A4_DESIGN.height * 1.5);
+
+export async function certificatePdf(d: ParticipantExportData): Promise<Uint8Array> {
+  const { cert } = await brandAssets();
+  const prims = certificateScene(d, PDF_W / A4_DESIGN.width, cert.metrics);
   const pdf = await PDFDocument.create();
-  pdf.setTitle(`Certificado finisher — ${entryName(e)} — ${EVENT.campaignName}`);
-  pdf.setAuthor(EVENT.campaignName);
-  pdf.setSubject(`${getRaceConfig(e.raceId)?.name} · ${formatDuration(e.officialTimeMs)}`);
+  const fonts = await embedSceneFonts(pdf, prims, cert.bytes);
+  const page = pdf.addPage([PDF_W, PDF_H]);
+  drawPrims(page, prims, fonts);
+
+  const published = new Date(getDataset().generatedAt);
+  pdf.setTitle(`${certificateTitle(d)} — ${d.publicDisplayName} — ${EVENT.campaignName}`, { showInWindowTitleBar: true });
+  pdf.setAuthor(EVENT.organizer);
+  pdf.setSubject(`${d.distanceLabel} · dorsal ${d.bibNumber} · ${d.officialTimeFormatted}`);
+  pdf.setKeywords([EVENT.mark, EVENT.campaignName, d.distanceBib, certificateTitle(d).toLowerCase()]);
   pdf.setCreator(EVENT.mark);
+  pdf.setProducer(EVENT.campaignName);
   pdf.setLanguage("es-BO");
-  const img = await pdf.embedPng(png);
-  const page = pdf.addPage([CERT_W * 0.75, CERT_H * 0.75]);
-  page.drawImage(img, { x: 0, y: 0, width: CERT_W * 0.75, height: CERT_H * 0.75 });
+  pdf.setCreationDate(published);
+  pdf.setModificationDate(published);
   return pdf.save();
 }
 
-export function certificateFilename(e: PublicEntry, ext: "png" | "pdf") {
-  const slug = entryName(e)
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-  return `certificado-finisher-${slug}-${getRaceConfig(e.raceId)?.slug ?? e.raceId}-ops-run-26.${ext}`;
+async function png(node: React.ReactElement, width: number, height: number): Promise<Uint8Array> {
+  const { fonts } = await brandAssets();
+  const res = new ImageResponse(node, { width, height, fonts });
+  return new Uint8Array(await res.arrayBuffer());
+}
+
+export async function certificatePng(d: ParticipantExportData): Promise<Uint8Array> {
+  const { cert } = await brandAssets();
+  const prims = certificateScene(d, CERT_PNG_W / A4_DESIGN.width, cert.metrics);
+  return png(<SceneArt prims={prims} m={cert.metrics} W={CERT_PNG_W} H={CERT_PNG_H} />, CERT_PNG_W, CERT_PNG_H);
+}
+
+// ------------------------------------------------------------------ Instagram Story
+
+export async function storyPng(d: ParticipantExportData): Promise<Uint8Array> {
+  const { cert } = await brandAssets();
+  const prims = storyScene(d, cert.metrics);
+  return png(<SceneArt prims={prims} m={cert.metrics} W={STORY.width} H={STORY.height} />, STORY.width, STORY.height);
+}
+
+// ------------------------------------------------------------------ cache
+
+export type ExportFormat = "certificado-pdf" | "certificado-png" | "historia-png";
+
+const MAX_CACHED = 240;
+const cache = new Map<string, Promise<Uint8Array>>();
+
+/** Cache key: never by name; always by participant, result fingerprint and template. */
+export function exportKey(d: ParticipantExportData, format: ExportFormat): string {
+  return [d.eventId, d.participantId, d.resultRevision, d.fingerprint, d.templateVersion, format].join(":");
+}
+
+/** Export bytes, generated once per key (LRU in memory). A failed render is not cached. */
+export function exportBytes(d: ParticipantExportData, format: ExportFormat): Promise<Uint8Array> {
+  const key = exportKey(d, format);
+  const hit = cache.get(key);
+  if (hit) {
+    cache.delete(key);
+    cache.set(key, hit);
+    return hit;
+  }
+  const job = (format === "certificado-pdf" ? certificatePdf(d) : format === "certificado-png" ? certificatePng(d) : storyPng(d)).catch((err) => {
+    cache.delete(key);
+    throw err;
+  });
+  cache.set(key, job);
+  if (cache.size > MAX_CACHED) cache.delete(cache.keys().next().value!);
+  return job;
 }

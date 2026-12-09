@@ -1,13 +1,17 @@
 import Link from "next/link";
+import { Logo } from "@/components/ops/Logo";
 import { SponsorStrip } from "@/components/ops/ops";
 import { EVENT, SPONSORS } from "@/config/event";
 
-/** Global footer (surface-sunken): SponsorStrip, links, timing credit, privacy note in caption. */
+/** Global footer (surface-sunken): the smile logo, SponsorStrip, links, timing credit, privacy note in caption. */
 export function SiteFooter() {
   const { contact } = EVENT;
   return (
     <footer className="site-footer">
       <div className="l-container">
+        <Link href="/" className="site-footer__brand ops-focus" aria-label={`${EVENT.mark} — inicio`}>
+          <Logo className="site-footer__logo" />
+        </Link>
         <SponsorStrip groups={SPONSORS} />
         <div className="site-footer__row">
           <nav aria-label="Pie de página">

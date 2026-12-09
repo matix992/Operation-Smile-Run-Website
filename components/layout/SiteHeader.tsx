@@ -2,14 +2,15 @@
 
 /**
  * Global sticky header (design-system/pages.md, SiteHeader.md).
- * Desktop: event mark, nav, "Busca tu tiempo" (opens the search sheet).
- * Mobile (<760px): mark, search icon, menu button → full-screen surface-sunken menu.
+ * Desktop: the smile logo, nav, "Busca tu tiempo" (opens the search sheet).
+ * Mobile (<760px): logo, search icon, menu button → full-screen surface-sunken menu.
  * The CTA is secondary so the page keeps its one yellow element.
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ops/Icon";
+import { Logo } from "@/components/ops/Logo";
 import { SearchBox } from "@/components/ops/SearchBox";
 
 export const NAV = [
@@ -55,9 +56,8 @@ export function SiteHeader({ mark }: { mark: string }) {
     <>
       <header className="ops-header site-header">
         <div className="site-header__inner">
-          {/* TODO(organizer): pass the official OPS RUN 26' smile logo (SVG in /public/brand) — never redraw it. */}
           <Link className="ops-header__brand ops-focus" href="/" aria-label={`${mark} — inicio`}>
-            <span className="ops-header__mark">{mark}</span>
+            <Logo className="ops-header__logo" />
           </Link>
           <nav className="ops-header__nav" aria-label="Principal">
             {NAV.map((l) => (
@@ -85,7 +85,7 @@ export function SiteHeader({ mark }: { mark: string }) {
 
       <div id="search-sheet" className="sheet sheet--search" hidden={panel !== "search"} role="dialog" aria-modal="true" aria-label="Busca tu tiempo">
         <div className="l-container sheet__bar">
-          <span className="ops-header__mark">{mark}</span>
+          <Logo className="ops-header__logo" label={mark} />
           <button type="button" className="ops-header__menu sheet__close ops-focus" aria-label="Cerrar búsqueda" onClick={() => setPanel("none")}>
             <Icon name="close" />
           </button>
@@ -98,7 +98,7 @@ export function SiteHeader({ mark }: { mark: string }) {
 
       <div id="menu-sheet" className="sheet" hidden={panel !== "menu"} role="dialog" aria-modal="true" aria-label="Menú">
         <div className="l-container sheet__bar">
-          <span className="ops-header__mark">{mark}</span>
+          <Logo className="ops-header__logo" label={mark} />
           <button type="button" className="ops-header__menu sheet__close ops-focus" aria-label="Cerrar menú" onClick={() => setPanel("none")} autoFocus>
             <Icon name="close" />
           </button>

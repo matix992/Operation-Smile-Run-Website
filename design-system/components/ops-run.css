@@ -46,25 +46,29 @@ body { margin: 0; background: var(--surface); color: var(--ink); font-family: va
 .ops-chip--danger { background: var(--danger); color: var(--blanco); }
 .ops-chip--date { border-radius: var(--radius-pill); background: var(--brand-fill); color: var(--on-brand); font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 16px; letter-spacing: 0; height: 28px; padding: 0 var(--space-3); }
 
-/* Bib (dorsal) — fixed colours: it is an object, not UI chrome */
-.ops-bib { position: relative; width: 360px; aspect-ratio: 360 / 252; box-sizing: border-box; border-radius: var(--radius-sm); background: var(--amarillo); color: var(--oliva-profundo); display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-sans); }
-.ops-bib--blanco { background: var(--blanco); }
+/* Logo — the OPS RUN 26' smile (two layers: mark + lettering). Brand colours on Noche,
+   one colour (currentColor) on Crema, on the bib and wherever .ops-logo--mono is set. */
+.ops-logo { display: block; width: 112px; height: auto; aspect-ratio: 440 / 222; --logo-mark: var(--amarillo); --logo-text: var(--blanco); }
+[data-theme="crema"] .ops-logo, .ops-logo--mono { --logo-mark: currentColor; --logo-text: currentColor; }
+
+/* Bib (dorsal) — the official OPS RUN 26' bib. Fixed colours: it is an object, not UI chrome.
+   Measures are in cqw (1% of the bib's width), so the bib scales as one piece.
+   5K: white bands, yellow body. 1.5K (--blanco): yellow bands, white body. */
+.ops-bib { --bib-band: var(--blanco); --bib-body: var(--amarillo); --bib-speed: color-mix(in srgb, var(--blanco) 55%, var(--amarillo)); position: relative; width: 360px; aspect-ratio: 1307 / 924; box-sizing: border-box; container-type: inline-size; border-radius: var(--radius-sm); background: var(--bib-body); color: var(--negro); display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-sans); }
+.ops-bib--blanco { --bib-band: var(--amarillo); --bib-body: var(--blanco); --bib-speed: color-mix(in srgb, var(--amarillo) 55%, var(--blanco)); }
 .ops-bib--float { box-shadow: var(--shadow-dorsal); }
-.ops-bib__top { display: flex; justify-content: space-between; align-items: flex-start; padding: var(--space-3) var(--space-6) 0; }
-.ops-bib__event { font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 1; }
-.ops-bib__meta { font-size: 8px; line-height: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-top: 3px; }
-.ops-bib__sponsor { font-size: 8px; line-height: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-align: right; }
-.ops-bib__body { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-4); gap: var(--space-3); }
-.ops-bib__num { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 116px; line-height: .8; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.ops-bib__side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-3); }
-.ops-bib__stamp { border: 2px solid currentColor; border-radius: var(--radius-sm); padding: 4px 8px 3px; text-align: center; background: var(--blanco); }
-.ops-bib__stamp b { display: block; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 26px; line-height: 1; }
-.ops-bib__stamp span { display: block; font-size: 7px; font-weight: 700; letter-spacing: .16em; }
-.ops-bib__speed { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-.ops-bib__speed i { display: block; height: 3px; border-radius: var(--radius-pill); background: currentColor; opacity: .25; }
-.ops-bib--blanco .ops-bib__speed i { background: var(--amarillo); opacity: 1; }
-.ops-bib__foot { background: var(--blanco); border-top: 1px solid rgba(41,40,35,.14); display: flex; justify-content: space-between; align-items: center; padding: 6px var(--space-4) 7px; font-size: 7px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.ops-bib__hole { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--surface); border: 1px solid rgba(41,40,35,.25); }
+.ops-bib__top { flex: 0 0 14.5cqw; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 2.6cqw; background: var(--bib-band); }
+.ops-bib__dist { justify-self: start; font-family: var(--font-display); font-weight: 700; font-size: 12.5cqw; line-height: 1; letter-spacing: -.01em; }
+.ops-bib__logo { width: 25.6cqw; color: var(--negro); }
+.ops-bib__sponsor { justify-self: end; width: 15.3cqw; height: auto; aspect-ratio: 202 / 150; color: var(--negro); }
+.ops-bib__body { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; }
+.ops-bib__num { position: relative; font-family: var(--font-display); font-weight: 700; font-size: 48.5cqw; line-height: .8; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.ops-bib__speed i { position: absolute; left: 0; display: block; height: 4.4cqw; border-radius: 0 var(--radius-pill) var(--radius-pill) 0; background: var(--bib-speed); }
+.ops-bib__speed i:nth-child(1) { top: 14.6cqw; width: 19.1cqw; }
+.ops-bib__speed i:nth-child(2) { top: 24.7cqw; width: 18.4cqw; }
+.ops-bib__speed i:nth-child(3) { top: 34.5cqw; width: 13.6cqw; }
+.ops-bib__foot { flex: 0 0 8.2cqw; display: flex; justify-content: space-between; align-items: center; padding: 0 2.6cqw; background: var(--bib-band); font-weight: 800; font-size: 2.1cqw; line-height: 1; letter-spacing: .02em; }
+.ops-bib__line { align-self: flex-start; margin-top: 1.9cqw; font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 2.7cqw; letter-spacing: 0; }
 
 /* RaceCard */
 .ops-race { display: flex; flex-direction: column; gap: var(--space-1); min-width: 200px; text-align: left; padding: var(--space-4); border-radius: var(--radius-md); border: 2px solid var(--line); background: var(--surface-raised); color: var(--ink); cursor: pointer; font: inherit; transition: border-color .15s ease-out; }
@@ -182,6 +186,7 @@ body { margin: 0; background: var(--surface); color: var(--ink); font-family: va
 /* SiteHeader */
 .ops-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); height: 72px; padding: 0 var(--space-6); background: var(--surface); border-bottom: 1px solid var(--line); }
 .ops-header__brand { display: flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; }
+.ops-header__logo { width: 112px; }
 .ops-header__mark { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--accent); }
 .ops-header__nav { display: flex; gap: var(--space-6); }
 .ops-header__nav a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; padding: var(--space-2) 0; border-bottom: 3px solid transparent; }

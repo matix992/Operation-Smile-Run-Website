@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { facetCounts, getEntry, getAwardGroups, getProfileEntries, pageOf, parseResultsQuery, queryResults, resultsHref, searchIndex, topFinishers } from "@/lib/data/results";
 import { checkFormToken, ContactRequest, formToken, rateLimited, sanitize } from "@/lib/contact/contact";
+import { containsWord, isInitialsOnly, restrictedSurnames } from "@/tests/fixtures/restricted-names";
 
 describe("published dataset access", () => {
   it("returns the top five in official order", () => {
@@ -45,9 +46,11 @@ describe("published dataset access", () => {
     const idx = searchIndex();
     expect(idx).toHaveLength(getProfileEntries().length);
     expect(idx.find((r) => r.b === "275")!.n).toBe("Jhoel G. B.");
-    // Full surnames of restricted (Juvenil) athletes never reach the client index.
-    expect(JSON.stringify(idx)).not.toContain("Bohorquez");
-    expect(JSON.stringify(idx)).not.toContain("Monrroy Bustillos");
+    // Full surnames of restricted (Juvenil) athletes never reach the client index
+    // (real surnames are read from the private records when present; never committed).
+    const json = JSON.stringify(idx);
+    for (const s of restrictedSurnames()) expect(containsWord(json, s), "apellido de un menor en el índice").toBe(false);
+    for (const e of getProfileEntries().filter((x) => x.visibility === "restricted")) expect(isInitialsOnly(e.displayName!)).toBe(true);
   });
 
   it("only issues certificates to verified public finishers", () => {

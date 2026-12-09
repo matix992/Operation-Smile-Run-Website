@@ -2,17 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ShareActions } from "@/components/athletes/ShareActions";
+import { ExportSection } from "@/components/exports/ExportSection";
 import { Notices } from "@/components/layout/Notices";
 import { Section } from "@/components/layout/primitives";
 import { Icon } from "@/components/ops/Icon";
 import { SearchBox } from "@/components/ops/SearchBox";
-import { Bib, Button, Chip, DuoHeadline, RankBox, SplitsTable, StatusChip, type SplitRow } from "@/components/ops/ops";
+import { Bib, Chip, DuoHeadline, RankBox, SplitsTable, StatusChip, type SplitRow } from "@/components/ops/ops";
 import { EVENT, getRaceConfig, SITE } from "@/config/event";
 import { bibDisplay, categoryLabel, divisionLabel, entryName } from "@/lib/data/labels";
 import { finishClock, getEntriesByBib, getEntry, getProfileEntries, getRace, pageOf, resultsHref } from "@/lib/data/results";
 import { rowStatus } from "@/lib/data/view";
 import { formatClock } from "@/lib/formatting/dates";
 import { formatDuration, formatPace, isoDuration } from "@/lib/formatting/time";
+import { exportFilename } from "@/lib/exports/model";
+import { exportFor } from "@/lib/exports/server";
 import type { PublicEntry } from "@/schemas";
 
 // Runner pages are prerendered; other values are tried as a bib (/resultados/137) and redirected.
@@ -73,10 +76,10 @@ export default async function RunnerPage({ params }: Props) {
   const name = entryName(e);
   const status = rowStatus(e);
   const finished = status === "OK";
-  const restricted = e.visibility === "restricted";
   const url = `${SITE.url}/resultados/${e.entryId}`;
   const crossed = finishClock(e);
   const distance = cfg.raceId === "1.5k" ? "1.5K" : cfg.name;
+  const exp = exportFor(e);
 
   const highlight = (filter: Parameters<typeof pageOf>[1]) =>
     `${resultsHref({ raceId: e.raceId, ...filter, page: pageOf(e, filter) })}&resaltar=${e.entryId}#e-${e.entryId}`;
@@ -220,6 +223,39 @@ export default async function RunnerPage({ params }: Props) {
         ) : null}
       </Section>
 
+      <Section labelledBy="logro-title" className="cert">
+        <DuoHeadline as="h2" size="md" serif="Tu logro," display="para siempre" id="logro-title" />
+        {exp.eligible ? (
+          <>
+            <p className="lede cert__lede">Descarga tu certificado y comparte tu logro con quienes hicieron posible esta carrera.</p>
+            <ExportSection
+              key={`${exp.data.participantId}:${exp.data.fingerprint}`}
+              entryId={exp.data.participantId}
+              fingerprint={exp.data.fingerprint}
+              name={exp.data.publicDisplayName}
+              bib={exp.data.bibNumber}
+              distanceLabel={exp.data.distanceLabel}
+              podium={exp.data.podium ? { position: exp.data.podium.position, label: exp.data.podium.label } : null}
+              provisional={exp.data.resultsStatus === "provisional"}
+              certificateFilename={exportFilename(exp.data, "certificado", "pdf")}
+              storyFilename={exportFilename(exp.data, "historia", "png")}
+            />
+            <div className="cert__link">
+              <p className="ops-label ops-muted">Comparte el enlace de tu resultado</p>
+              <ShareActions url={url} message={share} />
+            </div>
+          </>
+        ) : (
+          <p className="lede cert__lede">{exp.message}</p>
+        )}
+        <p className="cert__fix body-sm">
+          ¿Algo no está bien?{" "}
+          <Link className="ops-link" href={`/contacto?tipo=correccion&entrada=${e.entryId}`}>
+            Solicitar corrección
+          </Link>
+        </p>
+      </Section>
+
       {splitRows.length ? (
         <Section labelledBy="splits-title">
           <DuoHeadline as="h2" size="md" serif="Tus" display="Parciales" id="splits-title" />
@@ -229,45 +265,6 @@ export default async function RunnerPage({ params }: Props) {
         </Section>
       ) : null}
 
-      <Section ground="crema" labelledBy="cert-title" className="cert">
-        <DuoHeadline as="h2" size="md" serif="Certificado" display="Finisher" id="cert-title" />
-        {e.certificateAvailable ? (
-          <div className="cert__body">
-            {/* eslint-disable-next-line @next/next/no-img-element -- server-rendered PNG, already 1200×630 */}
-            <img
-              className="cert__img"
-              src={`/api/certificado/${e.entryId}?formato=png`}
-              alt={`Certificado finisher de ${name}: ${cfg.name} en ${formatDuration(e.officialTimeMs)}, ritmo ${formatPace(e.paceSecondsPerKm)} por kilómetro.`}
-              width={1200}
-              height={630}
-              loading="lazy"
-            />
-            <div className="cert__actions">
-              <Button icon="download" href={`/api/certificado/${e.entryId}?formato=png&descargar=1`} download>
-                Descargar certificado (PNG)
-              </Button>
-              <a className="ops-link cert__pdf" href={`/api/certificado/${e.entryId}?formato=pdf&descargar=1`} download>
-                También en PDF
-              </a>
-            </div>
-            <ShareActions url={url} message={share} />
-          </div>
-        ) : (
-          <p className="lede">
-            {restricted
-              ? "Para cuidar a quienes corren siendo menores de edad, mostramos solo el primer nombre y las iniciales, y el certificado se habilitará cuando la organización lo autorice."
-              : finished
-                ? "Tu certificado estará disponible cuando verifiquemos este resultado."
-                : "El certificado finisher es para quienes cruzan la meta. ¡Nos vemos en la próxima!"}
-          </p>
-        )}
-        <p className="cert__fix body-sm">
-          ¿Algo no está bien?{" "}
-          <Link className="ops-link" href={`/contacto?tipo=correccion&entrada=${e.entryId}`}>
-            Solicitar corrección
-          </Link>
-        </p>
-      </Section>
     </>
   );
 }

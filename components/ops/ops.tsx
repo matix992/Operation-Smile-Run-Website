@@ -7,6 +7,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
+import { Logo, TigoMark } from "./Logo";
 
 function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
@@ -121,33 +122,27 @@ export function Chip({ tone = "neutral", className, children }: { tone?: "neutra
 
 // --------------------------------------------------------------------- Bib
 
-const HOLES = [
-  { left: 10, top: 10 },
-  { right: 10, top: 10 },
-  { left: 10, bottom: 34 },
-  { right: 10, bottom: 34 },
-];
-
-/** Fixed artwork colours (a physical object). 5K = amarillo, 1.5K Niños = blanco. */
+/**
+ * The official OPS RUN 26' bib (dorsal): distance, smile logo and principal
+ * sponsor in the top band; the number over the speed lines; the hashtag band
+ * at the foot. 5K: white bands, yellow body. 1.5K: yellow bands, white body.
+ * Fixed colours in both themes: it is a physical object, not UI chrome.
+ * The finisher certificate (lib/certificates) is drawn from the same design.
+ */
 export function Bib({
   number,
   distance = "5K",
   variant,
   float,
   tilt,
-  event = "Carrera Operación Sonrisa",
-  meta = "29 · Noviembre · 2026 · Cochabamba",
-  sponsor = "Tigo",
   className,
 }: {
   number: string;
   distance?: string;
+  /** Body colour; defaults from the distance (5K amarillo, 1.5K blanco). */
   variant?: "amarillo" | "blanco";
   float?: boolean;
   tilt?: number;
-  event?: string;
-  meta?: string;
-  sponsor?: string;
   className?: string;
 }) {
   const white = (variant ?? (distance === "5K" ? "amarillo" : "blanco")) === "blanco";
@@ -158,37 +153,23 @@ export function Bib({
       role="img"
       aria-label={`Dorsal ${number}, distancia ${distance}`}
     >
-      {HOLES.map((s, i) => (
-        <i key={i} className="ops-bib__hole" style={s} />
-      ))}
       <div className="ops-bib__top">
-        <div>
-          <div className="ops-bib__event">{event}</div>
-          <div className="ops-bib__meta">{meta}</div>
-        </div>
-        <div className="ops-bib__sponsor">
-          Auspiciador
-          <br />
-          principal: {sponsor}
-        </div>
+        <span className="ops-bib__dist">{distance}</span>
+        <Logo className="ops-bib__logo" mono />
+        <TigoMark className="ops-bib__sponsor" />
       </div>
       <div className="ops-bib__body">
-        <div className="ops-bib__num">{number}</div>
-        <div className="ops-bib__side">
-          <div className="ops-bib__stamp">
-            <b>{distance}</b>
-            <span>DISTANCIA</span>
-          </div>
-          <div className="ops-bib__speed">
-            <i className="ops-bib__speed-1" />
-            <i className="ops-bib__speed-2" />
-            <i className="ops-bib__speed-3" />
-          </div>
-        </div>
+        <span className="ops-bib__speed">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="ops-bib__num">{number}</span>
       </div>
       <div className="ops-bib__foot">
-        <span>Organiza: PEP · Operación Sonrisa</span>
-        <span>Auspicia: Macor</span>
+        <span>#OPSRUN26</span>
+        <span className="ops-bib__line">Carrera Benéfica Cochabamba - 2026</span>
+        <span>#OPSRUN26</span>
       </div>
     </div>
   );

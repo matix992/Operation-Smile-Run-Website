@@ -59,7 +59,7 @@ describe("text normalization", () => {
   });
   it("cleans names but preserves original spelling", () => {
     expect(cleanName("  Mauricio  De La Rosa Duran ")).toBe("Mauricio De La Rosa Duran");
-    expect(cleanName("Corina Málaga ")).toBe("Corina Málaga");
+    expect(cleanName("Inés Mérida ")).toBe("Inés Mérida");
   });
   it("normalizes bibs with leading zeros", () => {
     expect(normalizeBib("0042")).toBe("42");
@@ -68,8 +68,8 @@ describe("text normalization", () => {
     expect(normalizeBib("A12")).toBeNull();
   });
   it("abbreviates restricted names to first name + initials", () => {
-    expect(restrictedDisplayName("Juana Isabel Albornoz Chao")).toBe("Juana I. A. C.");
-    expect(restrictedDisplayName("Álvaro Aruquipa")).toBe("Álvaro A.");
+    expect(restrictedDisplayName("Ana Mérida Pérez Salvatierra")).toBe("Ana M. P. S.");
+    expect(restrictedDisplayName("Álvaro Ñuflo")).toBe("Álvaro Ñ.");
   });
   it("neutralizes CSV formula injection and escapes separators", () => {
     expect(csvCell("=HYPERLINK(1)")).toBe("'=HYPERLINK(1)");

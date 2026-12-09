@@ -123,7 +123,7 @@ export default function HomePage() {
           </Col>
           <Col span={6} start={7}>
             <DuoHeadline as="h2" size="lg" serif="Corre. Llega." display="Llévatela." id="medalla-title" />
-            <p className="lede">Hecha para finishers. Tu certificado lleva tu nombre, tu tiempo oficial y tu ritmo, listo para compartir.</p>
+            <p className="lede">Hecha para finishers. Tu certificado es tu dorsal oficial con tu nombre, tu tiempo y tu ritmo: descárgalo en PDF para imprimirlo o compártelo como imagen.</p>
             <div className="medal__action">
               <Button icon="download" href="#buscar">
                 Descarga tu certificado

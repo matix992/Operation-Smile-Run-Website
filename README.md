@@ -2,7 +2,7 @@
 
 Sitio de resultados de la carrera benéfica del **Club Estudiantil Operación Sonrisa CCS** (Cochabamba, 29 de noviembre de 2026), a beneficio de la Fundación Operación Sonrisa Bolivia.
 
-Busca a un atleta por nombre o dorsal, ve su resultado, sus posiciones (general, por género y por categoría), la premiación, descarga su certificado y comparte el resultado por WhatsApp.
+Busca a un atleta por nombre o dorsal, ve su resultado, sus posiciones (general, por género y por categoría), la premiación, descarga su certificado (PDF A4) y su historia de Instagram, y comparte el resultado.
 
 > El sitio anterior (página promocional previa a la carrera, con textos de ejemplo) se conserva sin cambios en `legacy/prerace-site/`.
 
@@ -40,11 +40,12 @@ Todas las páginas, exportaciones, certificados y vistas previas sociales leen e
 |---|---|
 | `/` | Portada: buscador, primeros cinco, podios generales, el evento, organizadores |
 | `/resultados?distancia=5k&genero=damas&categoria=mayor&parcial=&q=&page=1` | Clasificación con filtros en la URL y paginación (se aceptan también los enlaces antiguos `femenino`/`mayores`) |
-| `/resultados/{entryId}` | Ficha del corredor (estática, URL estable) + imagen Open Graph = certificado |
+| `/resultados/{entryId}` | Ficha del corredor (estática, URL estable) + imagen Open Graph (el dorsal con el resultado) |
 | `/resultados/{dorsal}` | Redirige a la ficha del corredor |
 | `/premiacion?distancia=5k&genero=damas` | Podios generales y por categoría (sin doble premio) |
 | `/la-causa`, `/evento`, `/auspiciadores`, `/contacto`, `/privacidad` | La causa, el evento, auspiciadores, correcciones, privacidad |
-| `/api/certificado/{entryId}?formato=png\|pdf` (también `/resultados/{entryId}/certificado`) | Certificado finisher 1200×630 |
+| `/api/certificado/{entryId}?formato=pdf\|png[&descargar=1]` (también `/resultados/{entryId}/certificado`) | Certificado A4 horizontal: PDF vectorial (por defecto) o su vista previa PNG 1685×1191 |
+| `/api/historia/{entryId}[?descargar=1]` (también `/resultados/{entryId}/historia`) | Historia de Instagram, PNG 1080×1920 |
 | `/api/exportar?formato=csv\|pdf&…` | Exportación de la vista actual o completa |
 | `/api/contacto` | Solicitudes de contacto y corrección (validación, honeypot, token firmado, límite de frecuencia) |
 | `/api/indice-busqueda` | Índice de búsqueda estático (solo nombres públicos/abreviados) |
@@ -71,15 +72,16 @@ npm run dev                     # http://localhost:3000
 | `npm run data:import` | Importa y valida; deja una propuesta de publicación |
 | `npm run data:publish` | Publica la propuesta (con respaldo de la versión anterior) |
 | `npm run data:rollback [archivo]` | Lista o restaura versiones publicadas |
+| `npm run data:audit-exports` | Audita certificados e historias del conjunto publicado (informe sin nombres en `data/reports/export-audit.md`) |
 
 ## Variables de entorno
 
 | Variable | Uso |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | URL absoluta de producción (canonical, Open Graph, sitemap, enlace de verificación del certificado). **Obligatoria en producción.** |
+| `NEXT_PUBLIC_SITE_URL` | URL absoluta de producción (canonical, Open Graph, sitemap, enlace de verificación del certificado). **Obligatoria en producción.** En Vercel, si falta, se usa el dominio de producción (`VERCEL_PROJECT_PRODUCTION_URL`); fuera de Vercel la compilación avisa y las URL apuntarían a `http://localhost:3000`. |
 | `CONTACT_DELIVERY` | `none` (por defecto: el formulario se oculta), `webhook` o `file` |
 | `CONTACT_WEBHOOK_URL` / `CONTACT_WEBHOOK_SECRET` | Destino de las solicitudes (Make, Zapier, n8n, Slack…) y secreto opcional (cabecera `X-Webhook-Secret`) |
-| `CONTACT_FORM_SECRET` | Firma del token anti-spam del formulario. Use una cadena aleatoria larga. |
+| `CONTACT_FORM_SECRET` | Firma del token anti-spam del formulario. Use una cadena aleatoria larga. **En producción, sin este secreto el formulario queda desactivado** aunque `CONTACT_DELIVERY` esté configurado (el secreto de desarrollo es público). |
 
 `file` guarda cada solicitud en `data/private/requests/` y solo sirve en local o en un servidor propio (no en Vercel).
 
@@ -132,12 +134,38 @@ Si una planilla corregida cambia un dorsal en origen, agregue un alias en `data/
 ## Privacidad
 
 - Nunca se publican fechas de nacimiento, documentos, teléfonos, correos ni datos médicos; las planillas originales no se despliegan.
-- **Menores de edad:** la categoría Juvenil (15–19) puede incluir menores. Mientras `PRIVACY.minorsPublicationAuthorized` sea `false`, se muestra solo primer nombre + iniciales, sin club, sin vista previa social personalizada, sin certificado descargable y sin indexación. El nombre completo no existe en el conjunto público ni en el índice de búsqueda.
+- **Menores de edad:** la categoría Juvenil (15–19) puede incluir menores. Mientras `PRIVACY.minorsPublicationAuthorized` sea `false`, se muestra solo primer nombre + iniciales, sin club, sin vista previa social personalizada, sin certificado ni historia descargables y sin indexación. `PRIVACY.minorsExportsWithInitials` (por defecto `false`, solo con autorización escrita) habilitaría certificado e historia con primer nombre e iniciales. El nombre completo no existe en el conjunto público ni en el índice de búsqueda.
 - Las páginas individuales tienen `noindex` y no aparecen en el sitemap mientras `indexAthletePages` sea `false`.
 
-## Certificados
+## Certificados e historias de Instagram
 
-`lib/certificates/certificate.tsx` genera el PNG (1200×630, el diseño `Certificate` del sistema; variante Amarillo para podios) con `next/og` y el PDF con `pdf-lib`. Usa Barlow Condensed, Instrument Serif e Inter (licencia OFL, en `assets/fonts/`) y toma los colores de `design-system/tokens/tokens.json`. Es también la imagen para compartir de cada ficha. Solo se emite para corredores identificados, públicos y con estado «Finalizó».
+En la ficha de cada corredor, la sección **«Tu logro, para siempre»** ofrece:
+
+- **Tu certificado:** PDF A4 horizontal (297 × 210 mm, una página, vectorial, fuentes incrustadas), «Certificado de participación» o «Certificado de podio» con la insignia 1°/2°/3° (oro, plata, bronce). Vista previa y vista ampliada.
+- **Comparte tu logro:** historia de Instagram de 1080 × 1920 (PNG opaco), con el recorrido de la distancia, el dorsal, el tiempo, el ritmo y los puestos. Se comparte con el menú nativo del dispositivo (Web Share API con archivos, solo donde `navigator.canShare({ files })` lo permite) o se descarga; si el navegador no permite compartir archivos se muestran los pasos para subirla a mano y un enlace a Instagram.
+
+**Diseño:** `EXAMPLES/` es la referencia visual. `lib/certificates/certificate-a4.ts` y `story.ts` calculan el diseño (primitivas con posiciones absolutas, medidas con fontkit); `render-pdf.ts` (pdf-lib) y `render-satori.tsx` (`next/og`) los dibujan, así que PDF y PNG coinciden. Dorsal: `bib.ts` (1 a 4 dígitos); insignia: `badge.ts`. Fuentes OFL en `assets/fonts/` (Barlow Condensed, Instrument Serif, Montserrat). Logotipos y recorrido 5K: trazos vectoriales en `lib/brand/artwork.ts`, generados con `scripts/brand/trace_artwork.py` (no editar a mano).
+
+**Datos:** `lib/exports/model.ts` arma y valida (zod) los datos de cada exporte a partir del conjunto publicado; nada viene del navegador. Reglas:
+
+- Solo corredores con estado «Finalizó», públicos y con resultado completo. «No largó», «No finalizó», «Descalificado», pendientes, anónimos y menores (salvo autorización) ven un mensaje en lugar de los botones.
+- El podio sale de la **premiación publicada** (con la regla sin doble premio), no del puesto de categoría: quien ganó la general no recibe además el podio de su categoría. Los podios retenidos no se imprimen.
+- «Resultado provisional» aparece mientras `EVENT.publicationStatus` no sea `official` o el podio no esté confirmado.
+- «Llegada» es la hora de reloj (largada + tiempo de pistola); si falta un dato, se omite.
+- Nombres de archivo: `Certificado_OPSRUN26_Dorsal-132.pdf`, `Certificado_Podio_1_OPSRUN26_Dorsal-275.pdf`, `Historia_OPSRUN26_Dorsal-132.png`, `Historia_Podio_N_OPSRUN26_Dorsal-…png` (solo el dorsal, nunca el nombre).
+
+**Caché:** clave `evento:participante:versión del dataset:huella del resultado:versión de plantilla:formato` (LRU en memoria) y `ETag`; con `?v={huella}` la respuesta es inmutable. Cada respuesta lleva `X-Export-Entry` y `X-Export-Fingerprint`, y la página descarta cualquier archivo que no sea del corredor y la versión que muestra. Al corregir un resultado cambia la huella y se regeneran los archivos. Cambiar el diseño exige subir `EXPORT_TEMPLATE_VERSION`.
+
+**Auditoría:** `npm run data:audit-exports` revisa todo el conjunto publicado (variantes por distancia, motivos de exclusión, empates, diferencias entre puesto y premio, datos faltantes) y escribe `data/reports/export-audit.md` sin nombres. Termina con error si un finalizador publicado no puede exportarse por datos incompletos.
+
+**Auditoría completa (antes de anunciar las descargas):**
+
+1. `npm run audit:results` — conciliación **independiente** con la planilla oficial: vuelve a leer el XLSX con un lector propio (Python, sin dependencias ni código de la app), recalcula tiempos, ritmo, puestos general / por género / por categoría, totales y podios (con la regla configurada y con «puesto de categoría 1–3») y los compara registro por registro con `data/public/results.json`. Escribe en `audit/` (excluida de Git): `results_reconciliation.csv`, `podium_verification.csv`, `unresolved_records.csv` y `results_summary.json`, solo con dorsales e IDs. Termina con error si un valor publicado no coincide con la planilla.
+2. `npm run build && npx next start -p 3100` y, en otra terminal, `npm run audit:exports` (opciones: `--base <url>`, `--concurrency 4`, `--save`). Pide a las **rutas reales** el PDF, la vista previa y la historia de **cada** corredor elegible y valida los archivos: PDF de una página A4 horizontal con el texto del corredor (nombre, tiempo, ritmo, puestos y totales, dorsal, categoría, insignia, aviso provisional) y sin nombres ajenos; PNG de 1080 × 1920 opaco; nombres de archivo y cabeceras. Los no elegibles deben recibir 403. Escribe `audit/export_coverage.csv` y `.json`; con `--save`, los archivos en `audit/exports/`. Termina con error si un solo corredor falla.
+
+**Pruebas:** `npx vitest run tests/unit/exports-model.test.ts` (reglas), `tests/integration/certificate.test.ts` (diseño de todos los corredores elegibles dentro de la página; PDF y PNG reales) y `tests/integration/exports-render.test.ts` (variantes de muestra: `EXPORT_OUT=<carpeta>` guarda los archivos para revisarlos).
+
+La imagen para compartir de cada ficha (Open Graph, 1200×630) sigue siendo el dorsal con el resultado (`lib/certificates/scene.ts`).
 
 ## Despliegue (Vercel recomendado)
 
@@ -156,3 +184,9 @@ Si una planilla corregida cambia un dorsal en origen, agregue un alias en `data/
 - **Cifras de la causa:** porcentaje donado, Bs recaudados y cirugías (`CAUSE` en `config/event.ts`) no se muestran hasta que la organización los confirme.
 - **Fotos:** espacios neutros con el tratamiento duotono hasta recibir fotos (sin rostros de niños sin consentimiento escrito).
 - El límite de frecuencia del formulario es en memoria (por instancia); se complementa con honeypot y token firmado.
+- **Recorrido 1.5K:** no hay un recorrido oficial legible. La historia del 1.5K usa un panel sin mapa (cuadrícula, salida/meta y la distancia), nunca el recorrido del 5K. El recorrido 5K se trazó de la referencia de `EXAMPLES/` (coincide con la publicación «el RECORRIDO»).
+- **Logotipos PEP y Macor:** solo existen en `EXAMPLES/`, de donde se trazaron (resolución limitada). Reemplazar por los archivos oficiales cuando lleguen y regenerar `lib/brand/artwork.ts`.
+- **Instagram:** la web no puede abrir el editor de historias de Instagram con la imagen ya cargada (Meta solo lo admite desde apps nativas con un App ID). El sitio usa el menú de compartir del dispositivo, la descarga y un enlace simple a Instagram. Que Instagram aparezca en ese menú depende del dispositivo.
+- **Regla de premiación (pendiente de la organización):** con `allowMultipleAwards: false` (sin doble premio) los podios de Juvenil Varones, Mayor Damas, Master Damas y Master Varones no coinciden con los puestos 1–3 de categoría, y el certificado puede mostrar, por ejemplo, «1° Master Damas» junto a «categoría 2 de 17». Si la organización premia por puesto de categoría, poner `allowMultipleAwards: true` en `config/event.ts`, `npm run data:import`, `npm run data:publish -- --note "…"` y volver a auditar (`audit:results`, `audit:exports`).
+- **Revisión de datos de la planilla:** ver `audit/unresolved_records.csv` (dorsales 1 y 4 sin atleta; tiempo chip del dorsal 275 calculado con una fórmula; sexo registrado del dorsal 252, que recibe un podio de Mayor Damas; columna Puesto que no sigue el orden de tiempo, sin efecto en los podios).
+- **Menores en podio:** 8 ganadores de podio son menores; no tienen certificado ni historia hasta que la organización autorice `PRIVACY.minorsExportsWithInitials` (o `minorsPublicationAuthorized`).

@@ -19,7 +19,10 @@
     "data:publish": "tsx scripts/publish.ts",
     "data:rollback": "tsx scripts/rollback.ts",
     "check": "npm run typecheck && npm run lint && npm test",
-    "data:sample": "tsx scripts/sample-data.ts"
+    "data:sample": "tsx scripts/sample-data.ts",
+    "data:audit-exports": "tsx scripts/export-audit.ts",
+    "audit:results": "python3 -I scripts/audit/reconcile_results.py",
+    "audit:exports": "tsx scripts/audit/export-coverage.ts"
   },
   "dependencies": {
     "@pdf-lib/fontkit": "^1.1.1",

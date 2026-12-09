@@ -12,7 +12,7 @@ export declare function DuoHeadline(props: DuoHeadlineProps): React.ReactElement
 export interface ChipProps { tone?: 'neutral' | 'brand' | 'outline' | 'danger' | 'date'; children?: React.ReactNode }
 export declare function Chip(props: ChipProps): React.ReactElement;
 
-export interface BibProps { number: string | number; distance?: '5K' | '1.5K' | string; variant?: 'amarillo' | 'blanco'; float?: boolean; tilt?: number; event?: string; meta?: string; sponsor?: string }
+export interface BibProps { number: string | number; distance?: '5K' | '1.5K' | string; variant?: 'amarillo' | 'blanco'; float?: boolean; tilt?: number; /** URL of the one-colour logo (public/brand/ops-run-26-negro.svg). */ logo?: string; /** URL of the sponsor mark (public/brand/tigo-negro.svg). */ sponsorLogo?: string }
 export declare function Bib(props: BibProps): React.ReactElement;
 
 export interface SiteHeaderProps { current?: string; logo?: string; homeHref?: string; links?: { label: string; href: string }[] }

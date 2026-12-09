@@ -1,4 +1,13 @@
-# macOS
+.env
+.env.*
+!.env.example
+dist/
+build/
+.next/
+.DS_Store
+.netlify/
+.vercel/
+*.log# macOS
 .DS_Store
 
 # Editors
@@ -29,3 +38,36 @@ Results 5km/
 data/raw/
 data/private/
 qa-shots/
+
+# Audit outputs (npm run audit:results / audit:exports): reports and, with
+# --save, every runner's generated PDF/PNG. Regenerable; keep out of Git.
+/audit/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python bytecode (scripts/audit, scripts/brand)
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+.next/
+.DS_Store
+.netlify/
+.vercel/
+*.log
+
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+.next/
+.DS_Store
+.netlify/
+.vercel/
+*.log

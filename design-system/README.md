@@ -96,7 +96,7 @@ There are three voices. The faces are free Google Fonts chosen to match the post
 
 ## 7. Iconography and marks
 
-- **Logo:** the *OPS RUN 26'* smile mark (a curved smile with the text "OPS RUN 26'" and two short strokes for eyes). Several versions exist (see the "Ideas de logo" and "Logos · Carrera Benéfica" boards in *Referencias IG*). **The final logo file has not been supplied yet.** Until the SVG is delivered, set the event name in `display-sm` and do not redraw the mark.
+- **Logo:** the *OPS RUN 26'* smile mark (a curved smile with the text "OPS RUN 26'" and two short strokes for eyes). The final logo was supplied in December 2026 and vectorised from the organizer's artwork: `public/brand/ops-run-26.svg` (amarillo mark, blanco lettering, for dark grounds) and `ops-run-26-negro.svg` (one colour). In the app it is drawn from `lib/brand/logos.ts` through the `Logo` component (`components/ops/Logo.tsx`), in brand colours on Noche and in one colour (`.ops-logo--mono`) on Crema and on the bib. It appears in the header, the footer, the bib, the certificate and the Open Graph images. Never redraw or recolour it beyond these two versions.
 - **Icons:** 24px line icons with a 2px stroke, rounded caps, drawn in `currentColor`. The set is: search, chevron, arrow-up-right (to runner page), download, share, WhatsApp, flag (finish), runner, map-pin, clock and medal. Use one family (for example Lucide) and do not mix styles.
 - **Laurel:** the yellow laurel with the place number marks podium places (1st–3rd), as in the medal and results posts.
 

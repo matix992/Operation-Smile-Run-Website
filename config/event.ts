@@ -159,6 +159,13 @@ export interface PrivacyConfig {
   restrictedCategories: CategoryId[];
   /** Set to true only after the organizer confirms authorization for minors. */
   minorsPublicationAuthorized: boolean;
+  /**
+   * While minors' names stay restricted, allow them to download their own
+   * certificate and Instagram Story showing only the restricted name (first
+   * name + initials, as on the public page). Set to true only with written
+   * organizer confirmation; applied at publish time (data:import → data:publish).
+   */
+  minorsExportsWithInitials?: boolean;
   /** Allow search engines to index individual athlete pages. */
   indexAthletePages: boolean;
 }
@@ -166,11 +173,21 @@ export interface PrivacyConfig {
 export const PRIVACY: PrivacyConfig = {
   restrictedCategories: ["juvenil", "ninos"],
   minorsPublicationAuthorized: false,
+  minorsExportsWithInitials: false,
   indexAthletePages: false,
 };
 
 export const SITE = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  /**
+   * Absolute site URL (canonical, Open Graph, sitemap). Set NEXT_PUBLIC_SITE_URL
+   * for production; on Vercel the production domain is used when it is missing,
+   * so links never point at localhost. Read on the server only (pages pass the
+   * built URLs down as props).
+   */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   locale: "es-BO",
   defaultPageSize: 50,
   pageSizes: [25, 50, 100],

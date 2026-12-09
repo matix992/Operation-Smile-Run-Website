@@ -20,8 +20,17 @@ export const CORRECTION_TYPES = {
 
 export type DeliveryMode = "none" | "webhook" | "file";
 
+let warnedNoSecret = false;
+
 export function deliveryMode(): DeliveryMode {
   const m = process.env.CONTACT_DELIVERY;
+  // Without its own secret the anti-spam token would be signed with the public
+  // development fallback (anyone could forge it): keep the form off in production.
+  if (process.env.NODE_ENV === "production" && !process.env.CONTACT_FORM_SECRET && (m === "webhook" || m === "file")) {
+    if (!warnedNoSecret) console.warn("[contacto] CONTACT_FORM_SECRET no está definida: el formulario queda desactivado.");
+    warnedNoSecret = true;
+    return "none";
+  }
   if (m === "webhook" && process.env.CONTACT_WEBHOOK_URL) return "webhook";
   if (m === "file") return "file";
   return "none";

@@ -5,6 +5,7 @@ import "@/design-system/components/ops-run.css";
 import "@/styles/app.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { LogoSprite } from "@/components/ops/LogoSprite";
 import { EVENT, SITE } from "@/config/event";
 import { color } from "@/lib/brand/tokens";
 
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es-BO" data-theme="noche" className={`${display.variable} ${serif.variable} ${sans.variable}`}>
       <body>
+        <LogoSprite />
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>

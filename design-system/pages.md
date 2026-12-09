@@ -62,12 +62,12 @@ The website's structure, page by page and section by section. Each block lists i
 | 3 | **Finish card** | Tiempo oficial at `num-hero` in `accent`, then Tiempo chip, Ritmo and Distancia. A status `Chip` "Finalizó" and a "Cruzaste la meta a las 07:28" line. |
 | 4 | **Ranking** | Three `RankBox`es: General "12 de 325", Damas "3 de 137", Categoría "1 de 48". Each links to the filtered table. |
 | 5 | **Parciales** | `SplitsTable`: Parcial · Distancia · Hora · Tiempo · Ritmo · Puesto. Missed splits show "—" and the note "Sin lectura". |
-| 6 | **Certificado** | A `Certificate` preview with the "Descargar certificado (PNG)" primary button and "Compartir" (WhatsApp first, then Facebook, then copy link). |
+| 6 | **Tu logro, para siempre** | Right after the ranking. Two cards on `surface-raised`: **Tu certificado** (A4 preview, "Certificado de podio · 1.° …" outline chip for winners, primary "Descargar certificado" = the screen's yellow element, secondary "Ver certificado") and **Comparte tu logro** (9:16 Story preview, secondary "Compartir historia" where the browser can share files, "Descargar historia", and otherwise the four manual steps with "Abrir Instagram"). Previews open in a modal dialog. Then "Comparte el enlace de tu resultado" (WhatsApp first, then Facebook, then copy link). Ineligible results show their reason instead. |
 | 7 | **Corrección** | "¿Algo no está bien? Solicitar corrección" link, which opens the contact form pre-filled with the bib. |
 
 **Mobile:** blocks stack in the same order, the bib shows at 50% next to the name, and the share buttons become a sticky bottom bar.
 
-**Share preview (Open Graph):** a 1200×630 image built like the certificate: name, time, distance and the event mark.
+**Share preview (Open Graph):** a 1200×630 image: the bib with name, time, distance and the event mark.
 
 ---
 

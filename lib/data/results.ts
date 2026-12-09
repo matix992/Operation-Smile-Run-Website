@@ -2,6 +2,7 @@ import "server-only";
 import published from "@/data/public/results.json";
 import sample from "@/data/sample/results.json";
 import { divisionFromSlug, getRaceConfig, RACES, SITE, type RaceConfig } from "@/config/event";
+import { finishClockFrom } from "@/lib/formatting/dates";
 import { formatDuration } from "@/lib/formatting/time";
 import { normalizeBib } from "@/lib/formatting/text";
 import { searchRecords, type SearchRecord } from "@/lib/search/search";
@@ -65,13 +66,7 @@ export function splitOf(e: PublicEntry, splitId: string | null | undefined): Spl
 
 /** Local wall time the runner crossed the finish: recorded start + official (gun) time. "07:28". */
 export function finishClock(e: PublicEntry): string | null {
-  const start = DATA.races.find((r) => r.raceId === e.raceId)?.startTimeLocal;
-  if (!start || e.gunTimeMs == null) return null;
-  const [h, m, s] = start.split(":").map(Number) as [number, number, number];
-  const total = Math.round((h * 3600 + m * 60 + (s || 0)) + e.gunTimeMs / 1000);
-  const hh = Math.floor(total / 3600) % 24;
-  const mm = Math.floor((total % 3600) / 60);
-  return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  return finishClockFrom(DATA.races.find((r) => r.raceId === e.raceId)?.startTimeLocal, e.gunTimeMs);
 }
 
 /** Started ("largaron") and finished ("finalizaron") counts for the RaceCard. */

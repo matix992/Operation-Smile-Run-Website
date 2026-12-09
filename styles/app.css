@@ -112,6 +112,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------------------------------------------------------------- Footer */
 .site-footer { background: var(--surface-sunken); color: var(--ink); padding-block: var(--space-16) var(--space-12); }
 .site-footer .ops-sponsors { padding: 0; background: transparent; }
+.site-footer__brand { display: inline-block; margin-bottom: var(--space-12); border-radius: var(--radius-sm); }
+.site-footer__logo { width: 176px; }
 .site-footer__row { display: grid; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--line); }
 .site-footer__links { display: flex; flex-wrap: wrap; column-gap: var(--space-6); }
 .site-footer__links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 14px; text-decoration: none; }
@@ -124,7 +126,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ops-num--cell { font-size: 20px; font-weight: 700; }
 .ops-num--split { font-size: 18px; }
 .ops-num--bold { font-weight: 700; }
-.ops-bib__speed-1 { width: 56px; } .ops-bib__speed-2 { width: 40px; } .ops-bib__speed-3 { width: 24px; }
 .ops-rank__link { font-size: 14px; margin-top: var(--space-1); min-height: 44px; display: inline-flex; align-items: center; }
 .ops-podium__name { font-size: 18px; line-height: 22px; margin-top: var(--space-1); }
 .ops-podium__name a, .ops-top5__item a { color: inherit; text-decoration: none; }
@@ -280,24 +281,57 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .ranks { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Certificate section (Crema) */
-.cert__body { display: grid; gap: var(--space-8); margin-top: var(--space-12); }
-.cert__img { width: 100%; max-width: 960px; height: auto; border-radius: var(--radius-sm); outline: 1px solid var(--line); }
-.cert__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
-.cert__pdf { display: inline-flex; align-items: center; min-height: 44px; }
+/* "Tu logro, para siempre": certificate and Instagram Story (components/exports/ExportSection.tsx) */
+.cert__lede { margin-bottom: var(--space-8); }
+.cert__link { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-top: var(--space-12); }
+.logro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.logro__note { color: var(--ink-muted); max-width: var(--measure); }
+.logro__cards { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.logro__card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-content: start; padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-raised); min-width: 0; }
+.logro__text { display: grid; gap: var(--space-2); justify-items: start; }
+.logro__title { margin: 0; }
+.logro__podium { margin-block: var(--space-1); max-width: 100%; height: auto; min-height: 24px; padding-block: var(--space-1); line-height: 1.3; white-space: normal; }
+.logro__preview { display: block; width: 100%; padding: 0; border: 0; background: var(--surface-sunken); border-radius: var(--radius-sm); cursor: zoom-in; overflow: hidden; }
+.logro__preview img { display: block; width: 100%; height: auto; transition: opacity var(--duration-base) var(--ease-out); }
+.logro__preview.is-loading img { opacity: 0; }
+.logro__preview--certificado { aspect-ratio: 1685 / 1191; }
+.logro__preview--historia { aspect-ratio: 1080 / 1920; max-width: 280px; justify-self: center; }
+.logro__preview--failed { display: grid; place-content: center; justify-items: center; gap: var(--space-3); padding: var(--space-6); cursor: default; text-align: center; }
+.logro__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.logro__actions .ops-btn[aria-disabled="true"] { opacity: .7; cursor: progress; }
+.logro__status { min-height: 20px; color: var(--ink-muted); }
+.logro__status:empty { display: none; }
+.logro__status--error { color: var(--danger-text); }
+.logro__fallback { display: grid; gap: var(--space-3); justify-items: start; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.logro__steps { display: grid; gap: var(--space-1); padding-left: var(--space-6); list-style: decimal; color: var(--ink-muted); }
+.logro__fallback .ops-btn--ghost { min-height: 44px; padding-inline: 0; }
+.logro__hint { padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.logro__dialog { width: min(1100px, calc(100vw - 2 * var(--space-4))); max-width: none; max-height: calc(100dvh - 2 * var(--space-4)); padding: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+.logro__dialog--tall { width: min(480px, calc(100vw - 2 * var(--space-4))); }
+.logro__dialog::backdrop { background: var(--negro); opacity: .8; }
+.logro__dialog-body { display: grid; gap: var(--space-4); padding: var(--space-4) var(--space-6) var(--space-6); }
+.logro__dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.logro__close { width: 44px; height: 44px; padding: 0; text-decoration: none; }
+.logro__dialog-img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 220px); object-fit: contain; border-radius: var(--radius-sm); background: var(--surface-sunken); }
+@media (prefers-reduced-motion: reduce) { .logro__preview img { transition: none; } }
+@media (max-width: 1023px) {
+  .logro__cards { grid-template-columns: minmax(0, 1fr); }
+}
 .cert__fix { margin-top: var(--space-12); }
 .cert__fix .ops-link { display: inline-flex; align-items: center; min-height: 44px; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .share__note { color: var(--ink-muted); }
 @media (max-width: 759px) {
-  .cert__body { grid-template-columns: minmax(0, 1fr); }
   .share { position: sticky; bottom: 0; z-index: var(--z-sticky); padding-block: var(--space-3); background: var(--surface); border-top: 1px solid var(--line); flex-wrap: nowrap; }
   .share .ops-btn { flex: 1 1 0; min-width: 0; padding-inline: var(--space-3); letter-spacing: .04em; }
   .share .ops-btn span { overflow: hidden; text-overflow: ellipsis; }
   .share .ops-btn--ghost { flex: 0 0 auto; position: relative; width: 44px; padding: 0; }
   .share .ops-btn--ghost span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .share__note:empty { display: none; }
-  .cert__actions .ops-btn { width: 100%; }
+  .logro__card { padding: var(--space-4); }
+  .logro__actions .ops-btn { width: 100%; }
+  .logro__fallback .ops-btn--ghost { width: auto; }
+  .logro__dialog-body { padding: var(--space-3) var(--space-4) var(--space-4); }
 }
 
 /* Home */
@@ -306,6 +340,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero__lede { margin-top: var(--space-8); }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-8); }
 .hero__bib { display: flex; justify-content: center; }
+.hero__bib .ops-bib, .runner__bib .ops-bib { width: 420px; }
 .search-band.l-section { padding-block: var(--space-12); }
 .search-band__inner { max-width: calc(var(--container-max) * 8 / 12); }
 .search-band .ops-search { max-width: none; }
@@ -409,3 +444,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* /auspiciadores already shows the strip: the footer does not repeat it there. */
 body:has(.sponsors-page) .site-footer .ops-sponsors { display: none; }
 body:has(.sponsors-page) .site-footer__row { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Very narrow phones (320–399 px): long uppercase button labels wrap instead of
+   widening the page, and the awards tabs share the width. */
+@media (max-width: 399px) {
+  main .ops-btn:not(.share .ops-btn) { max-width: 100%; height: auto; min-height: 48px; padding-block: var(--space-2); white-space: normal; text-align: center; line-height: 1.2; }
+  .tabs { display: flex; max-width: 100%; }
+  .tabs a { flex: 1 1 0; justify-content: center; min-width: 0; padding: 0 var(--space-3); }
+}

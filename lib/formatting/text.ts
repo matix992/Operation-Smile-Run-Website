@@ -34,7 +34,7 @@ export function normalizeBib(input: string | number | null | undefined): string 
 
 /**
  * Restricted display name: first word + initials of the rest.
- * "Juana Isabel Albornoz Chao" -> "Juana I. A. C."
+ * "Ana Mérida Pérez Salvatierra" -> "Ana M. P. S." (fictitious example)
  */
 export function restrictedDisplayName(fullName: string): string {
   const parts = cleanName(fullName).split(" ").filter(Boolean);
