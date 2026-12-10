@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PRIVACY } from "@/config/event";
 import { facetCounts, getEntry, getAwardGroups, getProfileEntries, pageOf, parseResultsQuery, queryResults, resultsHref, searchIndex, topFinishers } from "@/lib/data/results";
 import { checkFormToken, ContactRequest, formToken, rateLimited, sanitize } from "@/lib/contact/contact";
 import { containsWord, isInitialsOnly, restrictedSurnames } from "@/tests/fixtures/restricted-names";
@@ -53,9 +54,16 @@ describe("published dataset access", () => {
     for (const e of getProfileEntries().filter((x) => x.visibility === "restricted")) expect(isInitialsOnly(e.displayName!)).toBe(true);
   });
 
-  it("only issues certificates to verified public finishers", () => {
+  it("only issues certificates to finishers allowed by the privacy policy", () => {
     for (const e of getProfileEntries()) {
-      if (e.certificateAvailable) expect(e.visibility === "public" && e.status === "FINISHED").toBe(true);
+      if (!e.certificateAvailable) continue;
+      expect(e.status).toBe("FINISHED");
+      if (e.visibility === "restricted") {
+        expect(PRIVACY.minorsExportsWithInitials).toBe(true);
+        expect(isInitialsOnly(e.displayName ?? "")).toBe(true);
+      } else {
+        expect(e.visibility).toBe("public");
+      }
     }
     expect(getAwardGroups("5k").every((g) => g.podium.length === 3)).toBe(true);
   });

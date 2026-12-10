@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "3b24e74d532c",
+  "version": "46628c398169",
   "generatedAt": "2026-11-29T14:57:31Z",
   "sourceChecksums": {
     "data/raw/5k/CARRERA BENEFICA RESULTADOS.xlsx": "3d820ca518859c64951cf19778830e9156b8c49034c43333fa64f630633dec46"
@@ -73,7 +73,7 @@
         }
       ],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -108,7 +108,7 @@
         }
       ],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -318,7 +318,7 @@
         }
       ],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -696,7 +696,7 @@
         }
       ],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -882,7 +882,7 @@
         }
       ],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -917,7 +917,7 @@
         }
       ],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -1115,7 +1115,7 @@
       "averageSpeedKmh": 11.704020916385824,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -1144,7 +1144,7 @@
       "averageSpeedKmh": 11.560782742063523,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -1440,7 +1440,7 @@
       "averageSpeedKmh": 11.223393542682878,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -1585,7 +1585,7 @@
       "averageSpeedKmh": 11.02236744531528,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -1649,7 +1649,7 @@
         }
       ],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -1771,7 +1771,7 @@
       "averageSpeedKmh": 10.79053885553147,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -1922,7 +1922,7 @@
         }
       ],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -2038,7 +2038,7 @@
       "averageSpeedKmh": 10.583254938852305,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -2067,7 +2067,7 @@
       "averageSpeedKmh": 10.508819526787857,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -2415,7 +2415,7 @@
       "averageSpeedKmh": 9.902204725882218,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -2502,7 +2502,7 @@
       "averageSpeedKmh": 9.854935351624093,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -2676,7 +2676,7 @@
       "averageSpeedKmh": 9.521613003561082,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -2705,7 +2705,7 @@
       "averageSpeedKmh": 9.438196591342866,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -2734,7 +2734,7 @@
       "averageSpeedKmh": 9.446438692612885,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -2763,7 +2763,7 @@
       "averageSpeedKmh": 9.515255862587018,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3169,7 +3169,7 @@
       "averageSpeedKmh": 9.095162687196133,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3314,7 +3314,7 @@
       "averageSpeedKmh": 9.011918261901364,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3401,7 +3401,7 @@
       "averageSpeedKmh": 8.928000142848003,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3430,7 +3430,7 @@
       "averageSpeedKmh": 8.937562190536909,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3517,7 +3517,7 @@
       "averageSpeedKmh": 8.844921982874265,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3633,7 +3633,7 @@
       "averageSpeedKmh": 8.396885315340363,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3662,7 +3662,7 @@
       "averageSpeedKmh": 8.357411189737842,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3720,7 +3720,7 @@
       "averageSpeedKmh": 8.306701893235806,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3778,7 +3778,7 @@
       "averageSpeedKmh": 8.167565779532897,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3836,7 +3836,7 @@
       "averageSpeedKmh": 8.16435018349377,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3894,7 +3894,7 @@
       "averageSpeedKmh": 8.086296961169602,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -3952,7 +3952,7 @@
       "averageSpeedKmh": 8.006547576684934,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -4184,7 +4184,7 @@
       "averageSpeedKmh": 7.358472054158354,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -4213,7 +4213,7 @@
       "averageSpeedKmh": 7.358472054158354,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -4300,7 +4300,7 @@
       "averageSpeedKmh": 6.782685762690405,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },
@@ -4329,7 +4329,7 @@
       "averageSpeedKmh": 6.583148456580844,
       "awards": [],
       "profileAvailable": true,
-      "certificateAvailable": false,
+      "certificateAvailable": true,
       "socialPreviewAllowed": false,
       "indexable": false
     },

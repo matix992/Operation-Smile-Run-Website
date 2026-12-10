@@ -1,7 +1,7 @@
 # Auditoría de certificados e historias
 
-Dataset `3b24e74d532c` (generado 2026-11-29T14:57:31Z). Sin nombres: solo dorsales y conteos.
-Privacidad: menores no autorizados; exportes con iniciales para menores: no.
+Dataset `46628c398169` (generado 2026-11-29T14:57:31Z). Sin nombres: solo dorsales y conteos.
+Privacidad: menores no autorizados; exportes con iniciales para menores: sí.
 
 ## 1.5K
 
@@ -18,14 +18,14 @@ Sin recorrido oficial: la historia usa el panel sin mapa (cuadrícula, salida y 
 
 | Variante | Cantidad | Dorsales |
 |---|---|---|
-| Participación | 91 | — |
-| Podio 1° (general) | 1 | 137 |
-| Podio 1° (categoría) | 4 | 101, 126, 173, 250 |
-| Podio 2° (general) | 1 | 139 |
-| Podio 2° (categoría) | 4 | 123, 176, 252, 187 |
+| Participación | 120 | — |
+| Podio 1° (general) | 2 | 275, 137 |
+| Podio 1° (categoría) | 6 | 101, 264, 126, 173, 286, 250 |
+| Podio 2° (general) | 2 | 251, 139 |
+| Podio 2° (categoría) | 6 | 123, 276, 176, 252, 187, 282 |
 | Podio 3° (general) | 2 | 170, 127 |
-| Podio 3° (categoría) | 4 | 100, 128, 178, 192 |
-| **Total** | 107 |  |
+| Podio 3° (categoría) | 6 | 100, 266, 128, 178, 192, 289 |
+| **Total** | 144 |  |
 
 Estado de los resultados en los exportes: provisional («Resultado provisional»).
 
@@ -33,7 +33,6 @@ Estado de los resultados en los exportes: provisional («Resultado provisional»
 
 | Motivo | Cantidad | Dorsales |
 |---|---|---|
-| Menor de edad (privacidad) | 37 | (no se listan) |
 | Anónimo (sin inscripción verificada) | 2 | 1, 4 |
 
 ### Anomalías para revisión de la organización

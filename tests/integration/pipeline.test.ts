@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { PRIVACY } from "@/config/event";
 import { runPipeline, type SourceSpec } from "@/lib/ingest/pipeline";
 import { buildPublicDataset } from "@/lib/privacy/publish";
 import { resultsCsv } from "@/lib/export/results-export";
@@ -99,13 +100,14 @@ describe("import pipeline (synthetic fixture)", () => {
     expect(codes).toContain("INVALID_TIME");
   });
 
-  it("applies the privacy policy: restricted names never reach the public dataset", () => {
+  it.each([false, true])("applies the privacy policy: restricted names never reach the public dataset (initials exports: %s)", (minorsExportsWithInitials) => {
     const out = run();
-    const ds = PublicDataset.parse(buildPublicDataset({ ranked: out.ranked, awards: out.awards, races: out.races, checksums: out.checksums, generatedAt: "x" }));
+    const privacy = { ...PRIVACY, minorsPublicationAuthorized: false, minorsExportsWithInitials };
+    const ds = PublicDataset.parse(buildPublicDataset({ ranked: out.ranked, awards: out.awards, races: out.races, checksums: out.checksums, generatedAt: "x", privacy }));
     const json = JSON.stringify(ds);
     expect(json).not.toContain("Carla Prueba");
     const carla = ds.entries.find((e) => e.bib === "9")!;
-    expect(carla).toMatchObject({ displayName: "Carla P.", visibility: "restricted", certificateAvailable: false, socialPreviewAllowed: false, indexable: false, club: null });
+    expect(carla).toMatchObject({ displayName: "Carla P.", visibility: "restricted", certificateAvailable: minorsExportsWithInitials, socialPreviewAllowed: false, indexable: false, club: null });
     const anon = ds.entries.find((e) => e.bib === "10")!;
     expect(anon).toMatchObject({ displayName: null, profileAvailable: false, certificateAvailable: false });
     const ana = ds.entries.find((e) => e.bib === "7")!;

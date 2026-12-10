@@ -43,3 +43,13 @@ Anterior: 90d36bc7784d
   ~ 5k-d6czkg dorsal 289: premios
 ```
 
+## 2026-12-09T15:44:44.817Z — versión 46628c398169
+
+Motivo: Certificados e historias con iniciales para menores (minorsExportsWithInitials)
+
+Anterior: 3b24e74d532c
+
+```
+  Solo cambian metadatos.
+```
+

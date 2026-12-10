@@ -1,6 +1,6 @@
 # Informe de validación de datos
 
-Generado: 2026-11-29T14:57:31Z · Versión de datos públicos: `3b24e74d532c`
+Generado: 2026-11-29T14:57:31Z · Versión de datos públicos: `46628c398169`
 
 > Versión pública: los atletas se identifican por dorsal y entryId.
 

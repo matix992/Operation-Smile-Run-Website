@@ -2,6 +2,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
+import { PRIVACY } from "@/config/event";
+import { isInitialsOnly } from "@/tests/fixtures/restricted-names";
 import { brandAssets } from "@/lib/certificates/assets";
 import { A4_DESIGN, certificateScene } from "@/lib/certificates/certificate-a4";
 import { bibCardData, CERT_H, CERT_W, certificatePdf, exportBytes, exportKey, PDF_H, PDF_W, storyPng } from "@/lib/certificates/certificate";
@@ -32,17 +34,26 @@ function texts(prims: Prim[]): TextPrim[] {
 const left = (t: TextPrim) => (t.align === "left" ? t.x : t.align === "center" ? t.x - t.width / 2 : t.x - t.width);
 
 describe("exports from the published dataset", () => {
-  it("only public finishers with a complete result are eligible", () => {
+  it("only finishers allowed by the privacy policy, with a complete result, are eligible", () => {
     expect(eligible.length).toBeGreaterThan(0);
     for (const { e, d } of eligible) {
       expect(e.status).toBe("FINISHED");
-      expect(e.visibility).toBe("public");
-      expect(d.fullName).toBe(e.displayName);
+      expect(d.publicDisplayName).toBe(e.displayName);
+      if (e.visibility === "restricted") {
+        // Minors: only the published first name + initials, never a full name.
+        expect(PRIVACY.minorsExportsWithInitials).toBe(true);
+        expect(d.fullName).toBeNull();
+        expect(isInitialsOnly(d.publicDisplayName)).toBe(true);
+      } else {
+        expect(e.visibility).toBe("public");
+        expect(d.fullName).toBe(e.displayName);
+      }
       expect(d.participantId).toBe(e.entryId);
       expect(d.bibNumber).toBe(e.bib);
     }
     for (const { e, r } of exports) {
-      if (e.visibility !== "public" || e.status !== "FINISHED") expect(r.eligible).toBe(false);
+      const allowed = e.visibility === "public" || (e.visibility === "restricted" && PRIVACY.minorsExportsWithInitials === true);
+      if (!allowed || e.status !== "FINISHED") expect(r.eligible).toBe(false);
     }
   });
 

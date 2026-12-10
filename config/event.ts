@@ -173,7 +173,7 @@ export interface PrivacyConfig {
 export const PRIVACY: PrivacyConfig = {
   restrictedCategories: ["juvenil", "ninos"],
   minorsPublicationAuthorized: false,
-  minorsExportsWithInitials: false,
+  minorsExportsWithInitials: true,
   indexAthletePages: false,
 };
 
